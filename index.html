@@ -246,5 +246,15 @@ document.querySelectorAll('.vw').forEach(function(w){var v=w.querySelector('vide
 p.addEventListener('click',function(){document.querySelectorAll('.vw video').forEach(function(o){if(o!==v){o.pause();o.parentNode.querySelector('.pl').style.display=''}});v.play();p.style.display='none'});
 v.addEventListener('click',function(){v.pause();p.style.display=''})});
 </script>
+<script>
+window.goatcounter={no_onload:false};
+var CUR='';
+function gc(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:true})}catch(e){}}
+var _o=open_;open_=function(id){CUR=id;gc('lihat-'+id,'Lihat produk: '+(P[id]?P[id].n:id));_o(id)};
+document.addEventListener('click',function(e){var b=e.target.closest('.buy,.thr');if(!b)return;
+var c=b.closest('.card');var id=c?c.dataset.id:(b.closest('#mb')?CUR:(b.closest('[id]')?b.closest('[id]').id:'lain'));
+var kind=b.classList.contains('thr')?'threads':'wa';gc('klik-'+kind+'-'+(id||'lain'),'Klik '+(kind=='wa'?'WA':'Threads')+': '+(P[id]?P[id].n:(id||'lain')))},true);
+</script>
+<script data-goatcounter="https://nugrahashop.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
