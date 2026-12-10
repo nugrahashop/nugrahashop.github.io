@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nugraha Shop – Tools AI untuk Kreator</title>
+<meta name="description" content="Skill Muse, aplikasi dan prompt video AI siap pakai. Order langsung lewat WhatsApp.">
+<meta property="og:title" content="Nugraha Shop – Tools AI untuk Kreator">
+<meta property="og:description" content="Skill Muse, aplikasi dan prompt video AI siap pakai. Order lewat WhatsApp.">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#08122d;--ink:#0f121e;--acc:#7c5cff;--grn:#25d366;--or:#ff8c3c;--gr:#69708a;--bg:#f3f4fa}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{position:relative;min-height:92vh;color:#fff;background:url(hero.jpg) center top/cover;display:flex;flex-direction:column;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,45,.25) 0%,rgba(8,18,45,.55) 45%,rgba(8,18,45,.95) 100%)}
+.hero>*{position:relative;z-index:1}
+nav{margin:16px;padding:12px 14px 12px 22px;border-radius:40px;background:rgba(8,18,45,.55);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px;letter-spacing:.3px}.logo span{color:#aa96ff}
+.btn-thr{background:#fff;color:var(--navy);font-weight:700;padding:9px 18px;border-radius:30px;font-size:14px}
+.hero-txt{margin-top:auto;padding:0 24px 48px;max-width:720px}
+.pill{display:inline-block;background:var(--acc);font-weight:700;font-size:13px;padding:7px 16px;border-radius:20px;letter-spacing:.5px}
+h1{font-size:clamp(40px,10vw,72px);line-height:1.05;font-weight:800;margin:16px 0}
+h1 em{font-style:normal;color:#96dcff}
+.hero p{color:#d7e1f5;font-size:17px;line-height:1.6;max-width:520px}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;padding:15px 28px;border-radius:40px;transition:transform .15s,box-shadow .2s}
+.b:active{transform:scale(.96)}
+.b-grn{background:var(--grn);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.b-out{border:2px solid #fff;color:#fff}
+/* trust */
+.trust{margin:-36px 16px 0;position:relative;z-index:2;background:#fff;border-radius:24px;display:grid;grid-template-columns:repeat(3,1fr);padding:20px 8px;box-shadow:0 12px 30px rgba(60,50,120,.12);max-width:900px}
+@media(min-width:940px){.trust{margin:-36px auto 0}}
+.trust div{text-align:center;border-left:2px solid #ebebf2}.trust div:first-child{border:0}
+.trust b{display:block;color:var(--acc);font-size:26px;font-weight:800}
+.trust small{color:var(--gr);font-size:13px}
+section{padding:56px 0 8px}
+h2{font-size:32px;font-weight:800}
+.sub{color:var(--gr);margin-top:6px;font-size:16px}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+.card{background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 26px rgba(60,50,120,.10);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.ph{position:relative}.ph img{width:100%;display:block;border-radius:16px;aspect-ratio:1}
+.bd{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;color:#fff;padding:5px 10px;border-radius:12px;background:var(--acc)}
+.bd.or{background:var(--or)}
+.card h3{font-size:17px;font-weight:800;margin:12px 8px 4px;line-height:1.25}
+.card p{font-size:13px;color:var(--gr);margin:0 8px;line-height:1.45;flex:1}
+.pr{margin:12px 8px 10px}.pr s{color:#a5a5b4;font-size:13px;text-decoration-color:#e13c3c;text-decoration-thickness:2px;display:block}
+.pr b{font-size:22px;font-weight:800}
+.buy{background:var(--grn);color:#fff;font-weight:800;text-align:center;padding:12px;border-radius:30px;font-size:15px;margin:0 4px 4px}
+/* order */
+.order{background:var(--navy);color:#fff;border-radius:28px;padding:34px 26px;margin-top:8px}
+.order .sub{color:#b4bedc}
+.st{display:flex;gap:16px;align-items:flex-start;margin-top:24px;position:relative}
+.st i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px}
+.st b{display:block;font-size:19px}.st small{color:#b4bedc;font-size:14px}
+/* faq */
+details{background:#fff;border-radius:18px;padding:18px 20px;margin-top:12px}
+summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-weight:800;font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--gr);margin-top:10px;line-height:1.55;font-size:15px}
+footer{background:var(--navy);color:#fff;margin-top:64px;padding:40px 0 90px}
+footer p{color:#b4bed7;margin-top:8px;font-size:14px}footer a{text-decoration:underline}
+.fab{position:fixed;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;background:var(--grn);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);z-index:9;animation:pulse 2.4s infinite}
+.fab svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}
+/* modal */
+.card{cursor:pointer}
+.mb{position:fixed;inset:0;background:rgba(8,18,45,.6);backdrop-filter:blur(4px);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.mb.on{display:flex}
+.md{background:#fff;width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 20px 22px;animation:up .3s ease}
+@media(min-width:700px){.mb{align-items:center}.md{border-radius:28px}}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.md .x{float:right;width:38px;height:38px;border-radius:50%;background:var(--bg);border:0;font-size:22px;font-weight:800;color:var(--ink);cursor:pointer}
+.md img{width:100%;border-radius:18px;margin-top:8px;display:block}
+.md h3{font-size:24px;font-weight:800;margin:16px 0 6px}
+.md .hk{color:var(--gr);line-height:1.55;font-size:15px}
+.md h4{font-size:15px;font-weight:800;margin:18px 0 8px}
+.md ul{list-style:none}.md li{padding:5px 0 5px 28px;position:relative;line-height:1.45;font-size:15px}
+.md li:before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='white'/%3E%3C/svg%3E") center/12px no-repeat}
+.md .nt li:before{background:#ffb37a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3' fill='white'/%3E%3C/svg%3E") center/14px no-repeat}
+.md .nt li{color:var(--gr)}
+.md .ft{position:sticky;bottom:-22px;background:#fff;padding:14px 0 4px;margin-top:14px;display:flex;align-items:center;gap:14px;border-top:1px solid #eee}
+.md .ft .pr{margin:0;flex:none}.md .ft .buy{flex:1;margin:0;padding:15px}
+.more{display:block;text-align:center;color:var(--acc);font-weight:700;font-size:13px;margin:0 8px 10px}
+.thr{display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--ink);color:var(--ink);font-weight:800;text-align:center;padding:10px;border-radius:30px;font-size:14px;margin:8px 4px 4px;cursor:pointer;background:#fff}
+.md .ft{flex-wrap:wrap}.md .ft .btns{flex:1;display:flex;flex-direction:column;gap:8px;min-width:200px}.md .ft .thr{margin:0;padding:12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;transition:.3s;z-index:30;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.vids{display:flex;gap:10px;margin:22px -20px 0;padding:0 20px 10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.vids::-webkit-scrollbar{display:none}.vc{flex:0 0 42%;max-width:220px;scroll-snap-align:start}.swipe{color:var(--acc);font-weight:700;font-size:13px;margin-top:6px}
+.vc{background:#fff;border-radius:18px;padding:6px;box-shadow:0 10px 26px rgba(60,50,120,.10)}
+.vw{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.vw video{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
+.pl span{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.pl span:after{content:"";border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vc b{display:block;font-size:13px;margin:8px 6px 4px}
+.cus{background:var(--navy);color:#fff;border-radius:28px;padding:26px 22px;margin-top:22px;display:grid;gap:20px}
+
+.cus video{width:100%;border-radius:18px;aspect-ratio:9/16;object-fit:cover;max-height:420px}
+.cus h3{font-size:28px;font-weight:800;line-height:1.15}.cus h3 em{font-style:normal;color:#96dcff}
+.cus ul{list-style:none;margin:14px 0 18px}.cus li{padding:6px 0 6px 30px;position:relative;color:#d7e1f5}
+.cus li:before{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z' fill='white'/%3E%3C/svg%3E") center/13px no-repeat}
+.cus .bb{display:flex;gap:10px;flex-wrap:wrap}.cus .buy,.cus .thr{margin:0;padding:13px 22px}.cus .thr{background:transparent;color:#fff;border-color:#fff}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><div class="logo">Nugraha<span> Shop</span></div><a class="btn-thr" href="https://www.threads.com/@nugraha_080" target="_blank" rel="noopener">Threads</a></nav>
+  <div class="hero-txt">
+    <span class="pill">TOOLS AI UNTUK KREATOR</span>
+    <h1>Konten Jalan,<br><em>Kamu Santai.</em></h1>
+    <p>Skill Muse, aplikasi &amp; prompt video AI siap pakai. Order lewat WhatsApp, file langsung dikirim.</p>
+    <div class="cta"><a class="b b-grn" href="#produk">Lihat Produk</a><a class="b b-out wa" data-msg="Halo kak, mau tanya-tanya dulu soal produknya" href="#">Tanya Dulu</a></div>
+  </div>
+</header>
+<div class="trust rv"><div><b>4+</b><small>Produk &amp; jasa</small></div><div><b>WA</b><small>Order &amp; bayar</small></div><div><b>100%</b><small>Produk digital</small></div></div>
+
+<main class="wrap">
+<section id="produk">
+  <h2 class="rv">Produk Kami</h2><p class="sub rv">Pilih yang kamu butuh, klik beli, langsung chat.</p>
+  <div class="grid">
+    <div class="card rv" data-id="channel"><div class="ph"><img src="channel-otomatis.jpg" alt="Channel Otomatis" loading="lazy"><span class="bd or">-30%</span></div>
+      <h3>Channel Otomatis</h3><p>Muse cari ide, bikin video, lalu upload ke YouTube &amp; TikTok tiap hari.</p>
+      <div class="pr"><s>Rp50.000</s><b>Rp35.000</b></div><span class="more">Lihat detail</span><a class="buy wa" href="#" data-msg="Halo kak, mau beli Channel Otomatis (Rp35.000)">Beli via WA</a><a class="thr" href="#" data-msg="Halo kak, mau beli Channel Otomatis (Rp35.000)"><svg viewBox="0 0 192 192" width="16" height="16" fill="currentColor"><path d="M141.5 89c-.8-.4-1.7-.8-2.5-1.1-1.5-27-16.2-42.5-41-42.6h-.3c-14.8 0-27.2 6.3-34.8 17.9l13.6 9.3c5.7-8.6 14.6-10.4 21.2-10.4h.2c8.2 0 14.4 2.4 18.4 7.1 2.9 3.4 4.8 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-38 34.4.5 9.7 5.4 18.1 13.7 23.6 7 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.2-5.4 29-14.1 5.2-6.6 8.5-15.1 9.9-25.9 5.9 3.6 10.3 8.3 12.7 13.9 4.1 9.6 4.4 25.3-8.4 38.1-11.2 11.2-24.7 16.1-45.1 16.2-22.6-.2-39.8-7.4-50.9-21.6C32.4 140.5 27 121.5 26.8 96c.2-25.5 5.6-44.5 16.1-57.9C54 23.9 71.2 16.6 93.8 16.5c22.8.2 40.2 7.4 51.7 21.6 5.6 6.9 9.9 15.6 12.7 25.8l15.9-4.2c-3.4-12.5-8.7-23.3-16-32.3C143.5 9.1 122.2.2 93.9 0h-.1C65.6.2 44.5 9.1 30.6 26.6 18.2 42.2 11.8 63.9 11.6 96v.1c.2 32.1 6.6 53.8 19 69.4 13.9 17.5 35 26.4 63.2 26.5h.1c25-.2 42.7-6.7 57.2-21.3 19-19 18.5-42.8 12.2-57.4-4.4-10.5-13-19-24.8-24.6zM98.4 129.5c-10.4.6-21.2-4.1-21.8-14.1-.4-7.4 5.3-15.7 22.4-16.7 2-.1 3.9-.2 5.8-.2 6.2 0 12 .6 17.3 1.8-2 24.6-13.5 28.6-23.7 29.2z"/></svg>Beli via Threads</a></div>
+    <div class="card rv" data-id="musetalk"><div class="ph"><img src="muse-talk.jpg" alt="Muse Talk" loading="lazy"><span class="bd or">-50%</span></div>
+      <h3>Muse Talk</h3><p>Aplikasi Android buat atur semua Muse AI kamu dalam 1 grup chat.</p>
+      <div class="pr"><s>Rp100.000</s><b>Rp50.000</b></div><span class="more">Lihat detail</span><a class="buy wa" href="#" data-msg="Halo kak, mau beli Muse Talk (Rp50.000)">Beli via WA</a><a class="thr" href="#" data-msg="Halo kak, mau beli Muse Talk (Rp50.000)"><svg viewBox="0 0 192 192" width="16" height="16" fill="currentColor"><path d="M141.5 89c-.8-.4-1.7-.8-2.5-1.1-1.5-27-16.2-42.5-41-42.6h-.3c-14.8 0-27.2 6.3-34.8 17.9l13.6 9.3c5.7-8.6 14.6-10.4 21.2-10.4h.2c8.2 0 14.4 2.4 18.4 7.1 2.9 3.4 4.8 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-38 34.4.5 9.7 5.4 18.1 13.7 23.6 7 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.2-5.4 29-14.1 5.2-6.6 8.5-15.1 9.9-25.9 5.9 3.6 10.3 8.3 12.7 13.9 4.1 9.6 4.4 25.3-8.4 38.1-11.2 11.2-24.7 16.1-45.1 16.2-22.6-.2-39.8-7.4-50.9-21.6C32.4 140.5 27 121.5 26.8 96c.2-25.5 5.6-44.5 16.1-57.9C54 23.9 71.2 16.6 93.8 16.5c22.8.2 40.2 7.4 51.7 21.6 5.6 6.9 9.9 15.6 12.7 25.8l15.9-4.2c-3.4-12.5-8.7-23.3-16-32.3C143.5 9.1 122.2.2 93.9 0h-.1C65.6.2 44.5 9.1 30.6 26.6 18.2 42.2 11.8 63.9 11.6 96v.1c.2 32.1 6.6 53.8 19 69.4 13.9 17.5 35 26.4 63.2 26.5h.1c25-.2 42.7-6.7 57.2-21.3 19-19 18.5-42.8 12.2-57.4-4.4-10.5-13-19-24.8-24.6zM98.4 129.5c-10.4.6-21.2-4.1-21.8-14.1-.4-7.4 5.3-15.7 22.4-16.7 2-.1 3.9-.2 5.8-.2 6.2 0 12 .6 17.3 1.8-2 24.6-13.5 28.6-23.7 29.2z"/></svg>Beli via Threads</a></div>
+    <div class="card rv" data-id="prompt"><div class="ph"><img src="prompt-video-ai.jpg" alt="Prompt Video AI" loading="lazy"><span class="bd">POPULER</span></div>
+      <h3>Prompt Video AI</h3><p>Prompt siap pakai buat video affiliate produk, drama, sampai animasi 3D.</p>
+      <div class="pr"><b>Rp50.000</b></div><span class="more">Lihat detail</span><a class="buy wa" href="#" data-msg="Halo kak, mau beli Prompt Video AI (Rp50.000)">Beli via WA</a><a class="thr" href="#" data-msg="Halo kak, mau beli Prompt Video AI (Rp50.000)"><svg viewBox="0 0 192 192" width="16" height="16" fill="currentColor"><path d="M141.5 89c-.8-.4-1.7-.8-2.5-1.1-1.5-27-16.2-42.5-41-42.6h-.3c-14.8 0-27.2 6.3-34.8 17.9l13.6 9.3c5.7-8.6 14.6-10.4 21.2-10.4h.2c8.2 0 14.4 2.4 18.4 7.1 2.9 3.4 4.8 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-38 34.4.5 9.7 5.4 18.1 13.7 23.6 7 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.2-5.4 29-14.1 5.2-6.6 8.5-15.1 9.9-25.9 5.9 3.6 10.3 8.3 12.7 13.9 4.1 9.6 4.4 25.3-8.4 38.1-11.2 11.2-24.7 16.1-45.1 16.2-22.6-.2-39.8-7.4-50.9-21.6C32.4 140.5 27 121.5 26.8 96c.2-25.5 5.6-44.5 16.1-57.9C54 23.9 71.2 16.6 93.8 16.5c22.8.2 40.2 7.4 51.7 21.6 5.6 6.9 9.9 15.6 12.7 25.8l15.9-4.2c-3.4-12.5-8.7-23.3-16-32.3C143.5 9.1 122.2.2 93.9 0h-.1C65.6.2 44.5 9.1 30.6 26.6 18.2 42.2 11.8 63.9 11.6 96v.1c.2 32.1 6.6 53.8 19 69.4 13.9 17.5 35 26.4 63.2 26.5h.1c25-.2 42.7-6.7 57.2-21.3 19-19 18.5-42.8 12.2-57.4-4.4-10.5-13-19-24.8-24.6zM98.4 129.5c-10.4.6-21.2-4.1-21.8-14.1-.4-7.4 5.3-15.7 22.4-16.7 2-.1 3.9-.2 5.8-.2 6.2 0 12 .6 17.3 1.8-2 24.6-13.5 28.6-23.7 29.2z"/></svg>Beli via Threads</a></div>
+    <div class="card rv" data-id="claude"><div class="ph"><img src="animasi-claude.jpg" alt="Animasi Viral via Claude" loading="lazy"><span class="bd">BARU</span></div>
+      <h3>Animasi Viral via Claude</h3><p>Skill buat bikin animasi viral pakai Claude versi gratis.</p>
+      <div class="pr"><b>Rp30.000</b></div><span class="more">Lihat detail</span><a class="buy wa" href="#" data-msg="Halo kak, mau beli Animasi Viral via Claude (Rp30.000)">Beli via WA</a><a class="thr" href="#" data-msg="Halo kak, mau beli Animasi Viral via Claude (Rp30.000)"><svg viewBox="0 0 192 192" width="16" height="16" fill="currentColor"><path d="M141.5 89c-.8-.4-1.7-.8-2.5-1.1-1.5-27-16.2-42.5-41-42.6h-.3c-14.8 0-27.2 6.3-34.8 17.9l13.6 9.3c5.7-8.6 14.6-10.4 21.2-10.4h.2c8.2 0 14.4 2.4 18.4 7.1 2.9 3.4 4.8 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-38 34.4.5 9.7 5.4 18.1 13.7 23.6 7 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.2-5.4 29-14.1 5.2-6.6 8.5-15.1 9.9-25.9 5.9 3.6 10.3 8.3 12.7 13.9 4.1 9.6 4.4 25.3-8.4 38.1-11.2 11.2-24.7 16.1-45.1 16.2-22.6-.2-39.8-7.4-50.9-21.6C32.4 140.5 27 121.5 26.8 96c.2-25.5 5.6-44.5 16.1-57.9C54 23.9 71.2 16.6 93.8 16.5c22.8.2 40.2 7.4 51.7 21.6 5.6 6.9 9.9 15.6 12.7 25.8l15.9-4.2c-3.4-12.5-8.7-23.3-16-32.3C143.5 9.1 122.2.2 93.9 0h-.1C65.6.2 44.5 9.1 30.6 26.6 18.2 42.2 11.8 63.9 11.6 96v.1c.2 32.1 6.6 53.8 19 69.4 13.9 17.5 35 26.4 63.2 26.5h.1c25-.2 42.7-6.7 57.2-21.3 19-19 18.5-42.8 12.2-57.4-4.4-10.5-13-19-24.8-24.6zM98.4 129.5c-10.4.6-21.2-4.1-21.8-14.1-.4-7.4 5.3-15.7 22.4-16.7 2-.1 3.9-.2 5.8-.2 6.2 0 12 .6 17.3 1.8-2 24.6-13.5 28.6-23.7 29.2z"/></svg>Beli via Threads</a></div>
+  </div>
+</section>
+
+<section id="contoh">
+  <h2 class="rv">Contoh Hasil</h2><p class="sub rv">Lihat dulu hasilnya, baru order.</p><p class="swipe rv">Geser ke samping buat lihat semua &rarr;</p>
+  <div class="vids">
+    <div class="vc rv"><div class="vw"><video src="ai1.mp4" poster="ai1.jpg" playsinline muted preload="none" loop></video><div class="pl"><span></span></div></div><b>Contoh Video AI</b></div>
+    <div class="vc rv"><div class="vw"><video src="ai2.mp4" poster="ai2.jpg" playsinline muted preload="none" loop></video><div class="pl"><span></span></div></div><b>Contoh Video AI</b></div>
+    <div class="vc rv"><div class="vw"><video src="ai3.mp4" poster="ai3.jpg" playsinline muted preload="none" loop></video><div class="pl"><span></span></div></div><b>Contoh Video AI</b></div>
+    <div class="vc rv"><div class="vw"><video src="ai4.mp4" poster="ai4.jpg" playsinline muted preload="none" loop></video><div class="pl"><span></span></div></div><b>Contoh Video AI</b></div>
+    <div class="vc rv"><div class="vw"><video src="ai5.mp4" poster="ai5.jpg" playsinline muted preload="none" loop></video><div class="pl"><span></span></div></div><b>Contoh Video AI</b></div>
+    <div class="vc rv"><div class="vw"><video src="sejarah.mp4" poster="sejarah.jpg" playsinline preload="none" loop></video><div class="pl"><span></span></div></div><b>Video Sejarah</b></div>
+    <div class="vc rv"><div class="vw"><video src="horor.mp4" poster="horor.jpg" playsinline preload="none" loop></video><div class="pl"><span></span></div></div><b>Animasi Horor</b></div>
+  </div>
+</section>
+
+<section id="custom">
+  <h2 class="rv">Jasa Video Custom</h2><p class="sub rv">Mau dibikinin video sesuai kebutuhan kamu? Bisa.</p>
+  <div class="cus rv">
+    <div><h3>Video Sesuai<br><em>Pesananmu</em></h3>
+    <ul><li>Video presentasi &amp; edukasi</li><li>Video wedding &amp; momen spesial</li><li>Video promosi produk</li><li>Animasi cerita</li></ul>
+    <p style="color:#b4bedc;font-size:14px;margin-bottom:16px">Harga tergantung durasi dan tingkat kesulitan. Ceritain dulu videonya mau kayak gimana.</p>
+    <div class="bb"><a class="buy wa" href="#" data-msg="Halo kak, mau tanya jasa video custom">Chat via WA</a><a class="thr" href="#" data-msg="Halo kak, mau tanya jasa video custom">Chat via Threads</a></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="order rv">
+    <h2>Cara Order</h2><p class="sub">Gampang, 3 langkah doang.</p>
+    <div class="st"><i>1</i><div><b>Klik "Beli via WA"</b><small>Pesan otomatis langsung keisi</small></div></div>
+    <div class="st"><i>2</i><div><b>Transfer</b><small>Bank atau e-wallet, sesuai arahan di chat</small></div></div>
+    <div class="st"><i>3</i><div><b>Terima file</b><small>Dikirim langsung lewat chat</small></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Pertanyaan</h2>
+  <details class="rv"><summary>Bayarnya pakai apa?</summary><p>Transfer bank atau e-wallet. Nomor rekening/e-wallet dikasih di chat WhatsApp setelah kamu pilih produk.</p></details>
+  <details class="rv"><summary>Filenya dikirim lewat mana?</summary><p>Lewat chat WhatsApp, setelah pembayaran dicek.</p></details>
+  <details class="rv"><summary>Butuh akun apa aja?</summary><p>Produk Muse butuh akun Muse AI kamu sendiri, dan Muse Talk khusus HP Android. Hasil tergantung fitur dan kuota akun AI yang kamu pakai.</p></details>
+  <details class="rv"><summary>Bisa tanya-tanya dulu sebelum beli?</summary><p>Bisa banget. Klik tombol WhatsApp di pojok kanan bawah.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="logo">Nugraha<span> Shop</span></div><p>Order via <a class="wa" href="#" data-msg="Halo kak">WhatsApp</a> · <a href="https://www.threads.com/@nugraha_080" target="_blank" rel="noopener">Threads @nugraha_080</a></p><p>© 2026 Nugraha Shop</p></div></footer>
+
+<a class="fab wa" href="#" data-msg="Halo kak, mau tanya-tanya dulu" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+var WA="6285706077696";
+document.querySelectorAll('.wa').forEach(function(a){a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(a.dataset.msg||"Halo kak");a.target="_blank";a.rel="noopener"});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script>
+<div class="mb" id="mb"><div class="md" role="dialog"><button class="x" aria-label="Tutup">×</button><div id="mc"></div></div></div>
+<script>
+var P={
+channel:{n:"Channel Otomatis",img:"channel-otomatis.jpg",old:"Rp50.000",pr:"Rp35.000",
+hk:"Pengen channel YouTube & TikTok kamu tetap jalan tiap hari tanpa harus mikir ide dan edit sendiri? Ini skill buat Muse AI kamu yang ngurus semuanya.",
+b:["Muse cari ide video sesuai niche pilihan kamu","Muse bikin videonya, lengkap dengan narasi dan teks","Ada pengecekan kualitas sebelum video dijadwalkan","Upload dan jadwal otomatis ke YouTube & TikTok","Bisa distop, dilanjut, atau ganti jadwal kapan aja"],
+isi:["1 file skill (SKILL.md) untuk Muse AI","Cukup kirim filenya ke Muse kamu, nanti Muse yang pandu"],
+nt:["Butuh akun Muse AI kamu sendiri","Login YouTube & TikTok dilakukan sendiri, password tidak pernah diminta","Pembuatan video memakai kuota akun Muse kamu","Kualitas video tergantung fitur yang ada di akun Muse kamu","Produk digital, file dikirim setelah pembayaran"]},
+musetalk:{n:"Muse Talk",img:"muse-talk.jpg",old:"Rp100.000",pr:"Rp50.000",
+hk:"Punya beberapa akun Muse AI dan capek pindah-pindah chat? Muse Talk ngumpulin semua Muse kamu dalam 1 grup chat.",
+b:["Perintah satu Muse atau semua Muse sekaligus dengan @all","Ruang pribadi dan grup custom, kamu yang pilih anggotanya","Kirim foto, video, dan file ke Muse","Dashboard jadwal video: Siap, Terjadwal, Tayang","Balasan komentar YouTube & TikTok dibuatin Muse, kamu tinggal ACC","Update aplikasi langsung dari dalam aplikasi"],
+isi:["Aplikasi Muse Talk untuk Android","Panduan pemasangan lengkap"],
+nt:["Khusus HP Android","Tiap Muse butuh akun Muse AI sendiri","Server dibuat sendiri (gratis) dengan dipandu Muse","Muse Talk itu aplikasi chat & kontrol, bukan pembuat video","Produk digital, file dikirim setelah pembayaran"]},
+prompt:{n:"Prompt Video AI",img:"prompt-video-ai.jpg",pr:"Rp50.000",
+hk:"Pengen bikin video AI yang lagi rame buat jualan atau konten? Paket ini isinya prompt siap pakai, tinggal salin dan tempel.",
+b:["Video affiliate & review produk, cocok buat jualan","Drama keluarga & cerita romantis","Animasi 3D gaya karakter balok","Dunia fantasi yang penuh warna","Bisa diganti sesuai produk atau cerita kamu sendiri"],
+isi:["Kumpulan prompt video AI siap pakai"],
+nt:["Hasil video tergantung aplikasi AI yang kamu pakai","Pembuatan video memakai kuota/akun AI kamu sendiri","Produk digital, file dikirim setelah pembayaran"]},
+claude:{n:"Animasi Viral via Claude",img:"animasi-claude.jpg",pr:"Rp30.000",
+hk:"Pengen bikin animasi yang lagi viral tapi nggak bisa coding? Pakai skill ini di Claude versi gratis.",
+b:["Bikin animasi pakai Claude versi gratis","Nggak perlu bisa coding","Cocok buat konten pendek TikTok, Reels, dan Shorts","Bisa diganti sesuai ide kamu sendiri"],
+isi:["Skill untuk dipakai di Claude"],
+nt:["Butuh akun Claude kamu sendiri","Versi gratis Claude punya batas pemakaian harian","Hasil tergantung kemampuan Claude saat dipakai","Produk digital, file dikirim setelah pembayaran"]}
+};
+function li(a){return a.map(function(t){return"<li>"+t+"</li>"}).join("")}
+var mb=document.getElementById('mb'),mc=document.getElementById('mc');
+function open_(id){var p=P[id];var msg="Halo kak, mau beli "+p.n+" ("+p.pr+")";
+mc.innerHTML='<img src="'+p.img+'" alt="'+p.n+'"><h3>'+p.n+'</h3><p class="hk">'+p.hk+'</p><h4>Yang kamu dapat</h4><ul>'+li(p.b)+'</ul><h4>Isi paket</h4><ul>'+li(p.isi)+'</ul><h4>Perlu diketahui</h4><ul class="nt">'+li(p.nt)+'</ul><div class="ft"><div class="pr">'+(p.old?'<s>'+p.old+'</s>':'')+'<b>'+p.pr+'</b></div><div class="btns"><a class="buy" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Beli via WA</a><a class="thr" href="#" data-msg="'+msg+'"><svg viewBox="0 0 192 192" width="16" height="16" fill="currentColor"><path d="M141.5 89c-.8-.4-1.7-.8-2.5-1.1-1.5-27-16.2-42.5-41-42.6h-.3c-14.8 0-27.2 6.3-34.8 17.9l13.6 9.3c5.7-8.6 14.6-10.4 21.2-10.4h.2c8.2 0 14.4 2.4 18.4 7.1 2.9 3.4 4.8 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-38 34.4.5 9.7 5.4 18.1 13.7 23.6 7 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.2-5.4 29-14.1 5.2-6.6 8.5-15.1 9.9-25.9 5.9 3.6 10.3 8.3 12.7 13.9 4.1 9.6 4.4 25.3-8.4 38.1-11.2 11.2-24.7 16.1-45.1 16.2-22.6-.2-39.8-7.4-50.9-21.6C32.4 140.5 27 121.5 26.8 96c.2-25.5 5.6-44.5 16.1-57.9C54 23.9 71.2 16.6 93.8 16.5c22.8.2 40.2 7.4 51.7 21.6 5.6 6.9 9.9 15.6 12.7 25.8l15.9-4.2c-3.4-12.5-8.7-23.3-16-32.3C143.5 9.1 122.2.2 93.9 0h-.1C65.6.2 44.5 9.1 30.6 26.6 18.2 42.2 11.8 63.9 11.6 96v.1c.2 32.1 6.6 53.8 19 69.4 13.9 17.5 35 26.4 63.2 26.5h.1c25-.2 42.7-6.7 57.2-21.3 19-19 18.5-42.8 12.2-57.4-4.4-10.5-13-19-24.8-24.6zM98.4 129.5c-10.4.6-21.2-4.1-21.8-14.1-.4-7.4 5.3-15.7 22.4-16.7 2-.1 3.9-.2 5.8-.2 6.2 0 12 .6 17.3 1.8-2 24.6-13.5 28.6-23.7 29.2z"/></svg>Beli via Threads</a></div></div>';
+mb.classList.add('on');document.body.style.overflow='hidden';mb.querySelector('.md').scrollTop=0}
+function close_(){mb.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('.buy')||e.target.closest('.thr'))return;open_(c.dataset.id)})});
+mb.addEventListener('click',function(e){if(e.target===mb||e.target.classList.contains('x'))close_()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close_()});
+</script>
+<div class="toast" id="toast"></div>
+<script>
+var THR="https://www.threads.com/@nugraha_080";
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},3200)}
+function copyTxt(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();return Promise.resolve()}
+document.addEventListener('click',function(e){var b=e.target.closest('.thr');if(!b)return;e.preventDefault();e.stopPropagation();
+var msg=b.dataset.msg;copyTxt(msg).then(function(){},function(){});
+toast('Pesan udah disalin. Pencet "Kirim pesan" di Threads, terus tempel ya');
+setTimeout(function(){window.open(THR,'_blank','noopener')},900)},true);
+</script>
+<script>
+document.querySelectorAll('.vw').forEach(function(w){var v=w.querySelector('video'),p=w.querySelector('.pl');
+p.addEventListener('click',function(){document.querySelectorAll('.vw video').forEach(function(o){if(o!==v){o.pause();o.parentNode.querySelector('.pl').style.display=''}});v.play();p.style.display='none'});
+v.addEventListener('click',function(){v.pause();p.style.display=''})});
+</script>
+</body>
+</html>
