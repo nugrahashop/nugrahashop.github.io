@@ -64,6 +64,8 @@ window.TEMA = {
 window.TEMA_URUT = ['jawa', 'floral', 'mewah', 'minang', 'putih'];
 window.PEMBUKA = {
   gapura: 'Gapura candi', bali: 'Gapura Bali', janur: 'Janur kuning', pintu: 'Pintu ukir', kaca: 'Pintu kaca patri',
-  besi: 'Gerbang besi taman', pohon: 'Pohon berbunga', lengkung: 'Lengkung bunga', wisteria: 'Tirai wisteria', tirai: 'Tirai emas'
+  besi: 'Gerbang besi taman', pohon: 'Pohon berbunga', lengkung: 'Lengkung bunga', wisteria: 'Pergola wisteria', tirai: 'Tirai emas',
+  rimbun: 'Rimbun Mewah', bunga1: 'Putih Hijau Klasik', bunga2: 'Blush Pink Romantis', bunga3: 'Rustic Boho', bunga4: 'Merah Marun Elegan', bunga5: 'Ungu Lavender Wisteria'
 };
+window.BUNGA = ['rimbun', 'bunga1', 'bunga2', 'bunga3', 'bunga4', 'bunga5'];
 window.WA_NOMOR = '6285706077696';
