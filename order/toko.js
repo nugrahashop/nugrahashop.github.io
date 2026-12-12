@@ -279,7 +279,7 @@
     var menu = T.menu.filter(function (m) { return (st.kat === 'Semua' || m.kat === st.kat) && (!st.cari || m.nama.toLowerCase().indexOf(st.cari.toLowerCase()) > -1); });
     var lo = lastOrder(), p = T.paket, n = jumlahItem(), stp = stempel() % 10;
     var mapsUrl = T.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(T.nama + ' ' + T.alamat));
-    return '<header class="atas"><div class="logo" aria-hidden="true">' + esc(T.inisial) + '</div><div class="nm"><b>' + esc(T.nama) + '</b>' +
+    return (!C.menuCSV && window.self === window.top ? '<nav class="contoh-atas" aria-label="' + t('Contoh web order lain') + '"><span>' + t('Contoh web order lain') + '</span>' + Object.keys(TOKO).filter(function (k) { return k !== KODE; }).map(function (k) { return '<a href="?t=' + k + '">' + esc(TOKO[k].nama) + ' ›</a>'; }).join('') + '</nav>' : '') + '<header class="atas"><div class="logo" aria-hidden="true">' + esc(T.inisial) + '</div><div class="nm"><b>' + esc(T.nama) + '</b>' +
       '<span class="status ' + (sts.buka ? 'on' : 'off') + '"><i></i>' + sts.teks + '</span></div>' +
       '<button class="ib teks" data-bahasa aria-label="' + t('Ganti bahasa') + '">' + (BHS === 'en' ? 'ID' : 'EN') + '</button>' +
       '<button class="ib" data-gelap aria-label="' + t('Mode gelap') + '" aria-pressed="' + !!GELAP + '">' + (GELAP ? ikon.matahari : ikon.bulan) + '</button>' +
@@ -734,7 +734,7 @@
   var EN2 = {
     'Libur': 'Closed', 'Isi nama kamu dulu ya': 'Please fill in your name', 'Masuk keranjang': 'Added to cart', 'Pesanan diubah': 'Order updated', 'ditambahkan': 'added',
     'Paket masuk keranjang': 'Bundle added to cart', 'Nomor rekening disalin': 'Account number copied', 'Saya': 'Me', 'Pesan rame-rame aktif. Pilih nama di tiap menu.': 'Group order on. Pick a name for each item.',
-    'Pesan rame-rame selesai': 'Group order off', 'Pesan online': 'Order online', 'Ini toko contoh. Lihat contoh lain:': 'This is a sample shop. See another sample:', 'Cek menu': 'Check out the menu of', 'bisa pesan langsung lewat WhatsApp': 'order straight on WhatsApp'
+    'Pesan rame-rame selesai': 'Group order off', 'Pesan online': 'Order online', 'Ini toko contoh. Lihat contoh lain:': 'This is a sample shop. See another sample:', 'Contoh web order lain': 'More order website samples', 'Cek menu': 'Check out the menu of', 'bisa pesan langsung lewat WhatsApp': 'order straight on WhatsApp'
   };
   Object.keys(EN2).forEach(function (k) { if (!EN[k]) EN[k] = EN2[k]; });
 
