@@ -141,10 +141,10 @@
   tMusik.addEventListener('click', function () { if (lagu.paused) { lagu.play().then(function () { setMusik(true); }, function () {}); } else { lagu.pause(); setMusik(false); } });
 
   /* gerbang: buka dengan ketuk gerbang atau pil */
-  var DURASI = { gapura: 2000, bali: 2100, janur: 2000, pintu: 1950, kaca: 1850, besi: 2000, pohon: 2050, lengkung: 1900, wisteria: 2000, tirai: 1900,
-    rimbun: 2100, bunga1: 2100, bunga2: 2100, bunga3: 2100, bunga4: 2100, bunga5: 2100 };
-  var gerbang = $('#gerbang'), sudahBuka = false, lamaBuka = gerakMin ? 30 : (DURASI[pembuka] || 1800);
-  document.documentElement.style.setProperty('--dur', (DURASI[pembuka] || 1800) / 1000 + 's');
+  var DURASI = { gapura: 3000, bali: 3100, janur: 3000, pintu: 2900, kaca: 2800, besi: 3000, pohon: 3100, lengkung: 2850, wisteria: 3000, tirai: 2850,
+    rimbun: 3100, bunga1: 3100, bunga2: 3100, bunga3: 3100, bunga4: 3100, bunga5: 3100 };
+  var gerbang = $('#gerbang'), sudahBuka = false, lamaBuka = gerakMin ? 30 : (DURASI[pembuka] || 2700);
+  document.documentElement.style.setProperty('--dur', (DURASI[pembuka] || 2700) / 1000 + 's');
   function bukaGerbang() {
     if (sudahBuka) return; sudahBuka = true;
     /* play() dipanggil di dalam ketukan supaya diizinkan browser; suara dinaikkan pelan */
@@ -153,7 +153,7 @@
     $('#sampul').classList.add('mulai');
     setTimeout(function () { mulaiKelopak(pembuka === 'pohon' || pembuka === 'wisteria' || grupBunga ? 34 : 22); }, gerakMin ? 0 : lamaBuka * .2);
     setTimeout(function () { $('#sampul').classList.add('terbuka'); tMusik.hidden = false; }, gerakMin ? 30 : lamaBuka * .55);
-    var v = 0, naik = setInterval(function () { v = Math.min(.7, v + .05); try { lagu.volume = v; } catch (e) {} if (v >= .7) clearInterval(naik); }, 90);
+    var v = 0, naik = setInterval(function () { v = Math.min(.7, v + .05); try { lagu.volume = v; } catch (e) {} if (v >= .7) clearInterval(naik); }, 150);
     setTimeout(function () {
       gerbang.classList.add('hilang');
       $('#tombolBuka').removeAttribute('tabindex'); $('#tombolBuka').focus({ preventScroll: true });
