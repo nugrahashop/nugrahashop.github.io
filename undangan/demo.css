@@ -407,11 +407,11 @@ input, textarea { width: 100%; font: 400 16px var(--sans); color: var(--ink); ba
 .percik.bulat { width: 5px; height: 5px; border-radius: 50%; }
 .percik.jatuh { width: 11px; height: 7px; position: fixed; }
 .sulur { position: fixed; left: max(3px, env(safe-area-inset-left)); top: 0; width: 18px; height: 100vh; z-index: 15; pointer-events: none; fill: none; stroke: var(--accent); stroke-linecap: round; opacity: 0; transition: opacity 600ms ease; overflow: visible; }
-.isi-buka .sulur { opacity: .7; }
-.sulur .jalur { stroke-width: 1; opacity: .14; }
-.sulur .isi { stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.isi-buka .sulur { opacity: 1; }
+.sulur .jalur { stroke-width: 1.6; opacity: .28; }
+.sulur .isi { stroke-width: 2.8; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--accent) 45%, transparent)); stroke-dasharray: 1; stroke-dashoffset: 1; }
 .sulur .daun { fill: var(--accent); stroke: none; opacity: 0; transform: scale(.2); transition: opacity 400ms ease, transform 500ms var(--lentur); }
-.sulur .daun.tumbuh { opacity: .75; transform: none; }
+.sulur .daun.tumbuh { opacity: 1; transform: none; }
 .hitung div { position: relative; }
 .hitung div::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--accent) 35%, transparent) 50%, transparent 70%); transform: translateX(-100%); }
 
