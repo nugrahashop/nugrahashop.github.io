@@ -62,5 +62,8 @@ window.TEMA = {
   }
 };
 window.TEMA_URUT = ['jawa', 'floral', 'mewah', 'minang', 'putih'];
-window.PEMBUKA = { pohon: 'Pohon berbunga', gapura: 'Gapura', pintu: 'Pintu ukir', lengkung: 'Lengkung bunga', tirai: 'Tirai emas' };
+window.PEMBUKA = {
+  gapura: 'Gapura candi', bali: 'Gapura Bali', janur: 'Janur kuning', pintu: 'Pintu ukir', kaca: 'Pintu kaca patri',
+  besi: 'Gerbang besi taman', pohon: 'Pohon berbunga', lengkung: 'Lengkung bunga', wisteria: 'Tirai wisteria', tirai: 'Tirai emas'
+};
 window.WA_NOMOR = '6285706077696';

@@ -136,21 +136,21 @@
   tMusik.addEventListener('click', function () { if (lagu.paused) { lagu.play().then(function () { setMusik(true); }, function () {}); } else { lagu.pause(); setMusik(false); } });
 
   /* gerbang: buka dengan ketuk gerbang atau pil */
-  var gerbang = $('#gerbang'), sudahBuka = false, lamaBuka = gerakMin ? 30 : (pembuka === 'pintu' ? 1700 : pembuka === 'tirai' ? 1600 : 1500);
+  var DURASI = { gapura: 1800, bali: 2000, pintu: 1900, kaca: 1750, besi: 2050, pohon: 1900, janur: 1800, lengkung: 1700, wisteria: 1850, tirai: 1750 };
+  var gerbang = $('#gerbang'), sudahBuka = false, lamaBuka = gerakMin ? 30 : (DURASI[pembuka] || 1800);
   function bukaGerbang() {
     if (sudahBuka) return; sudahBuka = true;
-    /* play() dipanggil di dalam ketukan supaya diizinkan browser; suara dinaikkan setelah gerbang terbuka */
+    /* play() dipanggil di dalam ketukan supaya diizinkan browser; suara dinaikkan pelan */
     lagu.volume = 0; lagu.play().then(function () { setMusik(true); }, function () {});
-    var jedaGoyang = (pembuka === 'pohon' && !gerakMin) ? 420 : 0;
-    gerbang.classList.add('goyang');
-    setTimeout(function () { gerbang.classList.remove('goyang'); gerbang.classList.add('buka'); mulaiKelopak(pembuka === 'pohon' ? 30 : 0); }, jedaGoyang);
+    gerbang.classList.add('buka');
+    $('#sampul').classList.add('mulai');
+    setTimeout(function () { mulaiKelopak(pembuka === 'pohon' || pembuka === 'wisteria' ? 34 : 14); }, gerakMin ? 0 : lamaBuka * .2);
+    setTimeout(function () { $('#sampul').classList.add('terbuka'); tMusik.hidden = false; }, gerakMin ? 30 : lamaBuka * .55);
+    var v = 0, naik = setInterval(function () { v = Math.min(.7, v + .05); try { lagu.volume = v; } catch (e) {} if (v >= .7) clearInterval(naik); }, 90);
     setTimeout(function () {
       gerbang.classList.add('hilang');
-      $('#sampul').classList.add('terbuka');
       $('#tombolBuka').removeAttribute('tabindex'); $('#tombolBuka').focus({ preventScroll: true });
-      tMusik.hidden = false;
-      var v = 0, naik = setInterval(function () { v = Math.min(.7, v + .07); try { lagu.volume = v; } catch (e) {} if (v >= .7) clearInterval(naik); }, 80);
-    }, lamaBuka + jedaGoyang);
+    }, lamaBuka + 80);
   }
   gerbang.addEventListener('click', bukaGerbang);
   gerbang.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaGerbang(); } });
@@ -171,8 +171,8 @@
     var cv = $('#kelopak'), cx = cv.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
     function ukur() { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
     ukur(); addEventListener('resize', ukur);
-    var warna = { melati: ['#ffffff', '#f6efe0'], mawar: ['#f2c4c0', '#e9a9a4', '#f7dcd8'], emas: ['#e8cf8f', '#d4b06a', '#fff3cf'], putih: ['#ffffff', '#ececea'] }[T.kelopak] || ['#fff'];
-    var kilau = T.kelopak === 'emas';
+    var warna = (pembuka === 'wisteria' ? ['#cdb9e8', '#a98fd0', '#f1eafb'] : null) || { melati: ['#ffffff', '#f6efe0'], mawar: ['#f2c4c0', '#e9a9a4', '#f7dcd8'], emas: ['#e8cf8f', '#d4b06a', '#fff3cf'], putih: ['#ffffff', '#ececea'] }[T.kelopak] || ['#fff'];
+    var kilau = T.kelopak === 'emas' && pembuka !== 'wisteria';
     var n = kilau ? 34 : 22, ps = [];
     for (var i = 0; i < n; i++) ps.push(baru(true));
     for (var k = 0; k < (ledakan || 0); k++) { var p = baru(false); p.x = W * (.3 + Math.random() * .4); p.y = -Math.random() * H * .4; p.vy *= 1.8; p.vx = (Math.random() - .5) * 2.2 * dpr; ps.push(p); }

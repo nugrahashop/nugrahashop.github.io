@@ -22,13 +22,33 @@
     return (lengkap ? dasar : '') + 'demo.html?' + p.toString();
   }
 
-  function chip(teks, aktif, klik) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = teks;
-    b.setAttribute('aria-pressed', aktif ? 'true' : 'false'); b.addEventListener('click', klik); return b;
+  function kartu(gbr, teks, aktif, klik) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kartu-pil';
+    b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+    var im = document.createElement('img'); im.src = gbr; im.alt = ''; im.width = 240; im.height = 320; im.decoding = 'async';
+    var t = document.createElement('span'); t.textContent = teks;
+    b.appendChild(im); b.appendChild(t); b.addEventListener('click', function () { klik(); lihatHP(); }); return b;
+  }
+  function tandai(wadah, aktifIdx) {
+    [].forEach.call(wadah.children, function (el, i) { el.setAttribute('aria-pressed', i === aktifIdx ? 'true' : 'false'); });
+    var el = wadah.children[aktifIdx]; if (!el) return;
+    var kiri = el.offsetLeft - wadah.offsetLeft, kanan = kiri + el.offsetWidth;
+    if (kiri < wadah.scrollLeft || kanan > wadah.scrollLeft + wadah.clientWidth) wadah.scrollTo({ left: kiri - 16, behavior: 'smooth' });
+  }
+  function lihatHP() {
+    var hp = document.querySelector('.hp'), r = hp.getBoundingClientRect();
+    if (r.top < 60 || r.top > innerHeight * .5) window.scrollBy({ top: r.top - 72, behavior: 'smooth' });
+  }
+  var KUNCI_BUKA = Object.keys(window.PEMBUKA);
+  function bangun() {
+    var t = $('#pilihTema');
+    URUT.forEach(function (k) { t.appendChild(kartu('kt-' + k + '.webp', T[k].nama, false, function () { st.tema = k; st.warna = null; st.buka = null; perbarui(); })); });
+    var bk = $('#pilihBuka');
+    KUNCI_BUKA.forEach(function (k) { bk.appendChild(kartu('th-' + k + '.webp', window.PEMBUKA[k], false, function () { st.buka = k; perbarui(); })); });
   }
   function gambar() {
-    var t = $('#pilihTema'); t.innerHTML = '';
-    URUT.forEach(function (k) { t.appendChild(chip(T[k].nama, k === st.tema, function () { st.tema = k; st.warna = null; st.buka = null; perbarui(); })); });
+    tandai($('#pilihTema'), URUT.indexOf(st.tema));
+    tandai($('#pilihBuka'), KUNCI_BUKA.indexOf(st.buka || bukaDefault(st.tema)));
     var w = $('#pilihWarna'); w.innerHTML = '';
     var aktifW = st.warna || T[st.tema].accent;
     T[st.tema].warna.forEach(function (c, i) {
@@ -36,9 +56,6 @@
       b.setAttribute('aria-label', 'Warna ' + (i + 1)); b.setAttribute('aria-pressed', c === aktifW ? 'true' : 'false');
       b.addEventListener('click', function () { st.warna = c; perbarui(); }); w.appendChild(b);
     });
-    var bk = $('#pilihBuka'); bk.innerHTML = '';
-    var aktifB = st.buka || bukaDefault(st.tema);
-    Object.keys(window.PEMBUKA).forEach(function (k) { bk.appendChild(chip(window.PEMBUKA[k], k === aktifB, function () { st.buka = k; perbarui(); })); });
   }
   function perbarui() {
     gambar();
@@ -62,16 +79,6 @@
     a.href = wa('Halo, saya mau tanya harga undangan digital.'); a.target = '_blank'; a.rel = 'noopener';
   });
 
-  /* katalog tema */
-  var grid = $('#gridTema');
-  URUT.forEach(function (k) {
-    var c = document.createElement('article'); c.className = 'kartu-tema';
-    var im = document.createElement('img'); im.src = 'kt-' + k + '.webp'; im.alt = 'Ilustrasi tema ' + T[k].nama; im.loading = 'lazy'; im.width = 480; im.height = 640;
-    var d = document.createElement('div'), h = document.createElement('h3'), b = document.createElement('button');
-    h.textContent = T[k].nama; b.type = 'button'; b.className = 'tombol garis'; b.textContent = 'Coba di demo';
-    b.addEventListener('click', function () { st.tema = k; st.warna = null; st.buka = null; perbarui(); document.querySelector('.panggung').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    d.appendChild(h); d.appendChild(b); c.appendChild(im); c.appendChild(d); grid.appendChild(c);
-  });
-
+  bangun();
   perbarui();
 })();
