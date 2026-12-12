@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pembuat Link Tamu | Undangan Digital Nugraha Shop</title>
+<meta name="description" content="Tempel daftar nama tamu, link undangan per tamu langsung jadi dan siap dikirim ke WhatsApp.">
+<meta property="og:image" content="https://purnanugraha.my.id/undangan/og.jpg">
+<meta name="theme-color" content="#faf8f5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<header class="atas">
+  <a class="merek" href="index.html">Nugraha Shop</a>
+  <a class="tombol kecil-t garis" href="index.html">Kembali</a>
+</header>
+<main class="alat">
+  <p class="label">Pembuat link tamu</p>
+  <h1>Satu nama, satu link.</h1>
+  <p class="sub" style="margin:0">Tempel daftar tamu, satu nama per baris. Semua diproses di HP kamu, tidak dikirim ke mana pun.</p>
+
+  <label>Alamat undangan
+    <input id="alamat" inputmode="url" autocomplete="off">
+  </label>
+  <label>Daftar tamu
+    <textarea id="daftar" rows="6" placeholder="Budi Santoso&#10;Keluarga Ibu Sri&#10;Rina dan pasangan"></textarea>
+  </label>
+  <label>Pesan WhatsApp
+    <textarea id="pesan" rows="5"></textarea>
+  </label>
+  <p class="tautan" style="text-align:left">Tulis {nama} dan {link}, nanti otomatis diganti.</p>
+  <div class="dua">
+    <button class="tombol" id="buat" type="button">Buat link</button>
+    <button class="tombol garis" id="salinSemua" type="button" disabled>Salin semua</button>
+  </div>
+  <ul class="daftar-link" id="hasil"></ul>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="tamu.js"></script>
+</body>
+</html>
