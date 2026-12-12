@@ -442,3 +442,8 @@ html.tanpa-splash #splash { display: none; }
 
 .contoh-atas { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; padding: 8px 10px; border-radius: 14px; background: var(--card); border: 1.5px dashed var(--ln); font-size: 12.5px; color: var(--mu); font-weight: 600; }
 .contoh-atas a { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 99px; background: var(--tx); color: var(--card); font-weight: 700; font-size: 13px; }
+
+.bayar-chat { margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--am); color: var(--tx); font-size: 14px; line-height: 1.45; text-align: center; }
+/* harga coret: harga lama di atas, tombol tidak terdorong keluar kartu */
+.baris b:has(s) { display: flex; flex-direction: column; line-height: 1.15; }
+.baris b s { margin-right: 0; }

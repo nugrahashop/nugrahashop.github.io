@@ -65,7 +65,7 @@
     'Subtotal': 'Subtotal', 'Total': 'Total', 'Pesan via WhatsApp': 'Order via WhatsApp', 'Pesan sudah terisi otomatis, kamu tinggal tekan kirim.': 'The message is filled in, just tap send.',
     'Keranjang masih kosong': 'Your cart is empty', 'Yuk pilih menu favoritmu dulu.': 'Pick your favorite menu first.', 'Lihat menu': 'See menu',
     'Pesan rame-rame': 'Group order', 'Kumpulkan pesanan teman, kirim sekali.': 'Collect friends\u2019 orders, send once.', 'Aktif': 'On', 'Mulai': 'Start', 'Selesai': 'Stop', 'Untuk siapa?': 'For whom?', 'Nama teman': 'Friend\u2019s name',
-    'Kartu stempel': 'Stamp card', 'Beli 9, gratis 1. Stempel tersimpan di HP ini.': 'Buy 9, get 1 free. Stamps are saved on this phone.', 'Selamat, kamu dapat 1 gratis. Tunjukkan ke kasir.': 'You got 1 free. Show this to the cashier.',
+    'Kartu stempel': 'Stamp card', 'Info pembayaran dikirim penjual lewat chat WhatsApp.': 'The seller will send payment details in the WhatsApp chat.', 'Beli 9, gratis 1. Stempel tersimpan di HP ini.': 'Buy 9, get 1 free. Stamps are saved on this phone.', 'Selamat, kamu dapat 1 gratis. Tunjukkan ke kasir.': 'You got 1 free. Show this to the cashier.',
     'Kata pelanggan': 'What customers say', 'contoh': 'sample', 'Pesanan dikirim ke WhatsApp': 'Order sent to WhatsApp', 'Tinggal bayar, lalu kirim bukti bayar di chat yang sama.': 'Pay, then send the proof in the same chat.',
     'Total bayar': 'Total to pay', 'Transfer': 'Transfer', 'Contoh QRIS': 'Sample QRIS', 'Salin': 'Copy', 'Tersalin': 'Copied', 'Kembali ke menu': 'Back to menu', 'Stempel kamu': 'Your stamps',
     'Masuk keranjang': 'Added to cart', 'Pesanan diubah': 'Order updated', 'ditambahkan': 'added', 'Paket masuk keranjang': 'Bundle added', 'Toko sedang tutup': 'The shop is closed', 'Isi nama kamu dulu ya': 'Please fill in your name',
@@ -222,6 +222,10 @@
     T.menu = menu; var kat = []; menu.forEach(function (m) { if (kat.indexOf(m.kat) < 0) kat.push(m.kat); });
     T.kategori = ['Semua'].concat(kat); T.pasangan = {};
     T.kategoriEn = {}; list.forEach(function (r) { if (r.kategori && r.kategori_en) T.kategoriEn[r.kategori] = r.kategori_en; });
+    /* data milik klien: buang isi contoh yang tidak ada di Sheets */
+    T.klien = true; T.paket = null; T.ulasan = null; T.uap = false;
+    T.contohCari = (menu[0].nama.split(/\s+/)[0] || '').toLowerCase();
+    var fp = menu.filter(function (m) { return m.foto; })[0]; T.heroCadangan = fp ? fp.foto : '';
   }
   function terapkanInfo(rows) {
     var I = {}, alias = { nomor_wa: 'wa', whatsapp: 'wa', no_wa: 'wa', banner_promo: 'banner', promo: 'banner', nama_toko: 'nama', estimasi_siap: 'estimasi', jam_buka_senin: 'jam_senin', jam_buka_selasa: 'jam_selasa', jam_buka_rabu: 'jam_rabu', jam_buka_kamis: 'jam_kamis', jam_buka_jumat: 'jam_jumat', jam_buka_sabtu: 'jam_sabtu', jam_buka_minggu: 'jam_minggu', jam_buka_jum_at: 'jam_jumat', pesan_tutup: 'pesan_tutup', link_maps: 'maps', google_maps: 'maps', foto_qris: 'qris', foto_utama: 'hero', jam_minggu: 'jam_minggu' };
@@ -232,7 +236,7 @@
     });
     if (I.nama) { T.nama = I.nama; T.inisial = I.nama.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
     ['slogan', 'judul', 'slogan_en', 'judul_en', 'banner_en', 'alamat', 'estimasi', 'banner', 'libur', 'maps'].forEach(function (k) { if (I[k] !== undefined) T[k] = I[k]; });
-    if (I.qris) T.qris = fotoURL(I.qris); if (I.hero) T.hero = fotoURL(I.hero);
+    if (I.qris) T.qris = fotoURL(I.qris); if (I.hero) { T.hero = fotoURL(I.hero); T.heroDariSheets = true; }
     if (I.wa) T.wa = nomorWA(I.wa); if (I.telepon) T.telepon = nomorWA(I.telepon);
     if (menitKe(I.jam_buka) != null) T.bukaM = menitKe(I.jam_buka); if (menitKe(I.jam_tutup) != null) T.tutupM = menitKe(I.jam_tutup);
     T.jadwal = T.jadwal || {};
@@ -244,6 +248,15 @@
     if (I.ongkir) T.area = I.ongkir.split(';').map(function (s) { var p = s.split(':'); return { n: (p[0] || '').trim(), o: angka(p[1]), e: (p[2] || '').trim() }; }).filter(function (a) { return a.n; });
     if (I.bank || I.norek) T.bank = { nama: I.bank || '', norek: I.norek || '', an: I.atas_nama || T.nama };
     if (I.paket_aktif !== undefined && !ya(I.paket_aktif)) T.paket = null;
+    T.klien = true;
+    if (!I.qris) T.qris = ''; if (!(I.bank || I.norek)) T.bank = null;
+    if (I.kode_promo === undefined) T.promo = null;
+    if (I.banner === undefined) T.banner = '';
+    if (!I.ongkir) T.area = [];
+    if (I.judul === undefined) T.judul = I.slogan_judul || T.nama;
+    if (I.jam_ramai !== undefined) T.jamRame = String(I.jam_ramai).split(/[^\d]+/).filter(Boolean).map(Number); else T.jamRame = [];
+    if (I.estimasi_ramai) T.estimasiRame = I.estimasi_ramai;
+    T.slogan_en = I.slogan_en || ''; T.judul_en = I.judul_en || ''; T.banner_en = I.banner_en || '';
   }
   function ambil(url) {
     return new Promise(function (ok, gagal) {
@@ -255,7 +268,7 @@
     var kerja = [];
     if (C.menuCSV) kerja.push(ambil(C.menuCSV).then(function (s) { terapkanMenu(keObjek(parseCSV(s))); }).catch(function () { console.warn('Menu Sheets gagal dimuat, pakai data contoh'); }));
     if (C.infoCSV) kerja.push(ambil(C.infoCSV).then(function (s) { terapkanInfo(parseCSV(s)); }).catch(function () { console.warn('Info Sheets gagal dimuat, pakai data contoh'); }));
-    return Promise.all(kerja);
+    return Promise.all(kerja).then(function () { if (T.klien && T.heroCadangan && !T.heroDariSheets) T.hero = T.heroCadangan; });
   }
 
   /* ---------- state ---------- */
@@ -320,7 +333,7 @@
       '<section class="hero"><div class="hero-f">' + gambar(T.hero, '', 'kb') + '</div>' +
       (T.uap && !REDUKSI ? '<div class="uap" aria-hidden="true"><i></i><i></i><i></i></div>' : '') +
       '<div class="hero-t"><h1>' + esc(en(T, 'judul')) + '</h1><p>' + esc(en(T, 'slogan')) + '</p>' +
-      '<div class="hero-i">' + (rame() ? '<span class="rame">' + ikon.api + t('Lagi rame, siap') + ' ' + esc(MNT(estimasi())) + '</span>' : '<span>' + ikon.jam + t('Siap') + ' ' + esc(MNT(estimasi())) + '</span>') + '<span>' + ikon.motor + t('Bisa diantar') + '</span></div></div></section>' +
+      '<div class="hero-i">' + (rame() ? '<span class="rame">' + ikon.api + t('Lagi rame, siap') + ' ' + esc(MNT(estimasi())) + '</span>' : '<span>' + ikon.jam + t('Siap') + ' ' + esc(MNT(estimasi())) + '</span>') + (T.area && T.area.length ? '<span>' + ikon.motor + t('Bisa diantar') + '</span>' : '') + '</div></div></section>' +
       (!sts.buka ? '<div class="tutupinfo">' + ikon.jam + '<span>' + sts.teks + '. ' + (sts.pesan ? esc(sts.pesan) + ' ' : '') + (BHS === 'en' ? 'You can still browse the menu.' : 'Menu tetap bisa dilihat.') + '</span></div>' : '') +
       '<label class="cari">' + ikon.cari + '<span class="sr">' + t('Cari menu, misal') + '</span><input id="cari" type="search" placeholder="' + t('Cari menu, misal') + ': ' + esc(T.contohCari || '') + '" value="' + esc(st.cari) + '"></label>' +
       (lo ? '<div class="lagi"><div class="lagi-i">' + ikon.ulang + '</div><div><b>' + t('Pesan lagi?') + '</b><span>' + esc(lo.ringkas) + '</span></div><button data-lagi>' + t('Pesan lagi') + '</button></div>' : '') +
@@ -396,7 +409,7 @@
   function popCart() {
     if (!st.cart.length) return popKosong();
     var h = hitung(), sts = statusToko();
-    var cara = [{ v: 'Ambil sendiri', i: ikon.tas }, { v: 'Diantar', i: ikon.motor }, { v: 'Makan di tempat', i: ikon.meja }];
+    var cara = [{ v: 'Ambil sendiri', i: ikon.tas }, { v: 'Diantar', i: ikon.motor }, { v: 'Makan di tempat', i: ikon.meja }].filter(function (c) { return c.v !== 'Diantar' || (T.area && T.area.length); });
     var daftar;
     if (st.grup) {
       var grup = {}, urut = [];
@@ -428,15 +441,21 @@
     var q = qrcode(0, 'M'); q.addData(teks); q.make();
     return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
   }
+  function bayarHTML(tab) {
+    var adaQ = !!T.qris || !T.klien, adaB = !!T.bank;
+    if (!adaQ && !adaB) return '<p class="bayar-chat">' + t('Info pembayaran dikirim penjual lewat chat WhatsApp.') + '</p>';
+    if (!adaQ) tab = 'tf'; if (!adaB) tab = 'qris';
+    var tabs = adaQ && adaB ? '<div class="tabs" role="tablist"><button role="tab" aria-selected="' + (tab === 'qris') + '" class="' + (tab === 'qris' ? 'on' : '') + '" data-tab="qris">QRIS</button><button role="tab" aria-selected="' + (tab === 'tf') + '" class="' + (tab === 'tf' ? 'on' : '') + '" data-tab="tf">' + t('Transfer') + '</button></div>' : '';
+    return tabs + (tab === 'qris' ? '<div class="qris">' + (T.qris ? '<img src="' + esc(T.qris) + '" alt="QRIS">' : qrSvg('CONTOH QRIS ' + T.nama + '. Bukan kode bayar asli.') + '<small>' + t('Contoh QRIS') + '</small>') + '</div>'
+      : '<div class="rek"><div><small>' + esc(T.bank.nama) + ', a.n. ' + esc(T.bank.an) + '</small><b>' + esc(T.bank.norek) + '</b></div><button data-salin="' + esc(T.bank.norek.replace(/\s/g, '')) + '">' + ikon.salin + '<span>' + t('Salin') + '</span></button></div>');
+  }
   function popSukses() {
     var s = SUKSES, tab = s.tab || 'qris', stp = s.stpBaru, lama = s.klaim ? 0 : s.stpLama;
     return '<div class="pop sukses" role="dialog" aria-modal="true" aria-label="' + t('Pesanan dikirim ke WhatsApp') + '"><button class="tutup" data-selesai aria-label="' + t('Tutup') + '">' + ikon.x + '</button>' +
       '<div class="ok-c"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="okc" cx="26" cy="26" r="23" fill="none" stroke="currentColor" stroke-width="3"/><path class="okp" d="m15 27 7 7 15-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
       '<h3>' + t('Pesanan dikirim ke WhatsApp') + '</h3><p class="sub">' + t('Tinggal bayar, lalu kirim bukti bayar di chat yang sama.') + '</p>' +
       '<div class="tb"><span>' + t('Total bayar') + '</span><b>' + rp(s.tot) + '</b></div>' +
-      '<div class="tabs" role="tablist"><button role="tab" aria-selected="' + (tab === 'qris') + '" class="' + (tab === 'qris' ? 'on' : '') + '" data-tab="qris">QRIS</button><button role="tab" aria-selected="' + (tab === 'tf') + '" class="' + (tab === 'tf' ? 'on' : '') + '" data-tab="tf">' + t('Transfer') + '</button></div>' +
-      (tab === 'qris' ? '<div class="qris">' + (T.qris ? '<img src="' + esc(T.qris) + '" alt="QRIS">' : qrSvg('CONTOH QRIS ' + T.nama + '. Bukan kode bayar asli.') + '<small>' + t('Contoh QRIS') + '</small>') + '</div>'
-        : '<div class="rek"><div><small>' + esc(T.bank.nama) + ', a.n. ' + esc(T.bank.an) + '</small><b>' + esc(T.bank.norek) + '</b></div><button data-salin="' + esc(T.bank.norek.replace(/\s/g, '')) + '">' + ikon.salin + '<span>' + t('Salin') + '</span></button></div>') +
+      bayarHTML(tab) +
       '<div class="sp-mini"><span>' + t('Stempel kamu') + '</span><div class="sp-d kecil">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<i class="' + (i < stp ? 'isi' : '') + (i >= lama && i < stp ? ' cap' : '') + '" style="--i:' + (i - lama) + '">' + (i < stp ? ikon.cek : '') + '</i>'; }).join('') + '</div><b>' + Math.min(stp, 9) + '/9</b></div>' +
       '<button class="utama" data-selesai>' + t('Kembali ke menu') + '</button></div>';
   }
