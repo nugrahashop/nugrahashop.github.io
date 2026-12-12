@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesan Online</title>
+<meta name="description" content="Lihat menu dan pesan langsung lewat WhatsApp.">
+<meta name="theme-color" content="#FBF8F4">
+<!-- Gambar pratinjau saat link dibagikan di WhatsApp. Setelah upload, ganti og.jpg jadi link lengkap, misal https://kedaiteduh.my.id/og.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pesan Online lewat WhatsApp">
+<meta property="og:description" content="Lihat menu, atur pesanan, kirim lewat WhatsApp.">
+<meta property="og:image" content="https://purnanugraha.my.id/order/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="toko.css">
+<script>
+  try { var q = new URLSearchParams(location.search); if (q.get('splash') === '0' || sessionStorage.getItem('toko-splash') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tanpa-splash'); } catch (e) {}
+  try { var g = JSON.parse(localStorage.getItem('toko-gelap')); if (g === null) g = matchMedia('(prefers-color-scheme: dark)').matches; if (new URLSearchParams(location.search).get('gelap')) g = new URLSearchParams(location.search).get('gelap') === '1'; if (g) document.documentElement.classList.add('gelap'); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="sp-l"><div class="sp-b"><svg viewBox="0 0 76 76" fill="none"><rect x="4" y="4" width="68" height="68" rx="20" stroke="currentColor" stroke-width="3"/></svg><span class="sp-i"></span></div><span class="sp-n"></span></div></div>
+<main id="hal"></main>
+<div id="barw"></div>
+<div id="lapis"></div>
+<div id="konfeti" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="qrcode.js"></script>
+<script src="toko.js"></script>
+<script>
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+</script>
+</body>
+</html>
