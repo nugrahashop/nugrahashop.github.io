@@ -37,6 +37,8 @@
   $('#fotoUtama').src = 'cp-' + kunci + '.webp';
   $('#fotoWanita').src = 'wn-' + kunci + '.webp';
   $('#fotoPria').src = 'pr-' + kunci + '.webp';
+  var ORN = { jawa: 'tropis', floral: 'pink', mewah: 'putih', minang: 'merah', putih: 'putih' }[kunci] || 'pink';
+  root.setProperty('--orn-l', 'url(dk-' + ORN + '-l.webp)'); root.setProperty('--orn-r', 'url(dk-' + ORN + '-r.webp)');
   T.dress.forEach(function (c) { var s = document.createElement('span'); s.style.background = c; $('#dress').appendChild(s); });
 
   /* peta & kalender */
@@ -130,7 +132,7 @@
     var daftar = [].slice.call(s.querySelectorAll('.rv')); if (s.classList.contains('rv')) daftar.unshift(s);
     daftar.forEach(function (el, i) { el.style.transitionDelay = (i * 75) + 'ms'; });
   });
-  document.querySelectorAll('.rv').forEach(function (el) { io ? io.observe(el) : el.classList.add('muncul'); });
+  document.querySelectorAll('.rv, .mp, .mp-monogram').forEach(function (el) { io ? io.observe(el) : el.classList.add('muncul'); });
 
   /* musik */
   var lagu = $('#lagu'), tMusik = $('#musik');
