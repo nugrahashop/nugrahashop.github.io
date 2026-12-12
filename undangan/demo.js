@@ -86,8 +86,9 @@
   document.querySelectorAll('.salin').forEach(function (b) {
     b.addEventListener('click', function () {
       var teks = b.getAttribute('data-salin');
-      var ok = function () { b.classList.add('tersalin'); b.textContent = 'Tersalin'; toast('Nomor tersalin');
-        setTimeout(function () { b.classList.remove('tersalin'); b.textContent = 'Salin nomor'; }, 1800); };
+      var tx = b.querySelector('.teks-salin') || b;
+      var ok = function () { b.classList.add('tersalin'); tx.textContent = 'Tersalin'; toast('Tersalin');
+        setTimeout(function () { b.classList.remove('tersalin'); tx.textContent = 'Salin nomor'; }, 1800); };
       if (navigator.clipboard) navigator.clipboard.writeText(teks).then(ok, ok); else ok();
     });
   });
