@@ -71,3 +71,38 @@ var TOKO = {
 /* jadwal per hari contoh (menit sejak 00.00); di Google Sheets cukup tulis "08.00-22.00" atau "Libur" */
 TOKO.kopi.jadwal = { sabtu: [480, 1380], minggu: [480, 1380] };
 TOKO.kue.jadwal = { minggu: [600, 1080] };
+
+/* Versi bahasa Inggris (tombol ID/EN). Kalau kosong, otomatis pakai bahasa Indonesia. Di Google Sheets: kolom nama_en, keterangan_en, kategori_en. */
+(function () {
+  var E = {
+    aren: ['Iced Palm Sugar Milk Coffee', 'Espresso, fresh milk, real palm sugar.'],
+    americano: ['Americano', 'Black, light, refreshing.'],
+    matcha: ['Matcha Latte', 'Japanese matcha with milk.'],
+    cokelat: ['Iced Chocolate', 'Rich chocolate, not too sweet.'],
+    tubruk: ['Tubruk Coffee', 'Local robusta, brewed hot.'],
+    thaitea: ['Thai Tea', 'Thai tea with milk.'],
+    mie: ['Fried Noodles with Egg', 'Stir-fried noodles, vegetables, sunny-side egg.'],
+    nasgor: ['Teduh Fried Rice', 'Chicken fried rice with cucumber pickles.'],
+    roti: ['Choco Cheese Toast', 'Melted chocolate and cheese.'],
+    tahu: ['Salt and Chili Tofu', 'Crispy tofu, chili, garlic.'],
+    pisang: ['Fried Banana', 'Kepok banana, crispy batter.'],
+    kentang: ['French Fries', 'Savory, sea salt.'],
+    tart: ['Strawberry Tart', 'Vanilla custard, fresh strawberries.'],
+    brownies: ['Fudgy Brownies', '4 pieces, rich chocolate.'],
+    pandan: ['Pandan Chiffon Cake', 'Soft, real pandan aroma.'],
+    lapis: ['Lapis Legit Layer Cake', 'Spiced, rich butter.'],
+    croissant: ['Butter Croissant', 'Crispy and flaky.'],
+    nastar: ['Pineapple Tarts (jar)', 'Homemade pineapple jam.']
+  };
+  ['kopi', 'kue'].forEach(function (k) { TOKO[k].menu.forEach(function (m) { if (E[m.id]) { m.nama_en = E[m.id][0]; m.ket_en = E[m.id][1]; } }); });
+  var k = TOKO.kopi, c = TOKO.kue;
+  k.judul_en = 'Relax with coffee, order with a tap.'; k.slogan_en = 'Palm sugar milk coffee and warm snacks, ready for pickup or delivery.';
+  c.judul_en = 'Homemade cakes, just sweet enough.'; c.slogan_en = 'Homemade cakes baked every morning. Great as gifts, with a greeting card.';
+  k.kategoriEn = { 'Kopi': 'Coffee', 'Non kopi': 'Non-coffee', 'Makanan': 'Food', 'Camilan': 'Snacks' };
+  c.kategoriEn = { 'Bolu': 'Sponge cake', 'Kue potong': 'Cake slices', 'Roti': 'Bread', 'Kering': 'Cookies' };
+  k.paket.judul_en = 'Teduh Morning Bundle'; k.paket.isi_en = 'Iced Palm Sugar Milk Coffee + Choco Cheese Toast';
+  c.paket.judul_en = 'Sweet Hampers Bundle'; c.paket.isi_en = 'Brownies + Pineapple Tarts + greeting card';
+  k.banner_en = 'Use code TEDUH10 to save 10% today'; c.banner_en = 'Order hampers a day ahead, use code MANIS10 to save 10%';
+  var U = { Dimas: 'The palm sugar iced coffee is just right, not too sweet. Ordering on the site is really fast.', Sari: 'I can pick less sugar and less ice, no long typing.', Bayu: 'The fried noodles are tasty and arrived still warm.', Nadia: 'Tart for my mom\u2019s birthday, the card was written neatly.', Rizky: 'Truly fudgy brownies, ordering a day ahead was fine.', Wulan: 'The gift box is pretty, perfect as a present.' };
+  [k, c].forEach(function (s) { (s.ulasan || []).forEach(function (u) { if (U[u.n]) u.t_en = U[u.n]; }); });
+})();
