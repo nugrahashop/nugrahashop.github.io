@@ -319,12 +319,27 @@
     urut.forEach(function (d) { var x = teks(jadwalHari(d)), L = out[out.length - 1]; if (L && L.x === x) L.b = d; else out.push({ a: d, b: d, x: x }); });
     return out.map(function (g) { return [nm[g.a] + (g.a !== g.b ? ' ' + t('sampai') + ' ' + nm[g.b] : ''), g.x]; });
   }
+  /* Daftar contoh web order: toko bawaan + contoh terpisah JAJANIN. */
+  var CONTOH_LUAR = [{ nama: 'JAJANIN', sub: 'Jajanan', sub_en: 'Snacks', href: 'jajanin.html', aksen: '#9A5A43' }];
+  function daftarContoh() {
+    var dalam = Object.keys(TOKO).map(function (k) {
+      return { nama: k === 'kue' ? 'Dapur Rara' : TOKO[k].nama, sub: k === 'kopi' ? 'Kafe' : 'Kue', sub_en: k === 'kopi' ? 'Cafe' : 'Cake', href: '?t=' + k, aksen: TOKO[k].aksen, aktif: k === KODE };
+    });
+    return dalam.concat(CONTOH_LUAR);
+  }
+  function tombolContoh() {
+    return '<div class="contoh-list">' + daftarContoh().map(function (c) {
+      var sub = BHS === 'en' ? c.sub_en : c.sub;
+      var isi = '<i style="--dot:' + esc(c.aksen) + '"></i><span><b>' + esc(c.nama) + '</b><small>' + esc(sub) + '</small></span>' + (c.aktif ? '<em aria-label="' + t('Sedang dibuka') + '">\u2713</em>' : '<em aria-hidden="true">\u2192</em>');
+      return c.aktif ? '<span class="contoh-btn aktif" aria-current="page">' + isi + '</span>' : '<a class="contoh-btn" href="' + esc(c.href) + '">' + isi + '</a>';
+    }).join('') + '</div>';
+  }
   function halaman() {
     var sts = statusToko();
     var menu = T.menu.filter(function (m) { return (st.kat === 'Semua' || m.kat === st.kat) && (!st.cari || (m.nama + ' ' + (m.nama_en || '')).toLowerCase().indexOf(st.cari.toLowerCase()) > -1); });
     var lo = lastOrder(), p = T.paket, n = jumlahItem(), stp = stempel() % 10;
     var mapsUrl = T.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(T.nama + ' ' + T.alamat));
-    return (!C.menuCSV && window.self === window.top ? '<nav class="contoh-atas" aria-label="' + t('Contoh web order lain') + '"><span>' + t('Contoh web order lain') + '</span>' + Object.keys(TOKO).filter(function (k) { return k !== KODE; }).map(function (k) { return '<a href="?t=' + k + '">' + esc(TOKO[k].nama) + ' ›</a>'; }).join('') + '</nav>' : '') + '<header class="atas"><div class="logo" aria-hidden="true">' + esc(T.inisial) + '</div><div class="nm"><b>' + esc(T.nama) + '</b>' +
+    return (!C.menuCSV && window.self === window.top ? '<nav class="contoh-atas" aria-label="' + t('Contoh web order lain') + '"><span class="contoh-label">' + t('Contoh web order lain') + '</span>' + tombolContoh() + '</nav>' : '') + '<header class="atas"><div class="logo" aria-hidden="true">' + esc(T.inisial) + '</div><div class="nm"><b>' + esc(T.nama) + '</b>' +
       '<span class="status ' + (sts.buka ? 'on' : 'off') + '"><i></i>' + sts.teks + '</span></div>' +
       '<button class="ib teks" data-bahasa aria-label="' + t('Ganti bahasa') + '">' + (BHS === 'en' ? 'ID' : 'EN') + '</button>' +
       '<button class="ib" data-gelap aria-label="' + t('Mode gelap') + '" aria-pressed="' + !!GELAP + '">' + (GELAP ? ikon.matahari : ikon.bulan) + '</button>' +
@@ -351,7 +366,7 @@
       '<div class="jamb">' + jadwalRingkas().map(function (r) { return '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') + '</div>' +
       '<div class="dua"><a class="btn2" href="' + esc(mapsUrl) + '" target="_blank" rel="noopener">' + ikon.pin + t('Buka Maps') + '</a><a class="btn2" href="tel:+' + esc(T.telepon || T.wa) + '">' + ikon.telp + t('Telepon') + '</a></div></section>' +
       '<button class="bagi" data-bagi>' + ikon.bagi + t('Bagikan menu') + '</button>' +
-      (!C.menuCSV ? '<div class="contoh"><span>' + t('Ini toko contoh. Lihat contoh lain:') + '</span>' + Object.keys(TOKO).filter(function (k) { return k !== KODE; }).map(function (k) { return '<a href="?t=' + k + '">' + esc(TOKO[k].nama) + '</a>'; }).join('') + '</div>' : '') +
+      (!C.menuCSV ? '<nav class="contoh" aria-label="' + t('Contoh web order lain') + '"><span class="contoh-label">' + t('Ini toko contoh. Lihat contoh lain:') + '</span>' + tombolContoh() + '</nav>' : '') +
       '<footer class="kaki"><b>' + esc(T.nama) + '</b><span>' + t('Pesan cepat lewat WhatsApp.') + '</span>' + (KREDIT ? '<small>' + esc(KREDIT) + '</small>' : '') + '</footer>';
   }
   function bar() {
@@ -809,7 +824,7 @@
   var EN2 = {
     'Libur': 'Closed', 'Isi nama kamu dulu ya': 'Please fill in your name', 'Masuk keranjang': 'Added to cart', 'Pesanan diubah': 'Order updated', 'ditambahkan': 'added',
     'Paket masuk keranjang': 'Bundle added to cart', 'Nomor rekening disalin': 'Account number copied', 'Saya': 'Me', 'Pesan rame-rame aktif. Pilih nama di tiap menu.': 'Group order on. Pick a name for each item.',
-    'Pesan rame-rame selesai': 'Group order off', 'Pesan online': 'Order online', 'Ini toko contoh. Lihat contoh lain:': 'This is a sample shop. See another sample:', 'Contoh web order lain': 'More order website samples', 'Cek menu': 'Check out the menu of', 'bisa pesan langsung lewat WhatsApp': 'order straight on WhatsApp'
+    'Pesan rame-rame selesai': 'Group order off', 'Pesan online': 'Order online', 'Ini toko contoh. Lihat contoh lain:': 'This is a sample shop. See another sample:', 'Contoh web order lain': 'More order website samples', 'Sedang dibuka': 'Open now', 'Cek menu': 'Check out the menu of', 'bisa pesan langsung lewat WhatsApp': 'order straight on WhatsApp'
   };
   Object.keys(EN2).forEach(function (k) { if (!EN[k]) EN[k] = EN2[k]; });
 
