@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pernikahan Arya &amp; Laras</title>
+<meta name="description" content="Undangan pernikahan Arya & Laras. Contoh undangan digital dari Nugraha Shop.">
+<meta property="og:title" content="Undangan Pernikahan Arya & Laras">
+<meta property="og:description" content="Contoh undangan digital. Ketuk untuk membuka undangan.">
+<meta property="og:image" content="https://purnanugraha.my.id/undangan/og.jpg">
+<meta name="theme-color" content="#3b0f18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontTema" rel="stylesheet" href="">
+<link rel="stylesheet" href="gerbang.css">
+<link rel="stylesheet" href="surat.css">
+</head>
+<body class="terkunci">
+<div class="latar" aria-hidden="true"><div class="latar-foto"></div><div class="latar-redup"></div></div>
+<canvas id="langit" aria-hidden="true"></canvas>
+<canvas id="kelopak" aria-hidden="true"></canvas>
+
+<!-- GERBANG opsional (?buka=) -->
+<div id="pintu" class="pintu" hidden>
+  <div class="gerbang" id="gerbang" role="button" tabindex="0" aria-label="Ketuk untuk membuka gerbang">
+    <div class="gb kiri"><div class="lapis"></div><div class="bayang"></div></div>
+    <div class="gb kanan"><div class="lapis"></div><div class="bayang"></div></div>
+    <div class="cahaya" aria-hidden="true"></div>
+    <div class="kerlip" aria-hidden="true"></div>
+    <i class="depan dk-l" aria-hidden="true"></i><i class="depan dk-r" aria-hidden="true"></i>
+    <div class="gb-pil">
+      <span class="kecil"><span data-t="kepada">Kepada Yth.</span> <b class="isi-tamu">Bapak/Ibu/Saudara/i</b></span>
+      <strong data-t="ketukGerbang">Ketuk untuk membuka</strong>
+    </div>
+  </div>
+</div>
+
+<!-- SAMPUL (isi panggung dibuat per tema oleh surat.js) -->
+<div id="sampul" class="sampul">
+  <div class="s-atas">
+    <p class="caps s-label" data-t="undanganNikah">Undangan Pernikahan</p>
+    <h1 class="nama-s"><span class="n1">Arya</span> <span class="dan">&amp;</span> <span class="n2">Laras</span></h1>
+    <p class="caps s-tgl isi-tglpendek"></p>
+  </div>
+  <div class="panggung" id="panggung"></div>
+  <div class="s-bawah">
+    <p class="s-untuk" data-t="untuk">Untuk</p>
+    <p class="tamu isi-tamu">Bapak/Ibu/Saudara/i</p>
+    <button class="pil" id="tombolBuka" type="button"><span data-t="bukaUndangan">Buka Undangan</span></button>
+  </div>
+</div>
+
+<div class="atas-kanan">
+  <button id="bahasa" class="bahasa" type="button" aria-label="Ganti bahasa"><span class="b-id">ID</span><span class="b-en">EN</span></button>
+</div>
+<button id="gantiTema" class="ganti-tema" type="button" hidden><span data-t="gantiTema">Tema</span></button>
+<div id="lembarTema" class="lembar-tema" hidden><div class="lt-isi"><p class="caps" data-t="pilihTema">Pilih tema</p><div id="daftarTema" class="lt-grid"></div></div></div>
+
+<main id="isi" aria-hidden="true">
+  <section class="hero" id="atas">
+    <div class="hero-bingkai rv">
+      <div class="hb-hias" aria-hidden="true"></div>
+      <figure class="pasangan-hero"><img id="fotoPasangan" alt="Foto contoh pengantin Arya dan Laras"><figcaption>Foto contoh Arya &amp; Laras</figcaption></figure>
+      <div class="hb-isi">
+        <p class="caps kecil-caps" data-t="kamiMenikah">Kami menikah</p>
+        <h2 class="nama-h"><span>Arya</span><i>&amp;</i><span>Laras</span></h2>
+        <p class="caps kecil-caps isi-hari"></p>
+      </div>
+    </div>
+    <i class="stiker st-a" aria-hidden="true"></i><i class="stiker st-b" aria-hidden="true"></i>
+    <a class="ketuk rv" href="#kutipan"><span data-t="geserLihat">Geser untuk melihat</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <section class="sek sek-kutip" id="kutipan">
+    <div class="kartu rv"><i class="ornamen o-atas" aria-hidden="true"></i>
+      <p class="kutip isi-kutip"></p>
+      <p class="caps kecil-caps isi-sumber"></p>
+    </div>
+  </section>
+
+  <section class="sek sek-mempelai" id="mempelai">
+    <h3 class="judul rv" data-t="mempelai">Mempelai</h3>
+    <p class="teks rv" data-t="pembukaMempelai">Dengan memohon rahmat dan ridha-Nya, kami bermaksud menyelenggarakan pernikahan</p>
+    <div class="mempelai">
+      <article class="orang rv"><div class="foto"><img id="fotoWanita" alt="Laras"></div>
+        <h4 class="nama-o">Laras Putri Anindita</h4><p class="teks kecil" data-t="ortuW">Putri pertama dari Bapak Wahyu Santoso &amp; Ibu Rina Lestari</p></article>
+      <div class="dan-besar rv" aria-hidden="true">&amp;</div>
+      <article class="orang rv"><div class="foto"><img id="fotoPria" alt="Arya"></div>
+        <h4 class="nama-o">Arya Pratama Wijaya</h4><p class="teks kecil" data-t="ortuP">Putra kedua dari Bapak Hendra Wijaya &amp; Ibu Sari Wulandari</p></article>
+    </div>
+  </section>
+
+  <section class="sek sek-hitung">
+    <h3 class="judul rv" data-t="saveDate">Menuju Hari Bahagia</h3>
+    <div class="hitung rv" id="hitung">
+      <div class="h"><b data-h="d">000</b><span data-t="hari">Hari</span></div>
+      <div class="h"><b data-h="h">00</b><span data-t="jam">Jam</span></div>
+      <div class="h"><b data-h="m">00</b><span data-t="menit">Menit</span></div>
+      <div class="h"><b data-h="s">00</b><span data-t="detik">Detik</span></div>
+    </div>
+    <div class="baris-tombol rv">
+      <a class="pil" id="kalGoogle" target="_blank" rel="noopener"><span data-t="kalGoogle">Google Calendar</span></a>
+      <button class="pil garis" id="kalIcs" type="button"><span data-t="kalIcs">Kalender HP (.ics)</span></button>
+    </div>
+    <p class="kecil-teks rv" data-t="pengingat">Sudah termasuk pengingat sehari dan 3 jam sebelum acara.</p>
+  </section>
+
+  <section class="sek sek-acara" id="acara">
+    <h3 class="judul rv" data-t="detailAcara">Detail Acara</h3>
+    <div class="acara">
+      <div class="kartu rv"><p class="caps kecil-caps" data-t="akad">Akad Nikah</p><p class="besar isi-jamakad"></p><p class="teks isi-hari"></p></div>
+      <div class="kartu rv"><p class="caps kecil-caps" data-t="resepsi">Resepsi</p><p class="besar isi-jamresepsi"></p><p class="teks isi-hari"></p></div>
+    </div>
+    <div class="kartu lokasi rv">
+      <p class="caps kecil-caps" data-t="lokasi">Lokasi</p>
+      <p class="besar isi-tempat"></p>
+      <p class="teks isi-alamat"></p>
+      <a class="pil" id="tombolPeta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="peta">Buka Google Maps</span></a>
+    </div>
+  </section>
+
+  <section class="sek sek-dress" id="dress" hidden>
+    <h3 class="judul rv" data-t="dressJudul">Panduan Busana</h3>
+    <p class="teks rv" data-t="dressKet">Kami senang bila kamu memakai warna-warna lembut ini. Ketuk warna favoritmu.</p>
+    <div class="dress-warna rv" id="dressWarna" role="group" aria-label="Pilihan warna busana"></div>
+    <p class="dress-pilih rv" id="dressPilih" aria-live="polite"></p>
+    <p class="kecil-teks rv" data-t="dressHindari">Mohon hindari warna putih dan krem terang, khusus untuk mempelai.</p>
+  </section>
+
+  <section class="sek sek-cerita" id="cerita">
+    <h3 class="judul rv" data-t="ceritaKami">Kisah Kami</h3>
+    <ol class="lini" id="lini">
+      <li class="rv"><div class="foto"><img src="g1.webp" alt=""></div><div><b>2019</b><p data-t="c1">Satu kelas di kursus bahasa, tapi hampir tidak pernah saling sapa.</p></div></li>
+      <li class="rv"><div class="foto"><img src="g2.webp" alt=""></div><div><b>2023</b><p data-t="c2">Bertemu lagi di kota yang sama, lalu jadi sering pulang bareng.</p></div></li>
+      <li class="rv"><div class="foto"><img class="isi-foto-cerita" alt=""></div><div><b>2026</b><p data-t="c3">Lamaran sederhana di rumah, disaksikan kedua keluarga.</p></div></li>
+      <li class="rv"><div class="foto"><img class="isi-foto-sampul" alt=""></div><div><b>2027</b><p data-t="c4">Hari yang kami tunggu, dan kami ingin kamu ada di sana.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sek sek-galeri" id="galeriSek">
+    <h3 class="judul rv" data-t="galeri">Galeri</h3>
+    <div class="galeri" id="galeri"></div>
+    <p class="kecil-teks" data-t="galeriKet">Ketuk foto untuk melihat lebih besar.</p>
+  </section>
+
+  <section class="sek sek-dulu" id="dulu" hidden>
+    <h3 class="judul rv" data-t="duluJudul">Dulu &amp; Sekarang</h3>
+    <p class="teks rv" data-t="duluKet">Geser garisnya, lihat perjalanan kami dari 2019 sampai 2027.</p>
+    <div class="banding rv" id="banding">
+      <img class="bd-img bd-kini" src="g1.webp" alt="">
+      <div class="bd-atas"><img class="bd-img" src="g1.webp" alt=""></div>
+      <span class="bd-label bd-kiri">2019</span><span class="bd-label bd-kanan">2027</span>
+      <div class="bd-garis"><span class="bd-pegangan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+      <input class="bd-range" id="bdRange" type="range" min="0" max="100" value="50" aria-label="Geser perbandingan dulu dan sekarang">
+    </div>
+  </section>
+
+  <section class="sek sek-kuis" id="kuis" hidden>
+    <h3 class="judul rv" data-t="kuisJudul">Seberapa Kenal Kamu?</h3>
+    <p class="teks rv" data-t="kuisKet">Tiga pertanyaan ringan tentang Arya &amp; Laras. Berani coba?</p>
+    <div class="kartu kuis-kartu rv">
+      <div class="kuis-bar" aria-hidden="true"><i id="kuisBarIsi"></i></div>
+      <p class="caps kecil-caps" id="kuisLangkah"></p>
+      <p class="kuis-tanya" id="kuisTanya"></p>
+      <div class="kuis-opsi" id="kuisOpsi"></div>
+      <p class="kuis-hasil" id="kuisHasil" aria-live="polite"></p>
+      <button class="pil garis" id="kuisUlang" type="button" hidden><span data-t="kuisUlang">Main lagi</span></button>
+    </div>
+  </section>
+
+  <section class="sek sek-kado">
+    <h3 class="judul rv" data-t="kado">Tanda Kasih</h3>
+    <p class="teks rv" data-t="kadoKet">Doa restu kalian sudah lebih dari cukup. Bila ingin berbagi tanda kasih, bisa lewat sini.</p>
+    <div class="kado">
+      <div class="kartu rek rv"><p class="caps kecil-caps">Bank Contoh</p><p class="norek">1234 5678 90</p><p class="teks kecil">a.n. Laras Putri</p>
+        <button class="pil salin" type="button" data-salin="1234567890"><span data-t="salinNomor">Salin nomor</span></button></div>
+      <div class="kartu rek rv"><p class="caps kecil-caps">E-wallet Contoh</p><p class="norek">0800 0000 0000</p><p class="teks kecil">a.n. Arya Pratama</p>
+        <button class="pil salin" type="button" data-salin="080000000000"><span data-t="salinNomor">Salin nomor</span></button></div>
+      <div class="kartu rek rv"><p class="caps kecil-caps" data-t="kirimKado">Kirim kado</p><p class="teks">Jl. Contoh Bahagia No. 12, Kota Contoh 55000</p><p class="teks kecil">Penerima: Laras (0800 0000 0000)</p>
+        <button class="pil garis salin" type="button" data-salin="Laras, Jl. Contoh Bahagia No. 12, Kota Contoh 55000, 0800 0000 0000" data-jenis="alamat"><span data-t="salinAlamat">Salin alamat</span></button></div>
+    </div>
+  </section>
+
+  <section class="sek sek-qr">
+    <div class="kartu tiket rv">
+      <p class="caps kecil-caps" data-t="kartuMasuk">Kartu Masuk</p>
+      <div id="qr" class="qr" aria-label="QR kartu masuk"></div>
+      <p class="nama-o isi-tamu"></p>
+      <p class="teks kecil" data-t="qrKet">Tunjukkan QR ini di meja penerima tamu, kehadiranmu langsung tercatat.</p>
+    </div>
+  </section>
+
+  <section class="sek sek-rsvp" id="rsvp">
+    <h3 class="judul rv" data-t="rsvpJudul">Konfirmasi Kehadiran</h3>
+    <div class="kartu form rv">
+      <label class="lbl"><span data-t="nama">Nama</span><input id="rNama" maxlength="40" autocomplete="name"></label>
+      <fieldset class="lbl"><legend data-t="hadirTanya">Apakah kamu akan hadir?</legend>
+        <div class="pilih">
+          <label class="opsi"><input type="radio" name="hadir" value="Hadir" checked><span data-t="hadirYa">Hadir</span></label>
+          <label class="opsi"><input type="radio" name="hadir" value="Tidak hadir"><span data-t="hadirTidak">Tidak hadir</span></label>
+        </div>
+      </fieldset>
+      <label class="lbl"><span data-t="jumlah">Jumlah tamu</span>
+        <select id="rJumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="lbl"><span data-t="ucapan">Ucapan &amp; doa</span><textarea id="rPesan" rows="3" maxlength="240"></textarea></label>
+      <button class="pil penuh" id="rKirim" type="button"><span data-t="kirim">Kirim</span></button>
+    </div>
+    <div class="rekap rv"><div><b id="jmlHadir">0</b><span data-t="rkHadir">tamu hadir</span></div><div><b id="jmlUcapan">0</b><span data-t="rkUcapan">ucapan</span></div></div>
+    <ul class="dinding" id="dinding" aria-live="polite"></ul>
+    <p class="kecil-teks" data-t="demoKet">Demo: ucapan baru muncul langsung di sini. Versi asli tersambung ke Google Sheets milik mempelai.</p>
+  </section>
+
+  <section class="sek penutup">
+    <p class="teks rv" data-t="turut">Turut mengundang keluarga besar kedua mempelai</p>
+    <p class="makasih rv" data-t="terimaKasih">Terima kasih</p>
+    <p class="teks rv" data-t="penutup">Atas doa dan kehadirannya. Sampai jumpa di hari bahagia kami.</p>
+    <h2 class="nama-h kecil-n rv"><span>Arya</span><i>&amp;</i><span>Laras</span></h2>
+    <a class="ke-atas rv" href="#atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="keAtas">Kembali ke atas</span></a>
+    <p class="kecil-teks" data-t="contohKet">Contoh undangan digital dari Nugraha Shop. Semua nama, tanggal, dan rekening hanya contoh.</p>
+  </section>
+</main>
+
+<nav class="nav-bawah" id="navBawah" hidden aria-label="Navigasi undangan">
+  <a href="#atas" data-nav="atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9v11h14V9"/></svg><span data-t="navBeranda">Beranda</span></a>
+  <a href="#mempelai" data-nav="mempelai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.4-9 9-9 9z"/></svg><span data-t="navMempelai">Mempelai</span></a>
+  <a href="#acara" data-nav="acara"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="navAcara">Acara</span></a>
+  <a href="#galeriSek" data-nav="galeriSek"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span data-t="navGaleri">Galeri</span></a>
+  <a href="#rsvp" data-nav="rsvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-t="navUcapan">Ucapan</span></a>
+</nav>
+
+<button id="musik" class="musik" type="button" aria-label="Putar atau jeda musik" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+<audio id="lagu" src="musik.mp3" loop preload="none"></audio>
+
+<div id="layar" class="layar" hidden>
+  <button type="button" class="tutup" id="layarTutup" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="layarFoto" alt="">
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="tema.js"></script>
+<script src="qrcode.js"></script>
+<script src="surat.js"></script>
+</body>
+</html>

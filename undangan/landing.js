@@ -3,7 +3,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var T = window.TEMA, URUT = window.TEMA_URUT;
   var dasar = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-  var st = { tema: 'jawa', warna: null, buka: null, nama: '' };
+  var st = { tema: 'jawa', v4: 'marun', warna: null, buka: null, nama: '' };
 
   function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('tampil'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('tampil'); }, 1800); }
   function salin(teks, pesan) {
@@ -15,6 +15,12 @@
   function bukaDefault(k) { return T[k].buka; }
   function urlDemo(lengkap) {
     var p = new URLSearchParams();
+    if (st.v4) {
+      p.set('tema', st.v4); p.set('pilih', '0');
+      if (st.buka) p.set('buka', st.buka);
+      p.set('to', st.nama || 'Ibu Sari');
+      return (lengkap ? dasar : '') + 'surat.html?' + p.toString();
+    }
     p.set('tema', st.tema);
     if (st.warna && st.warna !== T[st.tema].accent) p.set('warna', st.warna.replace('#', ''));
     if (st.buka && st.buka !== bukaDefault(st.tema)) p.set('buka', st.buka);
@@ -42,13 +48,16 @@
   var KUNCI_BUKA = Object.keys(window.PEMBUKA);
   function bangun() {
     var t = $('#pilihTema');
-    URUT.forEach(function (k) { t.appendChild(kartu('kt-' + k + '.webp', T[k].nama, false, function () { st.tema = k; st.warna = null; st.buka = null; perbarui(); })); });
+    (window.TEMA_V4_URUT || []).forEach(function (k) { var el = kartu('kt-v4-' + k + '.webp', window.TEMA_V4[k], false, function () { st.v4 = k; st.warna = null; st.buka = null; perbarui(); }); el.classList.add('baru'); t.appendChild(el); });
+    URUT.forEach(function (k) { t.appendChild(kartu('kt-' + k + '.webp', T[k].nama, false, function () { st.v4 = null; st.tema = k; st.warna = null; st.buka = null; perbarui(); })); });
     var bk = $('#pilihBuka');
     KUNCI_BUKA.forEach(function (k) { bk.appendChild(kartu('th-' + k + '.webp', window.PEMBUKA[k], false, function () { st.buka = k; perbarui(); })); });
   }
   function gambar() {
-    tandai($('#pilihTema'), URUT.indexOf(st.tema));
-    tandai($('#pilihBuka'), KUNCI_BUKA.indexOf(st.buka || bukaDefault(st.tema)));
+    var nV4 = (window.TEMA_V4_URUT || []).length;
+    tandai($('#pilihTema'), st.v4 ? window.TEMA_V4_URUT.indexOf(st.v4) : nV4 + URUT.indexOf(st.tema));
+    tandai($('#pilihBuka'), st.v4 ? KUNCI_BUKA.indexOf(st.buka) : KUNCI_BUKA.indexOf(st.buka || bukaDefault(st.tema)));
+    var w0 = $('#pilihWarna'); if (st.v4) { w0.innerHTML = ''; return; }
     var w = $('#pilihWarna'); w.innerHTML = '';
     var aktifW = st.warna || T[st.tema].accent;
     T[st.tema].warna.forEach(function (c, i) {
@@ -65,7 +74,7 @@
       setTimeout(function () { fr.onload = function () { fr.classList.remove('pudar'); }; fr.src = baru; setTimeout(function () { fr.classList.remove('pudar'); }, 1500); }, 220);
     }
     $('#bukaPenuh').href = urlDemo(false);
-    $('#orderTema').href = wa('Halo, saya mau pesan undangan digital tema ' + T[st.tema].nama + '. Contoh yang saya pilih: ' + urlDemo(true));
+    $('#orderTema').href = wa('Halo, saya mau pesan undangan digital tema ' + (st.v4 ? window.TEMA_V4[st.v4] : T[st.tema].nama) + '. Contoh yang saya pilih: ' + urlDemo(true));
   }
 
   $('#tombolCoba').addEventListener('click', function () {
@@ -77,6 +86,10 @@
 
   document.querySelectorAll('[data-wa]').forEach(function (a) {
     a.href = wa('Halo, saya mau tanya harga undangan digital.'); a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  document.querySelectorAll('[data-wa-paket]').forEach(function (a) {
+    a.href = wa('Halo, saya mau tanya harga undangan digital paket ' + a.getAttribute('data-wa-paket') + '.');
   });
 
   bangun();

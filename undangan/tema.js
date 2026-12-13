@@ -69,3 +69,6 @@ window.PEMBUKA = {
 };
 window.BUNGA = ['rimbun', 'bunga1', 'bunga2', 'bunga3', 'bunga4', 'bunga5'];
 window.WA_NOMOR = '6285706077696';
+/* Tema v4 (surat.html): pembuka khusus per tema */
+window.TEMA_V4 = { marun: 'Marun Songket', biru: 'Biru Kabut', jawa: 'Jawa Keraton', minimal: 'Minimalis Modern', tropis: 'Taman Tropis', malam: 'Malam Berbintang', floral: 'Floral Blush', joglo: 'Joglo Nusantara' };
+window.TEMA_V4_URUT = ['marun', 'biru', 'jawa', 'minimal', 'tropis', 'malam', 'floral', 'joglo'];
