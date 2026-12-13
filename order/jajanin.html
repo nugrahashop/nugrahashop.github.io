@@ -240,6 +240,26 @@ img{filter:none}
 .steam i{opacity:.35!important}
 .marquee .track{animation-duration:48s!important}
 .hero-photo .small,.hero-tag{animation-duration:7s!important}
+
+/* checkout payment detail */
+.paydetail{margin-top:14px;background:#fffdf8;border:1px solid #e7dcc8;border-radius:20px;padding:18px;text-align:center}
+.paydetail[hidden]{display:none}
+.paydetail .pd-eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--gold)}
+.paydetail h4{font-family:Georgia,serif;font-size:23px;font-weight:600;margin:7px 0 4px}
+.paydetail p{color:var(--mut);font-size:14px;line-height:1.55}
+.qrwrap{position:relative;width:218px;height:218px;margin:16px auto 12px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 18px 38px rgba(36,26,19,.10)}
+.qrwrap img,.qrwrap svg{width:100%;height:100%;object-fit:contain}
+.qrcontoh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);background:rgba(36,26,19,.88);color:#f7efe2;font-weight:900;letter-spacing:.18em;font-size:13px;padding:8px 14px;border-radius:999px}
+.qrisbrand{display:flex;justify-content:center;gap:8px;align-items:center;font-weight:900;letter-spacing:.14em}
+.qrisbrand i{width:9px;height:9px;border-radius:50%;background:#c0392b;display:inline-block}
+.timer{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:#241a13;color:#f7efe2;border-radius:999px;padding:10px 16px;font-weight:800}
+.timer b{font-variant-numeric:tabular-nums;color:#e4c995;font-size:18px}
+.paynum{font-family:Georgia,serif;font-size:30px;font-weight:700;letter-spacing:.06em;margin:12px 0 2px;word-break:break-all}
+.payname{color:var(--mut);font-weight:700}
+.copybtn{margin-top:14px;background:#241a13;color:#f7efe2;padding:13px 22px;border-radius:999px;font-weight:800}
+.copybtn:active{transform:scale(.97)}
+.pd-note{margin-top:12px;font-size:12.5px!important}
+.pd-total{margin-top:10px;font-weight:800;color:var(--ink)}
 </style></head><body><div id="progress"></div>
 <nav><div class="wrap navin">
 <div class="logo">JAJANIN<i>.</i></div>
@@ -330,7 +350,7 @@ img{filter:none}
 <button class="pay" data-pay="QRIS">QRIS</button>
 <button class="pay" data-pay="Transfer Bank">Transfer Bank</button>
 <button class="pay" data-pay="E-Wallet">E-Wallet</button>
-</div></div>
+</div><div class="paydetail" id="payDetail" hidden></div></div>
 <div class="field"><label>CATATAN (OPSIONAL)</label><input id="catatan" placeholder="Contoh: jangan terlalu pedas"></div>
 <div class="total"><span>Total</span><span id="grand">Rp0</span></div>
 <button id="checkout" onclick="checkout()">Checkout via WhatsApp</button>
@@ -398,7 +418,7 @@ function fly(){const r=popImg.getBoundingClientRect(),t=document.querySelector('
 function totals(){return{n:cart.reduce((a,c)=>a+c.qty,0),sum:cart.reduce((a,c)=>a+c.price*c.qty,0)}}
 function updCart(){const t=totals();cartN.textContent=t.n;barN.textContent=t.n+' item';barTot.textContent=rp(t.sum);
  document.getElementById('bar').classList.toggle('show',t.n>0);
- grand.textContent=rp(t.sum);
+ grand.textContent=rp(t.sum);const pd=document.querySelector('#payDetail .pd-total');if(pd)pd.textContent='Total '+rp(t.sum);
  citems.innerHTML=cart.length?cart.map((c,i)=>`<div class="citem"><img src="${c.img}" alt="${c.n}">
  <div><b>${c.n}</b><small>${c.note}</small><small>${rp(c.price)}</small></div>
  <div class="r"><b>${rp(c.price*c.qty)}</b><div class="cqty"><button onclick="cQty(${i},-1)">−</button>${c.qty}<button onclick="cQty(${i},1)">+</button></div></div></div>`).join('')
@@ -406,13 +426,49 @@ function updCart(){const t=totals();cartN.textContent=t.n;barN.textContent=t.n+'
 function cQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);updCart()}
 function openCart(){updCart();scrim.classList.add('on');drawer.classList.add('on')}
 function closeAll(){scrim.classList.remove('on');pop.classList.remove('on');drawer.classList.remove('on')}
-document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{pay=b.dataset.pay;document.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{pay=b.dataset.pay;document.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('on',x===b));renderPayDetail()});
+
+let PAYCFG={qris:'',bank:'BCA (contoh)',rekening:'1234567890',atasNama:'JAJANIN (contoh)',ewallet:'DANA / OVO / GoPay (contoh)',ewalletNomor:'081234567890'};
+let qrisTimer=null,qrisLeft=900;
+function fakeQR(){let cells='',seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#241a13"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#241a13"/>`;
+ for(let y=0;y<25;y++)for(let x=0;x<25;x++){const inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&rnd()>.52)cells+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#241a13"/>`}
+ return `<svg viewBox="0 0 25 25" role="img" aria-label="QRIS contoh">${cells}${finder(0,0)}${finder(18,0)}${finder(0,18)}</svg>`}
+function fmtTimer(v){return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
+function startQrisTimer(){clearInterval(qrisTimer);qrisLeft=900;const el=document.getElementById('qrisTime');if(el)el.textContent=fmtTimer(qrisLeft);
+ qrisTimer=setInterval(()=>{qrisLeft--;const e=document.getElementById('qrisTime');if(!e){clearInterval(qrisTimer);return}
+  if(qrisLeft<=0){clearInterval(qrisTimer);e.textContent='00:00';const n=document.getElementById('qrisNote');if(n)n.textContent='Waktu QRIS habis. Pilih QRIS lagi untuk membuat waktu baru.';return}
+  e.textContent=fmtTimer(qrisLeft)},1000)}
+function copyNum(v,label){const done=()=>toastMsg(label+' disalin');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done).catch(()=>fallbackCopy(v,done));else fallbackCopy(v,done)}
+function fallbackCopy(v,done){const t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+ try{document.execCommand('copy');done()}catch(e){toastMsg('Salin manual: '+v)}t.remove()}
+function renderPayDetail(){const box=document.getElementById('payDetail');if(!box)return;const t=totals();
+ if(pay==='Tunai'){box.hidden=true;box.innerHTML='';clearInterval(qrisTimer);return}
+ box.hidden=false;
+ if(pay==='QRIS'){const real=PAYCFG.qris&&PAYCFG.qris.startsWith('http');
+  box.innerHTML=`<div class="qrisbrand"><i></i>QRIS</div><h4>Scan untuk bayar</h4>
+  <p>${real?'Scan QRIS toko dengan aplikasi pembayaran kamu.':'QRIS contoh — pemilik toko mengganti gambarnya lewat Google Sheets.'}</p>
+  <div class="qrwrap">${real?`<img src="${PAYCFG.qris}" alt="QRIS JAJANIN">`:fakeQR()}${real?'':'<span class="qrcontoh">CONTOH</span>'}</div>
+  <div class="pd-total">Total ${rp(t.sum)}</div>
+  <div class="timer">Selesaikan dalam <b id="qrisTime">15:00</b></div>
+  <p class="pd-note" id="qrisNote">Setelah bayar, lanjut checkout WhatsApp dan kirim bukti pembayaran.</p>`;
+  startQrisTimer();return}
+ clearInterval(qrisTimer);
+ if(pay==='Transfer Bank'){box.innerHTML=`<div class="pd-eyebrow">TRANSFER BANK</div><h4>${PAYCFG.bank}</h4>
+  <div class="paynum">${PAYCFG.rekening}</div><div class="payname">a.n. ${PAYCFG.atasNama}</div>
+  <button class="copybtn" onclick="copyNum('${PAYCFG.rekening.replace(/[^0-9]/g,'')}','Nomor rekening')">Salin nomor rekening</button>
+  <div class="pd-total">Total ${rp(t.sum)}</div><p class="pd-note">Setelah transfer, lanjut checkout WhatsApp dan kirim bukti pembayaran.</p>`;return}
+ box.innerHTML=`<div class="pd-eyebrow">E-WALLET</div><h4>${PAYCFG.ewallet}</h4>
+  <div class="paynum">${PAYCFG.ewalletNomor}</div><div class="payname">a.n. ${PAYCFG.atasNama}</div>
+  <button class="copybtn" onclick="copyNum('${PAYCFG.ewalletNomor.replace(/[^0-9]/g,'')}','Nomor e-wallet')">Salin nomor e-wallet</button>
+  <div class="pd-total">Total ${rp(t.sum)}</div><p class="pd-note">Setelah bayar, lanjut checkout WhatsApp dan kirim bukti pembayaran.</p>`}
 function checkout(){if(!cart.length){toastMsg('Keranjang masih kosong');return}
  const nama=document.getElementById('nama').value.trim(),alamat=document.getElementById('alamat').value.trim(),cat=document.getElementById('catatan').value.trim();
  if(!nama||!alamat){toastMsg('Isi nama dan alamat dulu ya');return}
  const t=totals();
  let msg=`Halo JAJANIN, saya mau pesan:\n\n`+cart.map(c=>`• ${c.n} (${c.note}) x${c.qty} — ${rp(c.price*c.qty)}`).join('\n')
- +`\n\nTotal: ${rp(t.sum)}\nPembayaran: ${pay}\nNama: ${nama}\nAlamat: ${alamat}`+(cat?`\nCatatan: ${cat}`:'');
+ +`\n\nTotal: ${rp(t.sum)}\nPembayaran: ${pay}`+(pay==='Transfer Bank'?` — ${PAYCFG.bank} ${PAYCFG.rekening} a.n. ${PAYCFG.atasNama}`:pay==='E-Wallet'?` — ${PAYCFG.ewallet} ${PAYCFG.ewalletNomor} a.n. ${PAYCFG.atasNama}`:pay==='QRIS'?' — scan QRIS di web':'' )+`\nNama: ${nama}\nAlamat: ${alamat}`+(cat?`\nCatatan: ${cat}`:'');
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')}
 render();updCart();
 /* Google Sheets pemilik toko: ubah sel kuning, web ikut berubah. Gagal baca = pakai data bawaan. */
@@ -439,6 +495,13 @@ async function sheetCSV(tab){const u='https://docs.google.com/spreadsheets/d/'+S
  const jam=(kv['jam buka']&&kv['jam tutup'])?kv['jam buka']+' – '+kv['jam tutup']:null;
  if(jam){const a=document.getElementById('jamHero'),b=document.getElementById('jamFooter');
   if(a)a.textContent=jam;if(b)b.textContent='Setiap hari '+jam}
+ if(kv['link qris'])PAYCFG.qris=kv['link qris'];
+ if(kv['nama bank'])PAYCFG.bank=kv['nama bank'];
+ if(kv['nomor rekening'])PAYCFG.rekening=kv['nomor rekening'];
+ if(kv['atas nama rekening'])PAYCFG.atasNama=kv['atas nama rekening'];
+ if(kv['nama e-wallet'])PAYCFG.ewallet=kv['nama e-wallet'];
+ if(kv['nomor e-wallet'])PAYCFG.ewalletNomor=kv['nomor e-wallet'];
+ renderPayDetail();
  if(kv['judul promo']){const e=document.getElementById('promoJudul');if(e)e.textContent=kv['judul promo']}
  if(kv['teks promo']){const e=document.getElementById('promoTeks');if(e)e.textContent=kv['teks promo']}
  if(kv['status toko']&&kv['status toko'].toLowerCase()==='tutup'){TOKO_BUKA=false;
