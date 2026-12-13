@@ -304,7 +304,7 @@ button:disabled{cursor:not-allowed!important;opacity:.55;filter:grayscale(.65);b
 <button class="btn btn-line" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pesan Sekarang</button>
 </div>
 <div class="hero-meta rise" style="animation-delay:.38s">
-<div><b>16</b><span>menu jajanan</span></div>
+<div><b id="menuCount">16</b><span>menu jajanan</span></div>
 <div><b>Rp10rb</b><span>mulai dari</span></div>
 <div><b id="jamHero">10.00 pagi – 21.00 malam</b><span>buka tiap hari*</span></div>
 </div>
@@ -470,7 +470,7 @@ function addToCart(){
  if(!TOKO_BUKA){toastMsg('Toko sedang tutup');closeAll();return}
  if(!cur||cur.habis){toastMsg((cur?cur.n:'Menu')+' sedang habis');closeAll();return}
  const key=cur.id+'|'+sel1+'|'+sel2,ex=cart.find(c=>c.key===key);
- if(ex)ex.qty+=qty;else cart.push({key,id:cur.id,n:cur.n,img:cur.img,fb:cur.fb||cur.img,price:cur.p+sel2price,noPrice:!!cur.noPrice,qty,note:[sel1,sel2].filter(Boolean).join(', ')||'Tanpa pilihan'});
+ if(ex)ex.qty+=qty;else cart.push({key,id:cur.id,n:cur.n,img:cur.img,fb:cur.fb||cur.img,price:cur.p+sel2price,base:cur.p,extra:sel2price,noPrice:!!cur.noPrice,qty,note:[sel1,sel2].filter(Boolean).join(', ')||'Tanpa pilihan'});
  fly();closeAll();updCart();toastMsg(cur.n+' masuk keranjang');if(navigator.vibrate)navigator.vibrate(25)}
 function fly(){const r=popImg.getBoundingClientRect(),t=document.querySelector('.cartbtn').getBoundingClientRect();
  const f=document.createElement('img');f.src=cur.img;f.className='fly';
@@ -537,8 +537,10 @@ function parseCSV(s){const rows=[];let r=[],c='',q=false;for(let i=0;i<s.length;
  if(q){if(ch=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
  else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!='\r')c+=ch}
  if(c||r.length){r.push(c);rows.push(r)}return rows}
-async function sheetCSV(tab){const u='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(tab)+'&t='+Date.now();
- const res=await fetch(u);if(!res.ok)throw new Error(res.status);return parseCSV(await res.text())}
+async function sheetText(tab){const u='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(tab)
+ +'&_cb='+Date.now()+'-'+Math.random().toString(36).slice(2);
+ const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw new Error(res.status);return res.text()}
+async function sheetCSV(tab){return parseCSV(await sheetText(tab))}
 function fotoLangsung(u,depth){u=String(u||'').trim();if(!u||(depth||0)>3)return'';
  if(/^data:image\//i.test(u))return u;
  if(/^\/\//.test(u))u='https:'+u;
@@ -607,29 +609,74 @@ function menuDariSheet(rows){const lama={};MENU.forEach(m=>lama[m.id]=m);
    img:foto||fb,fb:fb,
    best:/^(ya|yes|y|1|true|terlaris)$/i.test(ambil('terlaris'))||!!old.best&&ambil('terlaris')===''?1:0})});
  return hasil}
-(async()=>{try{
- const rows=await sheetCSV('Menu');
- const data=menuDariSheet(rows);
- if(data.length){MENU=data;render()}
- const set=await sheetCSV('Pengaturan');const kv={};
- set.forEach(r=>{if(r[0]&&r[1])kv[String(r[0]).trim().toLowerCase()]=String(r[1]).trim()});
- if(kv['nomor whatsapp'])WA=kv['nomor whatsapp'].replace(/[^0-9]/g,'');
- const jam=(kv['jam buka']&&kv['jam tutup'])?kv['jam buka']+' – '+kv['jam tutup']:null;
- if(jam){JAM_TOKO=jam;const a=document.getElementById('jamHero'),b=document.getElementById('jamFooter');
-  if(a)a.textContent=jam;if(b)b.textContent='Setiap hari '+jam}
- if(kv['link qris'])PAYCFG.qris=kv['link qris'];
- if(kv['nama bank'])PAYCFG.bank=kv['nama bank'];
- if(kv['nomor rekening'])PAYCFG.rekening=kv['nomor rekening'];
- if(kv['atas nama rekening'])PAYCFG.atasNama=kv['atas nama rekening'];
- if(kv['nama e-wallet'])PAYCFG.ewallet=kv['nama e-wallet'];
- if(kv['nomor e-wallet'])PAYCFG.ewalletNomor=kv['nomor e-wallet'];
- renderPayDetail();
- if(kv['judul promo']){const e=document.getElementById('promoJudul');if(e)e.textContent=kv['judul promo']}
- if(kv['teks promo']){const e=document.getElementById('promoTeks');if(e)e.textContent=kv['teks promo']}
- /* Status Tutup: semua produk abu-abu + badge TUTUP + banner + tombol mati.
-    Status Buka (atau kosong): normal lagi, warna & tombol kembali. */
- setStatusToko(!/tutup|close|closed/i.test(kv['status toko']||''))
-}catch(e){/* tabel belum dibagikan / offline: data bawaan tetap jalan */}})();
+/* Sinkron live: cek Sheets tiap 15 detik + saat tab kembali fokus.
+   Hanya update tampilan kalau isi tabel benar-benar berubah,
+   jadi tidak berkedip dan keranjang/popup pembeli tidak terganggu. */
+let _sheetHash={Menu:null,Pengaturan:null},_syncJalan=false;
+function sinkronKeranjang(){let berubah=false;
+ cart.forEach(c=>{const m=MENU.find(x=>x.id===c.id);if(!m)return;
+  const hargaBaru=m.p+(c.extra||0);
+  if(c.price!==hargaBaru){c.price=hargaBaru;berubah=true}
+  if(c.base!==m.p){c.base=m.p;berubah=true}
+  if(c.n!==m.n){c.n=m.n;berubah=true}
+  if(c.img!==m.img){c.img=m.img;berubah=true}
+  if(c.fb!==(m.fb||m.img)){c.fb=m.fb||m.img;berubah=true}
+  if(!!c.noPrice!==!!m.noPrice){c.noPrice=!!m.noPrice;berubah=true}});
+ if(berubah)updCart();
+ /* popup yang lagi kebuka ikut data terbaru, pilihan & jumlah tetap */
+ if(cur&&document.getElementById('pop').classList.contains('on')){
+  const m=MENU.find(x=>x.id===cur.id);
+  if(!m||m.habis||!TOKO_BUKA){closeAll();toastMsg(!TOKO_BUKA?'Toko sedang tutup':((m?m.n:cur.n)+' sedang habis'))}
+  else{cur=m;popName.textContent=m.n;popDesc.textContent=m.d+' · '+hargaLabel(m);
+   if(popImg.getAttribute('src')!==m.img)popImg.src=m.img;updPop()}}}
+async function syncSheets(){if(_syncJalan)return;_syncJalan=true;
+ try{
+  const [hasilMenu,hasilSet]=await Promise.allSettled([sheetText('Menu'),sheetText('Pengaturan')]);
+  const teksMenu=hasilMenu.status==='fulfilled'?hasilMenu.value:null;
+  const teksSet=hasilSet.status==='fulfilled'?hasilSet.value:null;
+  let perluRender=false;
+  if(teksMenu!==null&&teksMenu!==_sheetHash.Menu){
+   const data=menuDariSheet(parseCSV(teksMenu));
+   if(data.length){_sheetHash.Menu=teksMenu;MENU=data;perluRender=true;
+    const mc=document.getElementById('menuCount');if(mc)mc.textContent=data.length}}
+  if(teksSet!==null&&teksSet!==_sheetHash.Pengaturan){
+   _sheetHash.Pengaturan=teksSet;
+   const kv={};
+   /* gviz kadang menyatukan baris petunjuk+judul+data pertama jadi satu baris header
+      (label "...Pengaturan Status toko", nilai "Nilai Tutup") — tetap kenali kuncinya. */
+   const KUNCI_SET=['status toko','nomor whatsapp','jam buka','jam tutup','judul promo','teks promo',
+    'nama toko','link qris','nama bank','nomor rekening','atas nama rekening','nama e-wallet','nomor e-wallet'];
+   parseCSV(teksSet).forEach(r=>{if(!r[0])return;
+    const label=String(r[0]).trim().toLowerCase();let nilai=String(r[1]??'').trim();
+    const kunci=KUNCI_SET.find(k=>label===k||label.endsWith(' '+k));
+    if(kunci){if(label!==kunci)nilai=nilai.replace(/^nilai\s+/i,'');kv[kunci]=nilai}
+    else if(r[1])kv[label]=nilai});
+   if(kv['nomor whatsapp'])WA=kv['nomor whatsapp'].replace(/[^0-9]/g,'');
+   const jam=(kv['jam buka']&&kv['jam tutup'])?kv['jam buka']+' – '+kv['jam tutup']:null;
+   if(jam&&jam!==JAM_TOKO){JAM_TOKO=jam;const a=document.getElementById('jamHero'),b=document.getElementById('jamFooter');
+    if(a)a.textContent=jam;if(b)b.textContent='Setiap hari '+jam}
+   const payBaru={qris:kv['link qris']||'',bank:kv['nama bank']||PAYCFG.bank,
+    rekening:kv['nomor rekening']||PAYCFG.rekening,atasNama:kv['atas nama rekening']||PAYCFG.atasNama,
+    ewallet:kv['nama e-wallet']||PAYCFG.ewallet,ewalletNomor:kv['nomor e-wallet']||PAYCFG.ewalletNomor};
+   if(JSON.stringify(payBaru)!==JSON.stringify(PAYCFG)){PAYCFG=payBaru;renderPayDetail()}
+   if(kv['judul promo']){const e=document.getElementById('promoJudul');if(e&&e.textContent!==kv['judul promo'])e.textContent=kv['judul promo']}
+   if(kv['teks promo']){const e=document.getElementById('promoTeks');if(e&&e.textContent!==kv['teks promo'])e.textContent=kv['teks promo']}
+   /* Status Tutup: semua produk abu-abu + badge TUTUP + banner + tombol mati.
+      Status Buka (atau kosong): normal lagi, warna & tombol kembali.
+      Hanya panggil setStatusToko kalau statusnya berubah, biar popup/keranjang tidak ditutup paksa tiap polling. */
+   const buka=!/tutup|close|closed/i.test(kv['status toko']||'');
+   if(buka!==TOKO_BUKA){setStatusToko(buka);perluRender=false}
+   else if(!buka){const sub=document.getElementById('tokoBannerSub');
+    if(sub)sub.textContent='Sampai jumpa saat buka lagi ya. Jam buka '+JAM_TOKO+'.'}}
+  if(perluRender)render();
+  if(perluRender)sinkronKeranjang();
+ }catch(e){/* tabel belum dibagikan / offline: data terakhir tetap jalan, coba lagi polling berikutnya */}
+ finally{_syncJalan=false}}
+syncSheets();
+setInterval(()=>{if(!document.hidden)syncSheets()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSheets()});
+addEventListener('focus',syncSheets);
+addEventListener('online',syncSheets);
 
 
 /* V5 animations */
