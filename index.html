@@ -636,7 +636,8 @@ var LITE='html{scroll-behavior:auto!important}'
  +'.sampul *,main *,.nav-bawah *{animation-iteration-count:1!important;will-change:auto!important}'
  +'.sampul *,main *{filter:none!important}'
  +'.ad,.latar-foto{animation:none!important}'
- +'main .rv{transition-delay:0ms!important;transition-duration:.45s!important}'
+ +'main .rv{transition-delay:0ms!important;transition-duration:.45s!important;opacity:1!important;transform:none!important}'
+ +'main .rv .obj,main section .obj{opacity:1!important}'
  /* transisi buka: plakat/nama tamu/tombol JANGAN hilang duluan (dulu pudar
     ~0,9 dtk, hero baru tampil 2 dtk -> layar kosong lengkung saja).
     Tahan sampai 1,3 dtk lalu pudar 0,6 dtk menyatu ke hero; isi di balik
@@ -647,9 +648,9 @@ var LITE='html{scroll-behavior:auto!important}'
     pudar bersama seluruh sampul saat crossfade ke hero (pudar dipercepat
     dari parent ~0,95 dtk setelah ketuk, bukan menunggu timer 2 dtk undangan).
     Jadi tidak ada frame lengkung kosong: plakat atau hero selalu ada. */
- +'.buka .jg-plakat,.buka .ad-plakat{opacity:1!important;transform:translate(-50%,-50%)!important;animation:none!important;transition:none!important}'
- +'.buka .jg-mono,.buka .ad-segel,.buka .ad-mono{opacity:1!important;animation:none!important;transition:none!important}'
- +'.buka .s-atas,.buka .s-bawah{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}'
+ +'.jg-plakat,.ad-plakat{opacity:1!important;transform:translate(-50%,-50%)!important;animation:none!important;transition:none!important}'
+ +'.jg-mono,.ad-segel,.ad-mono{opacity:1!important;animation:none!important;transition:none!important}'
+ +'.s-atas,.s-bawah{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}'
  +'.sampul{transition:opacity .5s ease,transform .7s ease!important}'
  /* hero siap di balik sampul: isi hero tidak menunggu animasi masuk panjang */
  +'#atas .hero-bingkai{opacity:1!important}'
@@ -677,9 +678,9 @@ function prep(g,scr){var d=doc(scr);
   if(cv){cv.width=2;cv.height=2}
   var lg=d.getElementById('langit');if(lg){lg.width=2;lg.height=2}}catch(e){}},1700);
  return true}
-function cepatkan(scr){var d=doc(scr);if(!d)return;var s=d.getElementById('sampul');
+function cepatkan(scr,rate){var d=doc(scr);if(!d)return;var s=d.getElementById('sampul');
  if(s&&s.getAnimations)s.getAnimations({subtree:true})
-  .forEach(function(a){try{a.playbackRate=1.35}catch(e){}})}
+  .forEach(function(a){try{a.playbackRate=rate||1.35}catch(e){}})}
 function ensureLoad(g){if(g.loadP)return g.loadP;var gen=g.gen;
  g.loadP=Promise.all(g.scrs.map(function(scr){return new Promise(function(res){
   var f=scr.querySelector('.uj-live');if(!f){res();return}
@@ -694,7 +695,7 @@ function ensureLoad(g){if(g.loadP)return g.loadP;var gen=g.gen;
 function opOf(el){try{return parseFloat(getComputedStyle(el).opacity)}catch(e){return 1}}
 function sampulSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
  var s=d.getElementById('sampul');
- if(!s||s.classList.contains('buka')||s.classList.contains('pudar')||
+ if(!s||!s.classList.contains('siap')||s.classList.contains('buka')||s.classList.contains('pudar')||
     s.classList.contains('selesai')||!d.body.classList.contains('terkunci'))return false;
  var pl=d.querySelector('.jg-plakat,.ad-plakat');
  if(pl&&opOf(pl)<.85)return false;
@@ -704,7 +705,7 @@ function ungkapLive(g,scr,gen){var t=0;(function cek(){
  if(gen!==g.gen||scr.classList.contains('live'))return;
  var f=scr.querySelector('.uj-live');
  if(!f||!f.getAttribute('src'))return;
- if(sampulSiap(scr)||t>=3000){scr.classList.add('live');return}
+ if((sampulSiap(scr)&&t>=2200)||t>=4500){scr.classList.add('live');return} /* tunggu objek sampul settled, frame awal lengkap */
  t+=100;setTimeout(cek,100)})()}
 function heroSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
  if(d.body.classList.contains('terkunci'))return false;
@@ -720,7 +721,7 @@ function heroSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
  if(foto&&foto.getAttribute('src')&&!(foto.complete&&foto.naturalWidth>0))return false;
  return true}
 async function tungguHero(g,scr,tapT){var t=0;
- while(true){if(heroSiap(scr)&&Date.now()-tapT>=1450)return;
+ while(true){if(heroSiap(scr)&&Date.now()-tapT>=2150)return;
   if(t>=7000)return; /* fallback: jangan sampai nyangkut selamanya */
   await w(g,100);t+=100}}
 function unload(g){ /* lepas iframe total: bebas memori/CPU saat di luar layar */
@@ -790,13 +791,13 @@ async function tapAll(g){var fs=g.scrs.map(function(s){return s.querySelector('.
  await w(g,1050);capSet(g,'Tamu ketuk Buka Undangan');
  var tapT=Date.now();
  fs.forEach(function(f){if(f)f.classList.add('tap')});
- g.scrs.forEach(function(s){s.classList.add('press')});await w(g,380);
+ g.scrs.forEach(function(s){s.classList.add('press')});await w(g,650);
  fs.forEach(function(f){if(f)f.classList.remove('tap')});
- capSet(g,'Sampul terbuka dengan animasi');
  var opening=Promise.all(g.scrs.map(function(s){return openOne(g,s)}));
  await w(g,250); /* klik sudah jalan: lepas press+jari, animasi buka asli terlihat */
  g.scrs.forEach(function(s){s.classList.remove('press')});
  fs.forEach(function(f){if(f)f.classList.remove('on')});
+ await w(g,450);capSet(g,'Sampul terbuka dengan animasi'); /* objek sudah menyibak */
  await opening;
  await Promise.all(g.scrs.map(function(s){return tungguHero(g,s,tapT)}))}
 /* Scroll pelan bertahap: berhenti sebentar di tiap bagian biar sempat dibaca. */
@@ -816,11 +817,11 @@ async function scrollAll(g){
  measure();place(0);
  for(var k=1;k<stops.length;k++){
   measure(); /* tinggi bisa berubah saat gambar termuat */
-  var from=stops[k-1],to=stops[k],dur=2600,el=0;
+  var from=stops[k-1],to=stops[k],dur=3000,el=0;
   while(el<dur){await w(g,50);el+=50;var p=Math.min(1,el/dur);
    var e=p*p*p*(p*(p*6-15)+10); /* smootherstep: lembut di awal & akhir */
    place(from+(to-from)*e)}
-  if(k<stops.length-1)await w(g,1250); /* jeda baca di tiap bagian */
+  if(k<stops.length-1)await w(g,1400); /* jeda baca di tiap bagian */
  }}
 function resetAll(g){g.scrs.forEach(function(scr){scr.classList.remove('press');
  var d=doc(scr),wn=win(scr);if(!d)return;
@@ -831,7 +832,7 @@ function resetAll(g){g.scrs.forEach(function(scr){scr.classList.remove('press');
  if(d.body){d.body.classList.add('terkunci');d.body.classList.remove('ada-nav')}
  var nav=d.getElementById('navBawah');if(nav)nav.hidden=true;
  if(s){s.classList.remove('selesai','pudar','buka');s.classList.add('reset');
-  void s.offsetWidth;s.classList.remove('reset');cepatkan(scr)}})}
+  void s.offsetWidth;s.classList.remove('reset');cepatkan(scr,2.4)}})}
 groups.forEach(function(g){(async function loop(){while(true){
  try{
   g.loopGen=g.gen;
