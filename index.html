@@ -416,7 +416,7 @@ hk:"Pengen bikin animasi yang lagi viral tapi nggak bisa coding? Pakai skill ini
 b:["Bikin animasi pakai Claude versi gratis","Nggak perlu bisa coding","Cocok buat konten pendek TikTok, Reels, dan Shorts","Bisa diganti sesuai ide kamu sendiri"],
 isi:["Skill untuk dipakai di Claude"],
 nt:["Butuh akun Claude kamu sendiri","Versi gratis Claude punya batas pemakaian harian","Hasil tergantung kemampuan Claude saat dipakai","Produk digital, file dikirim setelah pembayaran"]},
-undangan:{n:"Undangan Digital",img:"/und-pop-joglo.webp",imgs:["/und-pop-joglo.webp","/und-pop-marun.webp","/und-pop-jawa.webp","/und-pop-malam.webp"],tanya:1,demo:"https://purnanugraha.my.id/undangan/",msg:"Halo kak, mau tanya jasa Undangan Digital",
+undangan:{n:"Undangan Digital",img:"/und-promo.webp",imgs:["/und-promo.webp","/und-pop-joglo.webp","/und-pop-marun.webp","/und-pop-jawa.webp","/und-pop-malam.webp"],tanya:1,demo:"https://purnanugraha.my.id/undangan/",msg:"Halo kak, mau tanya jasa Undangan Digital",
 hk:"Bagikan kabar bahagia lewat satu link. Tamu membuka sampul beranimasi dengan namanya sendiri, lalu melihat foto kalian, detail acara, dan peta lokasi, sampai mengirim ucapan — semua dari HP, tanpa install aplikasi.",
 b:["8 tema unik: Joglo Nusantara, Marun Songket, Jawa Keraton, Malam Berbintang, dan lainnya","Animasi pembuka berbeda di tiap tema, bukan sekadar gambar diam","Nama tamu muncul otomatis di sampul, rapi untuk tiap undangan","Hitung mundur, detail acara, peta lokasi, dan tombol simpan tanggal","Profil mempelai, galeri foto, cerita kalian, dan musik latar","Amplop digital, QR buku tamu, konfirmasi kehadiran, dan ucapan tamu"],
 isi:["Website undangan siap dibagikan lewat WhatsApp","Nama, tanggal, foto, lagu, dan tema disesuaikan dengan kalian"],
@@ -633,6 +633,18 @@ var LITE='html{scroll-behavior:auto!important}'
  +'.sampul *,main *{filter:none!important}'
  +'.ad,.latar-foto{animation:none!important}'
  +'main .rv{transition-delay:0ms!important;transition-duration:.45s!important}'
+ /* transisi buka: plakat/nama tamu/tombol JANGAN hilang duluan (dulu pudar
+    ~0,9 dtk, hero baru tampil 2 dtk -> layar kosong lengkung saja).
+    Tahan sampai 1,3 dtk lalu pudar 0,6 dtk menyatu ke hero; isi di balik
+    sampul sudah terlihat supaya crossfade tidak pernah kosong. */
+ +'main{opacity:1!important}'
+ +'.s-atas,.s-bawah,.jg-plakat,.ad-plakat,.jg-mono,.ad-segel,.ad-mono{transition:opacity .6s ease,transform .6s ease!important}'
+ +'.buka .jg-plakat,.buka .ad-plakat,.buka .jg-mono,.buka .ad-segel,.buka .ad-mono{transition-delay:1.3s!important;transition-duration:.6s!important}'
+ /* nama tamu + tombol: animasi masuknya dibuang surat.css saat buka sehingga
+    transisi tidak jalan (langsung hilang) -> tahan terlihat, ikut pudar
+    bersama sampul saat crossfade ke hero */
+ +'.buka .s-atas,.buka .s-bawah{opacity:1!important;transform:none!important}'
+ +'.sampul{transition:opacity .7s ease,transform .9s ease!important}'
  +'main .rv.muncul .obj{animation-delay:0ms!important;animation-duration:.6s!important}'
  +'.uj-jeda *,.uj-jeda *::before,.uj-jeda *::after{animation-play-state:paused!important}';
 function prep(g,scr){var d=doc(scr);
