@@ -204,10 +204,6 @@ body { --surface: var(--kartu); --ink: var(--kartu-tinta); --accent: var(--aksen
 .buka .bln { transform: translateY(-26vh) scale(1.5); transition: transform 1800ms var(--halus) 1000ms; }
 .buka .halo { animation: none; transform: scale(3); opacity: 0; transition: transform 2200ms ease 800ms, opacity 1800ms ease 1300ms; }
 
-/* ========== gerbang opsional ========== */
-.pintu { position: fixed; inset: 0; z-index: 50; overflow: hidden; }
-.pintu.selesai { display: none; }
-
 /* ========== kontrol melayang ========== */
 .atas-kanan { position: fixed; z-index: 45; top: max(12px, env(safe-area-inset-top)); right: 12px; }
 .bahasa, .ganti-tema { display: flex; padding: 3px; border-radius: 999px; font: 600 12px 'Plus Jakarta Sans', sans-serif; color: var(--tinta);
@@ -303,12 +299,12 @@ section { position: relative; padding: 76px 22px; text-align: center; overflow: 
 .t-minimal .hb-isi { align-items: flex-start; }
 .t-minimal .nama-h { font: 500 clamp(76px, 25vw, 130px)/.92 'Playfair Display', serif; align-items: flex-start; letter-spacing: -.02em; }
 .t-minimal .nama-h i { font-size: .45em; margin: 4px 0 4px 6px; color: var(--emas); }
-.t-minimal .hb-hias { position: absolute; right: 0; top: -54vh; width: 46%; aspect-ratio: 3 / 4; background: url(sp-putih.webp) center / cover; filter: grayscale(.2); }
+.t-minimal .hb-hias { position: absolute; right: 0; top: -54vh; width: 46%; aspect-ratio: 3 / 4; background: url(m/pasangan-minimal.webp) center / cover; filter: grayscale(.2); }
 .t-minimal .ketuk { align-self: flex-start; }
 .t-minimal .hb-isi .caps:last-child { margin-top: 14px; font-size: 13px; }
 /* tropis: foto lengkung dengan daun di sudut */
 .t-tropis .hero-bingkai { width: min(76vw, 320px); }
-.t-tropis .hb-hias { width: 78%; aspect-ratio: 3 / 4; border-radius: 999px 999px 18px 18px; background: url(sp-floral.webp) center / cover; box-shadow: 0 20px 40px rgba(36,64,47,.25); outline: 1px solid var(--emas); outline-offset: 8px; margin-bottom: 18px; }
+.t-tropis .hb-hias { width: 78%; aspect-ratio: 3 / 4; border-radius: 999px 999px 18px 18px; background: url(m/pasangan-tropis.webp) center / cover; box-shadow: 0 20px 40px rgba(36,64,47,.25); outline: 1px solid var(--emas); outline-offset: 8px; margin-bottom: 18px; }
 .t-tropis .st-a { left: -22vw; top: 0; width: 62vw; height: 60vh; background: url(m/daun.webp) left top / auto 100% no-repeat; transform-origin: 0 0; animation: ayunK 8s ease-in-out infinite; opacity: .95; }
 .t-tropis .st-b { right: -24vw; bottom: 0; width: 62vw; height: 52vh; background: url(m/daun.webp) left top / auto 100% no-repeat; transform: scaleX(-1) rotate(180deg); animation: ayunN 9s ease-in-out infinite; opacity: .9; }
 .t-tropis .hero .hb-isi { color: var(--aksen); }

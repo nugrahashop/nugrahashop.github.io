@@ -148,8 +148,8 @@
   $('#fotoPasangan').src = PASANGAN[kunci];
   $('#fotoWanita').src = PASANGAN[kunci];
   $('#fotoPria').src = PASANGAN[kunci];
-  $$('.isi-foto-cerita').forEach(function (i) { i.src = 'cp-' + T.foto + '.webp'; });
-  $$('.isi-foto-sampul').forEach(function (i) { i.src = 'sp-' + T.foto + '.webp'; });
+  $$('.isi-foto-cerita').forEach(function (i) { i.src = PASANGAN[kunci]; });
+  $$('.isi-foto-sampul').forEach(function (i) { i.src = 'kt-v4-' + kunci + '.webp'; });
 
   /* ---------- panggung sampul per tema ---------- */
   var BURUNG = '<svg viewBox="0 0 44 34" aria-hidden="true"><path class="bd-ekor" d="M8 22L1 30l9 1z"/><path d="M10 24c-2-8 3-15 11-16 6-1 11 3 12 8 1 6-4 11-11 11-5 0-10-1-12-3z"/><circle cx="31" cy="9" r="6"/><path class="bd-paruh" d="M36 8l7 2-7 3z"/><path class="bd-sayap" d="M14 14c5-3 11-1 13 4-4 4-11 4-14 0z"/><circle class="bd-mata" cx="32.5" cy="8" r="1.3"/></svg>';
@@ -399,7 +399,7 @@
   hitung(); setInterval(hitung, 1000);
 
   /* ---------- galeri ---------- */
-  ['cp-' + T.foto + '.webp', 'g1.webp', 'g2.webp', 'sp-' + T.foto + '.webp'].forEach(function (src, i) {
+  [PASANGAN[kunci], 'g1.webp', 'g2.webp', 'kt-v4-' + kunci + '.webp'].forEach(function (src, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'g-item rv'; b.setAttribute('aria-label', 'Foto ' + (i + 1));
     var im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; b.appendChild(im);
     b.addEventListener('click', function () { $('#layarFoto').src = src; $('#layar').hidden = false; });
@@ -577,23 +577,6 @@
       s.classList.add('reset'); void s.offsetWidth; s.classList.remove('reset');
       setTimeout(function () { ulangJalan = false; bukaSampul(); }, gerakMin ? 60 : (T.buka === 'joglo' ? 5000 : 4200));
     });
-  }
-
-  /* ---------- gerbang opsional (16 pilihan lama) ---------- */
-  var gb = q.get('buka');
-  var DURASI = { gapura: 3000, bali: 3100, janur: 3000, pintu: 2900, kaca: 2800, besi: 3000, pohon: 3100, lengkung: 2850, wisteria: 3000, tirai: 2850,
-    rimbun: 3100, bunga1: 3100, bunga2: 3100, bunga3: 3100, bunga4: 3100, bunga5: 3100 };
-  if (gb && DURASI[gb]) {
-    document.body.classList.add('g-' + gb); if ((window.BUNGA || []).indexOf(gb) > -1) document.body.classList.add('grup-bunga');
-    document.documentElement.style.setProperty('--dur', DURASI[gb] / 1000 + 's');
-    var pintu = $('#pintu'), gerbang = $('#gerbang'); pintu.hidden = false; $('#sampul').classList.add('di-balik');
-    var bukaGb = function () {
-      if (gerbang.classList.contains('buka')) return; putar(); gerbang.classList.add('buka');
-      setTimeout(function () { $('#sampul').classList.remove('di-balik'); }, DURASI[gb] * .45);
-      setTimeout(function () { pintu.classList.add('selesai'); }, DURASI[gb] + 80);
-    };
-    gerbang.addEventListener('click', bukaGb);
-    gerbang.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaGb(); } });
   }
 
   /* ---------- kelopak / kilau ---------- */

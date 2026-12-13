@@ -12,28 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontTema" rel="stylesheet" href="">
-<link rel="stylesheet" href="gerbang.css">
 <link rel="stylesheet" href="surat.css">
 </head>
 <body class="terkunci">
 <div class="latar" aria-hidden="true"><div class="latar-foto"></div><div class="latar-redup"></div></div>
 <canvas id="langit" aria-hidden="true"></canvas>
 <canvas id="kelopak" aria-hidden="true"></canvas>
-
-<!-- GERBANG opsional (?buka=) -->
-<div id="pintu" class="pintu" hidden>
-  <div class="gerbang" id="gerbang" role="button" tabindex="0" aria-label="Ketuk untuk membuka gerbang">
-    <div class="gb kiri"><div class="lapis"></div><div class="bayang"></div></div>
-    <div class="gb kanan"><div class="lapis"></div><div class="bayang"></div></div>
-    <div class="cahaya" aria-hidden="true"></div>
-    <div class="kerlip" aria-hidden="true"></div>
-    <i class="depan dk-l" aria-hidden="true"></i><i class="depan dk-r" aria-hidden="true"></i>
-    <div class="gb-pil">
-      <span class="kecil"><span data-t="kepada">Kepada Yth.</span> <b class="isi-tamu">Bapak/Ibu/Saudara/i</b></span>
-      <strong data-t="ketukGerbang">Ketuk untuk membuka</strong>
-    </div>
-  </div>
-</div>
 
 <!-- SAMPUL (isi panggung dibuat per tema oleh surat.js) -->
 <div id="sampul" class="sampul">
@@ -239,7 +223,6 @@
 </div>
 <div id="toast" class="toast" role="status"></div>
 
-<script src="tema.js"></script>
 <script src="qrcode.js"></script>
 <script src="surat.js"></script>
 </body>

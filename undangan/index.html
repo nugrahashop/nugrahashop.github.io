@@ -3,54 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Undangan Digital by Nugraha Shop</title>
-<meta name="description" content="Undangan pernikahan digital dengan nama tamu di sampul, musik, galeri, RSVP, dan amplop digital. Tinggal kirim link ke WhatsApp.">
+<title>Undangan Digital by Nugraha Shop — 8 Tema Unik</title>
+<meta name="description" content="Undangan pernikahan digital 8 tema unik: Joglo Nusantara, Marun Songket, dan lainnya. Nama tamu di sampul, animasi pembuka, QR buku tamu, ucapan, musik. Tinggal kirim link ke WhatsApp.">
 <meta property="og:title" content="Undangan Digital by Nugraha Shop">
-<meta property="og:description" content="Nama tamu muncul di sampul. Tinggal kirim link ke WhatsApp.">
+<meta property="og:description" content="8 tema unik, nama tamu muncul di sampul. Coba demonya, tinggal kirim link ke WhatsApp.">
 <meta property="og:image" content="https://purnanugraha.my.id/undangan/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#faf5ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
 <header class="atas">
   <a class="merek" href="/">Nugraha Shop</a>
-  <a class="tombol kecil-t" data-wa href="#">Order via WhatsApp</a>
+  <nav class="atas-nav" aria-label="Bagian halaman">
+    <a href="#demo-tema">Tema</a><a href="#fitur">Fitur</a><a href="#paket">Paket</a><a href="#faq">Tanya</a>
+  </nav>
+  <a class="tombol kecil-t" data-wa href="#" target="_blank" rel="noopener">Order via WhatsApp</a>
 </header>
 
 <main>
   <section class="hero">
-    <p class="label">Undangan digital</p>
+    <p class="label">Undangan digital &middot; 8 tema unik</p>
     <h1>Undangan yang <em>menyapa</em> tamu dengan namanya.</h1>
-    <p class="sub">Nama tamu muncul di sampul. Pilih tema dan gerbangnya, lalu coba langsung di bawah.</p>
+    <p class="sub">Setiap tema punya sampul, animasi pembuka, dan isi yang beda-beda. Pilih tema, coba dengan namamu, lalu bagikan linknya lewat WhatsApp.</p>
+    <ul class="percaya" aria-label="Keunggulan singkat">
+      <li>8 tema unik</li><li>Nama tamu otomatis</li><li>Tanpa install aplikasi</li><li>Bahasa Indonesia &amp; Inggris</li>
+    </ul>
 
     <div class="panggung">
       <div class="hp-wadah">
-        <i class="rt rt-belakang" aria-hidden="true"></i>
         <div class="hp" aria-label="Demo undangan">
           <span class="hp-tbl t-aksi" aria-hidden="true"></span><span class="hp-tbl t-naik" aria-hidden="true"></span><span class="hp-tbl t-turun" aria-hidden="true"></span><span class="hp-tbl t-daya" aria-hidden="true"></span>
-          <div class="hp-layar"><iframe id="demo" title="Demo undangan" src="surat.html?tema=marun&pilih=0&to=Ibu+Sari" allow="autoplay"></iframe></div>
+          <div class="hp-layar"><iframe id="demo" title="Demo undangan" src="surat.html?tema=joglo&amp;pilih=0&amp;to=Ibu+Sari" allow="autoplay"></iframe></div>
           <span class="hp-pulau" aria-hidden="true"></span><span class="hp-kaca" aria-hidden="true"></span>
         </div>
-        <i class="rt rt-depan" aria-hidden="true"></i><i class="rt rt-kecil" aria-hidden="true"></i>
       </div>
 
-      <div class="panel" aria-label="Atur tampilan">
-        <h2 class="panel-judul">Atur tampilan</h2>
+      <div class="panel" aria-label="Coba tema undangan">
+        <h2 class="panel-judul">Coba temanya</h2>
         <div class="baris">
-          <p class="baris-l">Tema</p>
+          <p class="baris-l">Pilih tema <span class="jml">8 tema</span></p>
           <div class="geser" id="pilihTema" role="group" aria-label="Pilih tema"></div>
-        </div>
-        <div class="baris">
-          <p class="baris-l">Gerbang pembuka <span class="jml">16 pilihan</span></p>
-          <div class="geser" id="pilihBuka" role="group" aria-label="Pilih gerbang pembuka"></div>
-        </div>
-        <div class="baris">
-          <p class="baris-l">Warna</p>
-          <div class="swatch" id="pilihWarna"></div>
+          <p class="tema-ket" id="temaKet" aria-live="polite"></p>
         </div>
         <div class="baris">
           <p class="baris-l">Coba dengan namamu</p>
@@ -62,100 +59,122 @@
         <div class="aksi">
           <a class="tombol" id="orderTema" href="#" target="_blank" rel="noopener">Pesan tema ini</a>
           <button class="tombol garis" id="bagikan" type="button">Salin link demo</button>
-          <a class="tautan" id="bukaPenuh" href="demo.html" target="_blank" rel="noopener">Buka demo layar penuh</a>
+          <a class="tautan" id="bukaPenuh" href="surat.html?tema=joglo&amp;to=Ibu+Sari" target="_blank" rel="noopener">Buka demo layar penuh</a>
         </div>
       </div>
     </div>
   </section>
 
-
-  <section class="blok" id="demo-tema">
+  <section class="blok rv" id="demo-tema">
+    <p class="label">Demo lengkap</p>
     <h2>Coba 8 tema undangan</h2>
     <p class="sub">Ketuk tema untuk membuka demo lengkapnya. Nama tamu contohnya Ibu Sari, nanti diganti nama tamu kalian.</p>
-    <div class="demo-grid"><a class="demo-kartu" href="surat.html?tema=marun&amp;to=Ibu+Sari"><img src="kt-v4-marun.webp" alt="Tema Marun Songket" loading="lazy" decoding="async"><span>Marun Songket</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=biru&amp;to=Ibu+Sari"><img src="kt-v4-biru.webp" alt="Tema Biru Kabut" loading="lazy" decoding="async"><span>Biru Kabut</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=jawa&amp;to=Ibu+Sari"><img src="kt-v4-jawa.webp" alt="Tema Jawa Keraton" loading="lazy" decoding="async"><span>Jawa Keraton</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=minimal&amp;to=Ibu+Sari"><img src="kt-v4-minimal.webp" alt="Tema Minimalis Modern" loading="lazy" decoding="async"><span>Minimalis Modern</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=tropis&amp;to=Ibu+Sari"><img src="kt-v4-tropis.webp" alt="Tema Taman Tropis" loading="lazy" decoding="async"><span>Taman Tropis</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=malam&amp;to=Ibu+Sari"><img src="kt-v4-malam.webp" alt="Tema Malam Berbintang" loading="lazy" decoding="async"><span>Malam Berbintang</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=floral&amp;to=Ibu+Sari"><img src="kt-v4-floral.webp" alt="Tema Floral Blush" loading="lazy" decoding="async"><span>Floral Blush</span><small>Buka demo</small></a><a class="demo-kartu" href="surat.html?tema=joglo&amp;to=Ibu+Sari"><img src="kt-v4-joglo.webp" alt="Tema Joglo Nusantara" loading="lazy" decoding="async"><span>Joglo Nusantara</span><small>Buka demo</small></a></div>
-    <p class="sub"><a class="tautan" href="bukutamu.html">Lihat halaman buku tamu QR untuk penerima tamu</a></p>
+    <div class="demo-grid">
+      <a class="demo-kartu" href="surat.html?tema=joglo&amp;to=Ibu+Sari"><img src="kt-v4-joglo.webp" alt="Tema Joglo Nusantara" loading="lazy" decoding="async"><span>Joglo Nusantara</span><small>Bunga menyibak, rumah joglo menyambut</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=marun&amp;to=Ibu+Sari"><img src="kt-v4-marun.webp" alt="Tema Marun Songket" loading="lazy" decoding="async"><span>Marun Songket</span><small>Tirai songket terbuka, segel emas</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=jawa&amp;to=Ibu+Sari"><img src="kt-v4-jawa.webp" alt="Tema Jawa Keraton" loading="lazy" decoding="async"><span>Jawa Keraton</span><small>Gunungan wayang, keris, gamelan</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=floral&amp;to=Ibu+Sari"><img src="kt-v4-floral.webp" alt="Tema Floral Blush" loading="lazy" decoding="async"><span>Floral Blush</span><small>Karangan bunga blush mekar</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=biru&amp;to=Ibu+Sari"><img src="kt-v4-biru.webp" alt="Tema Biru Kabut" loading="lazy" decoding="async"><span>Biru Kabut</span><small>Kabut menyibak di bukit pinus</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=tropis&amp;to=Ibu+Sari"><img src="kt-v4-tropis.webp" alt="Tema Taman Tropis" loading="lazy" decoding="async"><span>Taman Tropis</span><small>Daun monstera menyibak</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=malam&amp;to=Ibu+Sari"><img src="kt-v4-malam.webp" alt="Tema Malam Berbintang" loading="lazy" decoding="async"><span>Malam Berbintang</span><small>Bulan sabit dan lampion naik</small><b>Buka demo</b></a>
+      <a class="demo-kartu" href="surat.html?tema=minimal&amp;to=Ibu+Sari"><img src="kt-v4-minimal.webp" alt="Tema Minimalis Modern" loading="lazy" decoding="async"><span>Minimalis Modern</span><small>Garis halus menggambar sendiri</small><b>Buka demo</b></a>
+    </div>
+    <div class="alat-grid">
+      <a class="alat-kartu" href="bukutamu.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg>
+        <span><b>Buku tamu QR</b><small>Lihat halaman penerima tamu untuk scan QR di hari H</small></span>
+      </a>
+      <a class="alat-kartu" href="tamu.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.2 1.1M14 10a5 5 0 00-7.1 0l-2 2a5 5 0 007.1 7.1l1.2-1.1"/></svg>
+        <span><b>Pembuat link tamu</b><small>Tempel daftar nama, link per tamu langsung jadi</small></span>
+      </a>
+    </div>
   </section>
 
-  <section class="blok" id="cara">
-    <h2>Cara kerjanya</h2>
+  <section class="blok rv" id="fitur">
+    <p class="label">Isi undangan</p>
+    <h2>Bukan cuma sampulnya yang hidup</h2>
+    <p class="sub">Dari sampul sampai ucapan, semuanya dibuat mengikuti tema pilihanmu.</p>
+    <div class="fitur-grid">
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><h3>Sampul beranimasi khas tema</h3><p>Bunga joglo menyibak, tirai songket terbuka, kabut tersingkap. Tiap tema beda pembukanya.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-1a5 5 0 00-5-5H9a5 5 0 00-5 5v1M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg><h3>Nama tamu di sampul</h3><p>Setiap tamu disapa namanya sendiri, tanpa edit satu-satu.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg><h3>QR kartu masuk &amp; buku tamu</h3><p>Tamu menunjukkan QR-nya, penerima tamu tinggal scan di hari H.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg><h3>RSVP &amp; dinding ucapan</h3><p>Tamu konfirmasi hadir dan kirim ucapan langsung dari undangan.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M12 7v13M8 7c-2-3 2-5 4 0 2-5 6-3 4 0"/></svg><h3>Amplop digital sekali ketuk</h3><p>Nomor rekening, e-wallet, dan alamat kado tinggal disalin tamu.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM9 15l2 2 4-4"/></svg><h3>Hitung mundur, peta &amp; kalender</h3><p>Tamu bisa simpan tanggal dengan pengingat dan buka lokasi di Google Maps.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><h3>Galeri &amp; kisah cinta</h3><p>Foto kalian, perjalanan cerita, sampai geseran dulu dan sekarang.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>Musik, dresscode &amp; kuis</h3><p>Musik latar dengan tombol jeda, panduan warna busana, dan kuis seru buat tamu.</p></article>
+      <article class="fitur-kartu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>Bahasa Indonesia &amp; Inggris</h3><p>Tamu bisa ganti bahasa sendiri dari tombol di undangan.</p></article>
+    </div>
+  </section>
+
+  <section class="blok rv" id="cara">
+    <p class="label">Cara pesan</p>
+    <h2>Empat langkah, terima beres</h2>
     <ol class="langkah">
-      <li><span>1</span><h3>Kirim data</h3><p>Nama mempelai, tanggal, lokasi, dan foto lewat WhatsApp.</p></li>
-      <li><span>2</span><h3>Kami buatkan</h3><p>Undangan jadi sesuai tema pilihanmu, kamu cek dulu sebelum disebar.</p></li>
-      <li><span>3</span><h3>Bagikan link</h3><p>Setiap tamu dapat link dengan namanya sendiri.</p></li>
+      <li><span>1</span><h3>Pilih tema</h3><p>Coba 8 demonya di atas, pilih yang paling cocok.</p></li>
+      <li><span>2</span><h3>Kirim data &amp; foto</h3><p>Nama mempelai, tanggal, lokasi, dan foto lewat WhatsApp.</p></li>
+      <li><span>3</span><h3>Cek &amp; revisi</h3><p>Kamu lihat hasil jadinya dulu, revisi sampai cocok sebelum disebar.</p></li>
+      <li><span>4</span><h3>Bagikan link</h3><p>Setiap tamu dapat link dengan namanya sendiri, siap kirim ke WhatsApp.</p></li>
     </ol>
   </section>
 
-  <section class="blok" id="fitur">
-    <h2>Isi undangan</h2>
-    <ul class="fitur">
-      <li><svg viewBox="0 0 24 24"><path d="M20 21v-1a5 5 0 00-5-5H9a5 5 0 00-5 5v1M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>Nama tamu di sampul</li>
-      <li><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Musik latar dengan tombol jeda</li>
-      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Hitung mundur hari H</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lokasi Google Maps</li>
-      <li><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>Simpan ke kalender tamu</li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Galeri foto layar penuh</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>RSVP dan ucapan tamu</li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M12 7v13M8 7c-2-3 2-5 4 0 2-5 6-3 4 0"/></svg>Amplop digital, sekali ketuk salin</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg>QR kartu masuk per tamu</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 4 8 4-1 8-4 12-8 14-4-2-7-6-8-14 3 0 6-1 8-4z"/></svg>16 gerbang pembuka beranimasi</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Buku tamu scan QR di hari H</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>Kisah cinta berupa timeline</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg>Dinding ucapan yang langsung muncul</li>
-      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Bahasa Indonesia dan Inggris</li>
-    </ul>
-  </section>
-
-  <section class="blok" id="paket">
+  <section class="blok rv" id="paket">
+    <p class="label">Paket</p>
     <h2>Pilih paket</h2>
-    <p class="sub">Semua paket sudah termasuk link nama tamu dan musik. Harga ditanyakan lewat WhatsApp.</p>
+    <p class="sub">Semua paket sudah termasuk link nama tamu dan musik. Harga ditanyakan lewat WhatsApp, tanpa kewajiban.</p>
     <div class="paket">
       <article class="pk">
         <h3>Hemat</h3><p class="pk-ket">Undangan rapi, cepat jadi</p>
-        <ul><li class="ya">1 tema pilihan</li><li class="ya">Nama tamu di sampul</li><li class="ya">Hitung mundur dan Google Maps</li><li class="ya">RSVP dan ucapan</li><li class="ya">Simpan ke kalender</li><li class="tdk">Galeri dan kisah cinta</li><li class="tdk">Buku tamu QR</li><li class="tdk">Bahasa Inggris</li></ul>
+        <ul><li class="ya">1 tema pilihan dari 8 tema</li><li class="ya">Nama tamu di sampul</li><li class="ya">Hitung mundur dan Google Maps</li><li class="ya">RSVP dan ucapan</li><li class="ya">Simpan ke kalender</li><li class="tdk">Galeri dan kisah cinta</li><li class="tdk">QR kartu masuk &amp; buku tamu</li><li class="tdk">Bahasa Inggris</li></ul>
         <a class="tombol garis" data-wa-paket="Hemat" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>
       </article>
       <article class="pk unggul">
-        <span class="pk-label">Paling dipilih</span>
+        <span class="pk-label">Paling lengkap isinya</span>
         <h3>Lengkap</h3><p class="pk-ket">Semua fitur undangan</p>
-        <ul><li class="ya">Semua isi paket Hemat</li><li class="ya">Pilih gerbang pembuka</li><li class="ya">Galeri foto dan kisah cinta</li><li class="ya">Amplop digital dan alamat kado</li><li class="ya">Kartu masuk QR per tamu</li><li class="ya">Bahasa Indonesia dan Inggris</li><li class="tdk">Buku tamu QR terhubung Sheets</li></ul>
+        <ul><li class="ya">Semua isi paket Hemat</li><li class="ya">Sampul beranimasi khas tema</li><li class="ya">Galeri foto dan kisah cinta</li><li class="ya">Amplop digital dan alamat kado</li><li class="ya">Kartu masuk QR per tamu</li><li class="ya">Dresscode dan kuis tamu</li><li class="ya">Bahasa Indonesia dan Inggris</li></ul>
         <a class="tombol" data-wa-paket="Lengkap" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>
       </article>
       <article class="pk">
         <h3>Terima Beres</h3><p class="pk-ket">Kami urus sampai hari H</p>
-        <ul><li class="ya">Semua isi paket Lengkap</li><li class="ya">Buku tamu QR terhubung Google Sheets</li><li class="ya">Ucapan tamu tersimpan di Sheets</li><li class="ya">Daftar link semua tamu kami buatkan</li><li class="ya">Revisi sampai cocok</li></ul>
+        <ul><li class="ya">Semua isi paket Lengkap</li><li class="ya">Buku tamu QR untuk penerima tamu</li><li class="ya">Ucapan tamu tersimpan rapi</li><li class="ya">Daftar link semua tamu kami buatkan</li><li class="ya">Revisi sampai cocok</li></ul>
         <a class="tombol garis" data-wa-paket="Terima Beres" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>
       </article>
     </div>
+    <ul class="percaya bawah-paket" aria-label="Kenapa pesan di sini">
+      <li>Cek hasil sebelum disebar</li><li>Foto contoh diganti foto kalian</li><li>Dibuka di HP apa pun</li><li>Tanya dulu boleh, tanpa kewajiban</li>
+    </ul>
   </section>
 
-  <section class="blok sorot" id="link-tamu">
-    <h2>Link tamu, tanpa ketik ulang</h2>
-    <p class="sub">Tempel daftar nama, link per tamu langsung jadi dan siap dikirim ke WhatsApp.</p>
-    <a class="tombol garis" href="tamu.html">Coba pembuat link tamu</a>
-  </section>
-
-  <section class="blok" id="faq">
-    <h2>Pertanyaan</h2>
-    <details><summary>Berapa lama jadinya?</summary><p>Tergantung antrean dan kelengkapan data. Tanyakan perkiraannya lewat WhatsApp.</p></details>
-    <details><summary>Bisa pakai foto sendiri?</summary><p>Bisa. Ilustrasi di demo hanya contoh dan diganti foto kalian.</p></details>
+  <section class="blok rv" id="faq">
+    <p class="label">Tanya jawab</p>
+    <h2>Pertanyaan yang sering ditanyakan</h2>
+    <details><summary>Tema lama masih bisa dipilih?</summary><p>Sekarang pilihannya 8 tema baru di halaman ini. Setiap tema sudah satu paket desain utuh: sampul, animasi pembuka, plakat nama, dan isi di dalamnya.</p></details>
+    <details><summary>Berapa lama jadinya?</summary><p>Tergantung antrean dan kelengkapan data. Tanyakan perkiraannya lewat WhatsApp sebelum pesan.</p></details>
+    <details><summary>Bisa pakai foto sendiri?</summary><p>Bisa. Foto pasangan di demo hanya contoh dan diganti foto kalian.</p></details>
+    <details><summary>Nama tamu dibuatkan satu-satu?</summary><p>Tidak perlu edit satu-satu. Daftar nama ditempel, link per tamu langsung jadi dan siap dikirim.</p></details>
     <details><summary>Bisa revisi?</summary><p>Bisa. Kamu cek dulu undangannya sebelum disebar ke tamu.</p></details>
     <details><summary>Musiknya bisa pilih sendiri?</summary><p>Bisa, kirim judul lagunya. Kami bantu pastikan aman dipakai.</p></details>
+    <details><summary>QR buku tamu cara kerjanya bagaimana?</summary><p>Setiap tamu punya QR di undangannya. Di hari H, penerima tamu membuka halaman buku tamu lalu scan QR tamu yang datang.</p></details>
     <details><summary>Tamu perlu install aplikasi?</summary><p>Tidak. Undangan dibuka langsung dari link di HP mana pun.</p></details>
   </section>
 
-  <section class="blok akhir">
+  <section class="blok akhir rv" id="pesan">
     <h2>Siap bikin undanganmu?</h2>
+    <p class="sub">Ceritakan tema pilihan dan tanggal acaramu, kami balas dengan perkiraan harga dan waktu jadi.</p>
     <a class="tombol besar" data-wa href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg>
       Tanya harga via WhatsApp
     </a>
   </section>
 </main>
 
 <footer class="bawah"><a href="/">Nugraha Shop</a><span>Contoh nama, tanggal, dan foto di demo hanya ilustrasi.</span></footer>
+<a class="wa-melayang" data-wa href="#" target="_blank" rel="noopener" aria-label="Tanya harga via WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg><span>Tanya harga</span>
+</a>
 <div id="toast" class="toast" role="status"></div>
 
-<script src="tema.js"></script>
 <script src="landing.js"></script>
 </body>
 </html>

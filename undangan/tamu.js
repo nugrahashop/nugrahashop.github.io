@@ -2,7 +2,7 @@
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
   var dasar = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-  $('#alamat').value = dasar + 'demo.html?tema=jawa';
+  $('#alamat').value = dasar + 'surat.html?tema=joglo';
   $('#pesan').value = 'Kepada Yth. {nama},\n\nTanpa mengurangi rasa hormat, kami mengundang Anda di acara pernikahan kami. Undangan lengkap bisa dibuka di sini:\n{link}\n\nTerima kasih.';
   var hasilTeks = [];
 

@@ -1,9 +1,21 @@
+/* Halaman jualan undangan: hanya 8 tema v4 (tema lama & gerbang sudah dihapus) */
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
-  var T = window.TEMA, URUT = window.TEMA_URUT;
+  var WA = '6285706077696';
+  var TEMA = [
+    ['joglo', 'Joglo Nusantara', 'Bunga menyibak, gerbang batu dan rumah joglo menyambut.'],
+    ['marun', 'Marun Songket', 'Tirai kain songket terbuka, segel emas muncul.'],
+    ['jawa', 'Jawa Keraton', 'Gunungan wayang, keris, dan gamelan, tanpa bunga.'],
+    ['floral', 'Floral Blush', 'Karangan bunga blush mekar pelan-pelan.'],
+    ['biru', 'Biru Kabut', 'Lapisan kabut menyibak di bukit pinus berembun.'],
+    ['tropis', 'Taman Tropis', 'Daun monstera besar menyibak seperti pintu hutan.'],
+    ['malam', 'Malam Berbintang', 'Bulan sabit terbit, lampion melayang naik.'],
+    ['minimal', 'Minimalis Modern', 'Garis halus menggambar dirinya sendiri, bersih dan tenang.']
+  ];
   var dasar = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-  var st = { tema: 'jawa', v4: 'marun', warna: null, buka: null, nama: '' };
+  var st = { tema: 'joglo', nama: '' };
+  var gerakMin = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('tampil'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('tampil'); }, 1800); }
   function salin(teks, pesan) {
@@ -11,70 +23,53 @@
     if (navigator.clipboard) navigator.clipboard.writeText(teks).then(ok, function () { prompt('Salin link ini:', teks); });
     else prompt('Salin link ini:', teks);
   }
-  function wa(teks) { return 'https://wa.me/' + window.WA_NOMOR + '?text=' + encodeURIComponent(teks); }
-  function bukaDefault(k) { return T[k].buka; }
-  function urlDemo(lengkap) {
+  function wa(teks) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(teks); }
+  function namaTema(k) { for (var i = 0; i < TEMA.length; i++) if (TEMA[i][0] === k) return TEMA[i][1]; return k; }
+  function urlDemo(lengkap, pilih) {
     var p = new URLSearchParams();
-    if (st.v4) {
-      p.set('tema', st.v4); p.set('pilih', '0');
-      if (st.buka) p.set('buka', st.buka);
-      p.set('to', st.nama || 'Ibu Sari');
-      return (lengkap ? dasar : '') + 'surat.html?' + p.toString();
-    }
     p.set('tema', st.tema);
-    if (st.warna && st.warna !== T[st.tema].accent) p.set('warna', st.warna.replace('#', ''));
-    if (st.buka && st.buka !== bukaDefault(st.tema)) p.set('buka', st.buka);
-    if (st.nama) p.set('to', st.nama);
-    return (lengkap ? dasar : '') + 'demo.html?' + p.toString();
-  }
-
-  function kartu(gbr, teks, aktif, klik) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'kartu-pil';
-    b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
-    var im = document.createElement('img'); im.src = gbr; im.alt = ''; im.width = 240; im.height = 320; im.decoding = 'async';
-    var t = document.createElement('span'); t.textContent = teks;
-    b.appendChild(im); b.appendChild(t); b.addEventListener('click', function () { klik(); lihatHP(); }); return b;
-  }
-  function tandai(wadah, aktifIdx) {
-    [].forEach.call(wadah.children, function (el, i) { el.setAttribute('aria-pressed', i === aktifIdx ? 'true' : 'false'); });
-    var el = wadah.children[aktifIdx]; if (!el) return;
-    var kiri = el.offsetLeft - wadah.offsetLeft, kanan = kiri + el.offsetWidth;
-    if (kiri < wadah.scrollLeft || kanan > wadah.scrollLeft + wadah.clientWidth) wadah.scrollTo({ left: kiri - 16, behavior: 'smooth' });
+    if (pilih) p.set('pilih', '0');
+    p.set('to', st.nama || 'Ibu Sari');
+    return (lengkap ? dasar : '') + 'surat.html?' + p.toString();
   }
   function lihatHP() {
     var hp = document.querySelector('.hp'), r = hp.getBoundingClientRect();
-    if (r.top < 60 || r.top > innerHeight * .5) window.scrollBy({ top: r.top - 72, behavior: 'smooth' });
+    if (r.top < 60 || r.top > innerHeight * .5) window.scrollBy({ top: r.top - 72, behavior: gerakMin ? 'auto' : 'smooth' });
   }
-  var KUNCI_BUKA = Object.keys(window.PEMBUKA);
-  function bangun() {
-    var t = $('#pilihTema');
-    (window.TEMA_V4_URUT || []).forEach(function (k) { var el = kartu('kt-v4-' + k + '.webp', window.TEMA_V4[k], false, function () { st.v4 = k; st.warna = null; st.buka = null; perbarui(); }); el.classList.add('baru'); t.appendChild(el); });
-    URUT.forEach(function (k) { t.appendChild(kartu('kt-' + k + '.webp', T[k].nama, false, function () { st.v4 = null; st.tema = k; st.warna = null; st.buka = null; perbarui(); })); });
-    var bk = $('#pilihBuka');
-    KUNCI_BUKA.forEach(function (k) { bk.appendChild(kartu('th-' + k + '.webp', window.PEMBUKA[k], false, function () { st.buka = k; perbarui(); })); });
-  }
-  function gambar() {
-    var nV4 = (window.TEMA_V4_URUT || []).length;
-    tandai($('#pilihTema'), st.v4 ? window.TEMA_V4_URUT.indexOf(st.v4) : nV4 + URUT.indexOf(st.tema));
-    tandai($('#pilihBuka'), st.v4 ? KUNCI_BUKA.indexOf(st.buka) : KUNCI_BUKA.indexOf(st.buka || bukaDefault(st.tema)));
-    var w0 = $('#pilihWarna'); if (st.v4) { w0.innerHTML = ''; return; }
-    var w = $('#pilihWarna'); w.innerHTML = '';
-    var aktifW = st.warna || T[st.tema].accent;
-    T[st.tema].warna.forEach(function (c, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = c;
-      b.setAttribute('aria-label', 'Warna ' + (i + 1)); b.setAttribute('aria-pressed', c === aktifW ? 'true' : 'false');
-      b.addEventListener('click', function () { st.warna = c; perbarui(); }); w.appendChild(b);
-    });
-  }
+
+  var wadah = $('#pilihTema');
+  TEMA.forEach(function (t) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kartu-pil';
+    b.dataset.tema = t[0]; b.setAttribute('aria-pressed', t[0] === st.tema ? 'true' : 'false');
+    var im = document.createElement('img'); im.src = 'kt-v4-' + t[0] + '.webp'; im.alt = ''; im.width = 240; im.height = 320; im.decoding = 'async';
+    var s = document.createElement('span'); s.textContent = t[1];
+    b.appendChild(im); b.appendChild(s);
+    b.addEventListener('click', function () { st.tema = t[0]; perbarui(); lihatHP(); });
+    wadah.appendChild(b);
+  });
+
   function perbarui() {
-    gambar();
-    var fr = $('#demo'), baru = urlDemo(false);
+    [].forEach.call(wadah.children, function (el) {
+      var aktif = el.dataset.tema === st.tema;
+      el.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+      if (aktif) {
+        var kiri = el.offsetLeft - wadah.offsetLeft, kanan = kiri + el.offsetWidth;
+        if (kiri < wadah.scrollLeft || kanan > wadah.scrollLeft + wadah.clientWidth)
+          wadah.scrollTo({ left: kiri - 16, behavior: gerakMin ? 'auto' : 'smooth' });
+      }
+    });
+    for (var i = 0; i < TEMA.length; i++) if (TEMA[i][0] === st.tema) $('#temaKet').textContent = TEMA[i][2];
+    var fr = $('#demo'), baru = urlDemo(false, true);
     if (fr.getAttribute('src') !== baru) {
       fr.classList.add('pudar');
-      setTimeout(function () { fr.onload = function () { fr.classList.remove('pudar'); }; fr.src = baru; setTimeout(function () { fr.classList.remove('pudar'); }, 1500); }, 220);
+      setTimeout(function () {
+        fr.onload = function () { fr.classList.remove('pudar'); };
+        fr.src = baru;
+        setTimeout(function () { fr.classList.remove('pudar'); }, 1500);
+      }, 220);
     }
-    $('#bukaPenuh').href = urlDemo(false);
-    $('#orderTema').href = wa('Halo, saya mau pesan undangan digital tema ' + (st.v4 ? window.TEMA_V4[st.v4] : T[st.tema].nama) + '. Contoh yang saya pilih: ' + urlDemo(true));
+    $('#bukaPenuh').href = urlDemo(false, false);
+    $('#orderTema').href = wa('Halo, saya mau pesan undangan digital tema ' + namaTema(st.tema) + '. Contoh yang saya pilih: ' + urlDemo(true, false));
   }
 
   $('#tombolCoba').addEventListener('click', function () {
@@ -82,16 +77,35 @@
     perbarui(); toast(st.nama ? 'Sampul sekarang menyapa ' + st.nama : 'Nama dikosongkan');
   });
   $('#namaCoba').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#tombolCoba').click(); });
-  $('#bagikan').addEventListener('click', function () { salin(urlDemo(true), 'Link demo tersalin'); });
+  $('#bagikan').addEventListener('click', function () { salin(urlDemo(true, false), 'Link demo tersalin'); });
 
   document.querySelectorAll('[data-wa]').forEach(function (a) {
     a.href = wa('Halo, saya mau tanya harga undangan digital.'); a.target = '_blank'; a.rel = 'noopener';
   });
-
   document.querySelectorAll('[data-wa-paket]').forEach(function (a) {
     a.href = wa('Halo, saya mau tanya harga undangan digital paket ' + a.getAttribute('data-wa-paket') + '.');
   });
 
-  bangun();
+  /* muncul pelan saat digeser */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !gerakMin) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('muncul'); io.unobserve(e.target); } });
+    }, { threshold: .08 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('muncul'); });
+  }
+
+  /* tombol WA melayang: muncul setelah hero, sembunyi dekat CTA akhir */
+  var melayang = document.querySelector('.wa-melayang'), akhir = $('#pesan');
+  function aturMelayang() {
+    var lewat = scrollY > innerHeight * .9;
+    var dekatAkhir = akhir && akhir.getBoundingClientRect().top < innerHeight * .85;
+    melayang.classList.toggle('tampil', lewat && !dekatAkhir);
+  }
+  addEventListener('scroll', aturMelayang, { passive: true });
+  aturMelayang();
+
   perbarui();
 })();
