@@ -364,14 +364,12 @@ footer{padding-bottom:110px}
 
 /* ===== Undangan Digital: sibling kartu order, HP = web undangan LIVE (iframe) ===== */
 .uj-scr{position:absolute;inset:0;overflow:hidden;background:#2b0810}
-.uj-scr .uj-sampul{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s ease;z-index:4}
-/* transisi buka: overlay foto sampul opaque menutup iframe dari ketuk sampai
-   hero terkonfirmasi tampil, lalu crossfade 0,5 dtk langsung ke hero.
-   Adegan sampul menyibak (lengkung kosong Marun) tidak pernah terlihat. */
-.uj-scr.tutup .uj-sampul{opacity:1!important;transition:none;animation:ujZoom 2.8s cubic-bezier(.22,.61,.36,1) forwards}
-@keyframes ujZoom{from{transform:scale(1)}to{transform:scale(1.045) translateY(-.6%)}}
-.uj-scr.tutup.ungkap .uj-sampul{opacity:0!important;transition:opacity .5s ease}
-.uj-live{position:absolute;left:0;top:0;width:320px;height:693px;border:0;pointer-events:none;transform-origin:0 0;opacity:0;transition:opacity .5s ease;background:#2b0810}
+/* foto sampul HANYA fallback sebelum iframe live siap (di bawah iframe);
+   saat dibuka, animasi sampul asli iframe yang terlihat (objek menyibak),
+   TIDAK ditutup overlay foto/zoom. Bug lengkung kosong diperbaiki di dalam
+   iframe: plakat/tamu/tombol ditahan sampai hero tampil (lihat LITE). */
+.uj-scr .uj-sampul{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s ease;z-index:0}
+.uj-live{position:absolute;left:0;top:0;width:320px;height:693px;border:0;pointer-events:none;transform-origin:0 0;opacity:0;transition:opacity .5s ease;background:#2b0810;z-index:1}
 .uj-scr.live .uj-live{opacity:1}
 .uj-scr.live .uj-sampul{opacity:0}
 .uj-press{position:absolute;left:20%;top:89.3%;width:60%;height:5.7%;border-radius:8px;z-index:5;opacity:0;background:rgba(255,255,255,.38);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 4px 14px rgba(0,0,0,.25);transform:scale(1);transition:opacity .15s ease,transform .15s ease;pointer-events:none}
@@ -644,13 +642,22 @@ var LITE='html{scroll-behavior:auto!important}'
     Tahan sampai 1,3 dtk lalu pudar 0,6 dtk menyatu ke hero; isi di balik
     sampul sudah terlihat supaya crossfade tidak pernah kosong. */
  +'main{opacity:1!important}'
- +'.s-atas,.s-bawah,.jg-plakat,.ad-plakat,.jg-mono,.ad-segel,.ad-mono{transition:opacity .6s ease,transform .6s ease!important}'
- +'.buka .jg-plakat,.buka .ad-plakat,.buka .jg-mono,.buka .ad-segel,.buka .ad-mono{transition-delay:1.3s!important;transition-duration:.6s!important}'
- /* nama tamu + tombol: animasi masuknya dibuang surat.css saat buka sehingga
-    transisi tidak jalan (langsung hilang) -> tahan terlihat, ikut pudar
-    bersama sampul saat crossfade ke hero */
- +'.buka .s-atas,.buka .s-bawah{opacity:1!important;transform:none!important}'
- +'.sampul{transition:opacity .7s ease,transform .9s ease!important}'
+ /* REVERT overlay: animasi buka asli terlihat. Plakat/mono/segel + nama tamu
+    + tombol ditahan opacity PENUH selama objek menyibak; mereka baru ikut
+    pudar bersama seluruh sampul saat crossfade ke hero (pudar dipercepat
+    dari parent ~0,95 dtk setelah ketuk, bukan menunggu timer 2 dtk undangan).
+    Jadi tidak ada frame lengkung kosong: plakat atau hero selalu ada. */
+ +'.buka .jg-plakat,.buka .ad-plakat{opacity:1!important;transform:translate(-50%,-50%)!important;animation:none!important;transition:none!important}'
+ +'.buka .jg-mono,.buka .ad-segel,.buka .ad-mono{opacity:1!important;animation:none!important;transition:none!important}'
+ +'.buka .s-atas,.buka .s-bawah{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}'
+ +'.sampul{transition:opacity .5s ease,transform .7s ease!important}'
+ /* hero siap di balik sampul: isi hero tidak menunggu animasi masuk panjang */
+ +'#atas .hero-bingkai{opacity:1!important}'
+ /* hero lengkap sejak awal di balik sampul (bukan menunggu reveal .rv),
+    supaya crossfade sampul tidak pernah memperlihatkan layar gelap/kosong */
+ +'#atas,#atas .rv,#atas .obj{opacity:1!important}'
+ +'#atas .hb-isi>*,#atas .pasangan-hero{animation:none!important;opacity:1!important;transform:none!important}'
+ +'#isi{transition:none!important}'
  +'main .rv.muncul .obj{animation-delay:0ms!important;animation-duration:.6s!important}'
  +'.uj-jeda *,.uj-jeda *::before,.uj-jeda *::after{animation-play-state:paused!important}';
 function prep(g,scr){var d=doc(scr);
@@ -659,6 +666,11 @@ function prep(g,scr){var d=doc(scr);
   st.id='uj-style';st.textContent=LITE;
   (d.head||d.documentElement).appendChild(st)}
  d.documentElement.classList.toggle('uj-jeda',!g.run);
+ /* preload hero supaya crossfade tidak menunggu foto mempelai */
+ try{var fp=d.getElementById('fotoPasangan');
+  if(fp){fp.loading='eager';if(fp.decode)fp.decode().catch(function(){})}
+  d.querySelectorAll('#atas img').forEach(function(im){
+   im.loading='eager';if(im.decode)im.decode().catch(function(){})})}catch(e){}
  /* canvas kelopak: kecilkan backing store setelah JS-nya mulai (1,1 dtk)
     supaya rAF-nya tidak menggambar 320x693 terus-menerus */
  setTimeout(function(){try{var cv=d.getElementById('kelopak');
@@ -708,14 +720,14 @@ function heroSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
  if(foto&&foto.getAttribute('src')&&!(foto.complete&&foto.naturalWidth>0))return false;
  return true}
 async function tungguHero(g,scr,tapT){var t=0;
- while(true){if(heroSiap(scr)&&Date.now()-tapT>=1600)return;
-  if(t>=7000)return; /* fallback: jangan sampai overlay nyangkut selamanya */
+ while(true){if(heroSiap(scr)&&Date.now()-tapT>=1450)return;
+  if(t>=7000)return; /* fallback: jangan sampai nyangkut selamanya */
   await w(g,100);t+=100}}
 function unload(g){ /* lepas iframe total: bebas memori/CPU saat di luar layar */
  g.gen++;g.loadP=null;
  g.gate=new Promise(function(r){g.gateRes=r});
  var pend=g.pending;g.pending=[];pend.forEach(function(f){f()});
- g.scrs.forEach(function(scr){scr.classList.remove('live','press','tutup','ungkap');
+ g.scrs.forEach(function(scr){scr.classList.remove('live','press');
   var fg=scr.querySelector('.fing');if(fg)fg.classList.remove('on','tap');
   var f=scr.querySelector('.uj-live');
   if(f&&f.getAttribute('src'))f.removeAttribute('src')})}
@@ -751,9 +763,23 @@ async function manualOpen(g,scr){var d=doc(scr);if(!d)return;
 async function openOne(g,scr){var d=doc(scr);if(!d||isOpen(scr))return;
  var b=d.getElementById('tombolBuka');if(b)b.click();
  var t=0;while(t<700&&!isOpen(scr)){var s=d.getElementById('sampul');
-  if(s&&s.classList.contains('buka'))break;await w(g,100);t+=100}
+  if(s&&s.classList.contains('buka'))break;await w(g,50);t+=50}
  var s2=d.getElementById('sampul');
- if(!(s2&&s2.classList.contains('buka'))&&!isOpen(scr))await manualOpen(g,scr);
+ if(!(s2&&s2.classList.contains('buka'))&&!isOpen(scr)){await manualOpen(g,scr);return}
+ /* animasi menyibak asli tetap terlihat, hanya dipercepat 1,7x; plakat/
+    tamu/tombol ditahan LITE, lalu crossfade sampul->hero dimajukan ke
+    ~0,95 dtk (timer undangan sendiri 2 dtk = sumber lengkung kosong).
+    Timer undangan yang menyusul hanya menambah class yang sama: aman. */
+ if(s2&&s2.getAnimations)s2.getAnimations({subtree:true})
+  .forEach(function(a){try{a.playbackRate=1.7}catch(e){}});
+ await w(g,700);
+ var m=d.getElementById('isi');
+ if(m){m.classList.add('tampil');m.removeAttribute('aria-hidden')}
+ if(d.body){d.body.classList.remove('terkunci');d.body.classList.add('ada-nav')}
+ var nav=d.getElementById('navBawah');if(nav)nav.hidden=false;
+ await w(g,250); /* hero sudah penuh di balik sampul, baru sampul memudar */
+ if(s2)s2.classList.add('pudar');
+ (async function(){try{await w(g,600);if(s2)s2.classList.add('selesai')}catch(e){}})();
  t=0;while(t<4500&&!isOpen(scr)){await w(g,150);t+=150}}
 async function tapAll(g){var fs=g.scrs.map(function(s){return s.querySelector('.fing')});
  fs.forEach(function(f){if(!f)return;f.classList.remove('on','tap');
@@ -763,20 +789,16 @@ async function tapAll(g){var fs=g.scrs.map(function(s){return s.querySelector('.
   f.classList.add('on');f.style.left='50%';f.style.top='92.3%'});
  await w(g,1050);capSet(g,'Tamu ketuk Buka Undangan');
  var tapT=Date.now();
- g.scrs.forEach(function(s){s.classList.add('tutup')});void g.root.offsetWidth;
  fs.forEach(function(f){if(f)f.classList.add('tap')});
  g.scrs.forEach(function(s){s.classList.add('press')});await w(g,380);
  fs.forEach(function(f){if(f)f.classList.remove('tap')});
  capSet(g,'Sampul terbuka dengan animasi');
  var opening=Promise.all(g.scrs.map(function(s){return openOne(g,s)}));
- await w(g,250); /* klik sudah jalan: lepas press+jari, overlay tetap menutup */
+ await w(g,250); /* klik sudah jalan: lepas press+jari, animasi buka asli terlihat */
  g.scrs.forEach(function(s){s.classList.remove('press')});
  fs.forEach(function(f){if(f)f.classList.remove('on')});
  await opening;
- await Promise.all(g.scrs.map(function(s){return tungguHero(g,s,tapT)}));
- g.scrs.forEach(function(s){s.classList.add('ungkap')});
- await w(g,550); /* crossfade overlay -> hero selesai sebelum lanjut */
- g.scrs.forEach(function(s){s.classList.remove('tutup','ungkap')})}
+ await Promise.all(g.scrs.map(function(s){return tungguHero(g,s,tapT)}))}
 /* Scroll pelan bertahap: berhenti sebentar di tiap bagian biar sempat dibaca. */
 async function scrollAll(g){
  var items=g.scrs.map(function(scr){return{scr:scr,d:doc(scr),wn:win(scr),y:0,mx:0}});
@@ -820,11 +842,10 @@ groups.forEach(function(g){(async function loop(){while(true){
   await tapAll(g);
   capSet(g,'Foto pengantin menyambut tamu');await w(g,2200);
   await scrollAll(g);await w(g,2200);
-  g.scrs.forEach(function(s){s.classList.add('tutup')});void g.root.offsetWidth;
-  resetAll(g);capSet(g,'Nama tamu muncul di sampul');await w(g,1100);
-  var rt=0;while(rt<2000&&!g.scrs.every(sampulSiap)){await w(g,100);rt+=100}
-  g.scrs.forEach(function(s){s.classList.add('ungkap')});await w(g,550);
-  g.scrs.forEach(function(s){s.classList.remove('tutup','ungkap')});
+  resetAll(g);capSet(g,'Nama tamu muncul di sampul');
+  /* sampul merakit ulang dengan animasi aslinya (objek mekar/menyibak),
+     tanpa ditutup foto statis; tunggu plakat+tamu siap sebelum putaran lagi */
+  var rt=0;while(rt<3500&&!g.scrs.every(sampulSiap)){await w(g,100);rt+=100}
  }catch(e){if(!e||!e.restart)throw e; /* iframe dilepas: mulai segar nanti */}
 }})()});
 })();</script>
