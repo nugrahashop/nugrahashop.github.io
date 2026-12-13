@@ -2,6 +2,7 @@
   'use strict';
   var q = new URLSearchParams(location.search);
   var kunci = q.get('tema');
+  if (['marun', 'biru', 'minimal', 'tropis', 'malam'].indexOf(kunci) > -1) { location.replace('surat.html' + location.search); return; }
   var T = window.TEMA[kunci] || window.TEMA.jawa;
   if (!window.TEMA[kunci]) kunci = 'jawa';
   var pembuka = window.PEMBUKA[q.get('buka')] ? q.get('buka') : T.buka;

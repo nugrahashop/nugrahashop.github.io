@@ -1,0 +1,179 @@
+/* Gerbang (diambil dari demo.css v3.3, tidak diubah) */
+/* gerbang: napas saat diam, ancang-ancang saat diketuk, lalu terbuka berlapis */
+:root { --lentur: cubic-bezier(.22,1.12,.36,1); --halus: cubic-bezier(.22,1,.36,1); --buka: cubic-bezier(.65,0,.25,1); --dur: 2.7s; }
+.gerbang { position: absolute; inset: 0; z-index: 5; cursor: pointer; perspective: 1400px; outline: none; -webkit-tap-highlight-color: transparent; }
+.gerbang.buka { animation: dorong var(--dur) var(--buka) forwards; }
+@keyframes dorong { 0%, 12% { transform: none; } 100% { transform: scale(1.07); } }
+.gb { position: absolute; top: 0; bottom: 0; width: 50.2%; overflow: hidden; will-change: transform; backface-visibility: hidden; }
+.gb.kiri { left: 0; transform-origin: left center; }
+.gb.kanan { right: 0; transform-origin: right center; }
+.lapis { position: absolute; top: -2%; bottom: -2%; background-size: cover; background-repeat: no-repeat; will-change: transform; }
+.kiri .lapis { background-position: right center; left: -8%; right: 0; transform-origin: right center; }
+.kanan .lapis { background-position: left center; left: 0; right: -8%; transform-origin: left center; }
+.gerbang:not(.buka) .lapis { animation: napas 5.5s ease-in-out infinite alternate; }
+@keyframes napas { from { transform: none; } to { transform: scale(1.025) translateY(-.6%); } }
+.bayang { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.kiri .bayang { background: linear-gradient(to left, rgba(0,0,0,.55), rgba(0,0,0,.15) 60%, transparent); }
+.kanan .bayang { background: linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,.15) 60%, transparent); }
+/* kilau lewat pelan saat diam */
+.gerbang::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,250,235,.26) 50%, transparent 62%); transform: translateX(-110%);
+  animation: kilau 5s ease-in-out 1.2s infinite; }
+@keyframes kilau { 0% { transform: translateX(-110%); } 45%, 100% { transform: translateX(110%); } }
+.gerbang.buka::before { animation: none; opacity: 0; }
+/* cahaya di celah: berdenyut saat diam, meledak lembut saat dibuka */
+.cahaya { position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; z-index: 2; pointer-events: none; opacity: .4;
+  background: radial-gradient(ellipse at center, rgba(255,244,214,.9), rgba(255,236,190,.35) 40%, transparent 70%); transform: scaleX(.05);
+  animation: celah 3.2s ease-in-out infinite alternate; }
+@keyframes celah { to { opacity: .7; transform: scaleX(.09); } }
+.gerbang.buka .cahaya { animation: sinar var(--dur) cubic-bezier(.3,.6,.3,1) forwards; }
+@keyframes sinar { 0% { opacity: .5; transform: scaleX(.06); } 14% { opacity: .9; transform: scaleX(.05); } 40% { opacity: 1; transform: scaleX(.6); } 100% { opacity: 0; transform: scaleX(3); } }
+.gb-pil { position: absolute; z-index: 3; left: 50%; bottom: max(64px, calc(env(safe-area-inset-bottom) + 44px)); transform: translateX(-50%);
+  display: grid; gap: 2px; min-width: 220px; max-width: calc(100% - 48px); padding: 10px 22px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.22);
+  transition: opacity 260ms ease, transform 360ms var(--halus); animation: apung 3.2s ease-in-out infinite; }
+.gb-pil::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid var(--accent); opacity: 0; animation: riak 2.4s ease-out 1s infinite; pointer-events: none; }
+@keyframes riak { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.12, 1.35); } }
+@keyframes apung { 50% { transform: translateX(-50%) translateY(-5px); } }
+.gb-pil b { font-weight: 600; }
+.gb-pil strong { color: var(--accent); font-size: 14px; }
+.gerbang:focus-visible .gb-pil { outline: 2px solid var(--accent); outline-offset: 3px; }
+.gerbang.buka { pointer-events: none; }
+.gerbang.buka .gb-pil { opacity: 0; transform: translate(-50%, 14px) scale(.96); animation: none; }
+.gerbang.buka .gb-pil::after { animation: none; }
+.gerbang.hilang { display: none; }
+
+/* gambar tiap gerbang */
+.g-gapura .kiri .lapis { background-image: url(gb-gapura-l.webp); } .g-gapura .kanan .lapis { background-image: url(gb-gapura-r.webp); } .g-gapura .dk-l { background-image: url(dk-tropis-l.webp); } .g-gapura .dk-r { background-image: url(dk-tropis-r.webp); }
+.g-bali .kiri .lapis { background-image: url(gb-bali-l.webp); } .g-bali .kanan .lapis { background-image: url(gb-bali-r.webp); } .g-bali .dk-l { background-image: url(dk-tropis-l.webp); } .g-bali .dk-r { background-image: url(dk-tropis-r.webp); }
+.g-janur .kiri .lapis { background-image: url(gb-janur-l.webp); } .g-janur .kanan .lapis { background-image: url(gb-janur-r.webp); } .g-janur .dk-l { background-image: url(dk-tropis-l.webp); } .g-janur .dk-r { background-image: url(dk-tropis-r.webp); }
+.g-pintu .kiri .lapis { background-image: url(gb-pintu-l.webp); } .g-pintu .kanan .lapis { background-image: url(gb-pintu-r.webp); } .g-pintu .dk-l { background-image: url(dk-putih-l.webp); } .g-pintu .dk-r { background-image: url(dk-putih-r.webp); }
+.g-kaca .kiri .lapis { background-image: url(gb-kaca-l.webp); } .g-kaca .kanan .lapis { background-image: url(gb-kaca-r.webp); } .g-kaca .dk-l { background-image: url(dk-pink-l.webp); } .g-kaca .dk-r { background-image: url(dk-pink-r.webp); }
+.g-besi .kiri .lapis { background-image: url(gb-besi-l.webp); } .g-besi .kanan .lapis { background-image: url(gb-besi-r.webp); } .g-besi .dk-l { background-image: url(dk-putih-l.webp); } .g-besi .dk-r { background-image: url(dk-putih-r.webp); }
+.g-pohon .kiri .lapis { background-image: url(gb-pohon-l.webp); } .g-pohon .kanan .lapis { background-image: url(gb-pohon-r.webp); } .g-pohon .dk-l { background-image: url(dk-pink-l.webp); } .g-pohon .dk-r { background-image: url(dk-pink-r.webp); }
+.g-lengkung .kiri .lapis { background-image: url(gb-lengkung-l.webp); } .g-lengkung .kanan .lapis { background-image: url(gb-lengkung-r.webp); } .g-lengkung .dk-l { background-image: url(dk-pink-l.webp); } .g-lengkung .dk-r { background-image: url(dk-pink-r.webp); }
+.g-wisteria .kiri .lapis { background-image: url(gb-wisteria-l.webp); } .g-wisteria .kanan .lapis { background-image: url(gb-wisteria-r.webp); } .g-wisteria .dk-l { background-image: url(dk-ungu-l.webp); } .g-wisteria .dk-r { background-image: url(dk-ungu-r.webp); }
+.g-tirai .kiri .lapis { background-image: url(gb-tirai-l.webp); } .g-tirai .kanan .lapis { background-image: url(gb-tirai-r.webp); } .g-tirai .dk-l { background-image: url(dk-putih-l.webp); } .g-tirai .dk-r { background-image: url(dk-putih-r.webp); }
+.g-rimbun .kiri .lapis { background-image: url(gb-rimbun-l.webp); } .g-rimbun .kanan .lapis { background-image: url(gb-rimbun-r.webp); } .g-rimbun .dk-l { background-image: url(dk-pink-l.webp); } .g-rimbun .dk-r { background-image: url(dk-pink-r.webp); }
+.g-bunga1 .kiri .lapis { background-image: url(gb-bunga1-l.webp); } .g-bunga1 .kanan .lapis { background-image: url(gb-bunga1-r.webp); } .g-bunga1 .dk-l { background-image: url(dk-putih-l.webp); } .g-bunga1 .dk-r { background-image: url(dk-putih-r.webp); }
+.g-bunga2 .kiri .lapis { background-image: url(gb-bunga2-l.webp); } .g-bunga2 .kanan .lapis { background-image: url(gb-bunga2-r.webp); } .g-bunga2 .dk-l { background-image: url(dk-pink-l.webp); } .g-bunga2 .dk-r { background-image: url(dk-pink-r.webp); }
+.g-bunga3 .kiri .lapis { background-image: url(gb-bunga3-l.webp); } .g-bunga3 .kanan .lapis { background-image: url(gb-bunga3-r.webp); } .g-bunga3 .dk-l { background-image: url(dk-terakota-l.webp); } .g-bunga3 .dk-r { background-image: url(dk-terakota-r.webp); }
+.g-bunga4 .kiri .lapis { background-image: url(gb-bunga4-l.webp); } .g-bunga4 .kanan .lapis { background-image: url(gb-bunga4-r.webp); } .g-bunga4 .dk-l { background-image: url(dk-merah-l.webp); } .g-bunga4 .dk-r { background-image: url(dk-merah-r.webp); }
+.g-bunga5 .kiri .lapis { background-image: url(gb-bunga5-l.webp); } .g-bunga5 .kanan .lapis { background-image: url(gb-bunga5-r.webp); } .g-bunga5 .dk-l { background-image: url(dk-ungu-l.webp); } .g-bunga5 .dk-r { background-image: url(dk-ungu-r.webp); }
+/* ===== GERBANG v3: objek transparan menyatu dengan sampul, belahan mengikuti bentuk, berlapis ===== */
+/* dua panel penuh-lebar (kiri & kanan objek yang sama), digambar setinggi layar, rata bawah */
+.gb { width: 100%; overflow: visible; left: 0; right: auto; }
+.gb.kiri { transform-origin: 0 100%; } .gb.kanan { left: 0; transform-origin: 100% 100%; }
+.lapis, .kiri .lapis, .kanan .lapis { inset: 0; left: 0; right: 0; top: 0; bottom: 0; background-size: auto 100%; background-position: center bottom; transform-origin: center bottom; }
+.gerbang:not(.buka) .lapis { animation: none; }
+.bayang { display: none; }
+/* sampul di balik gerbang: buram lembut, sedikit hangat */
+.sampul:not(.mulai) .sampul-foto { filter: blur(7px) brightness(.9) saturate(.95); }
+/* bayangan lembut di kaki gerbang (menggantikan kilau kotak) */
+.gerbang::before { inset: auto -10% -3% -10%; height: 16%; z-index: 0; transform: none; animation: none; opacity: .55;
+  background: radial-gradient(50% 42% at 50% 72%, rgba(70,45,20,.42), rgba(70,45,20,.12) 60%, transparent 75%); transition: opacity 600ms ease; }
+.gerbang.buka::before { opacity: 0; animation: none; }
+/* cahaya dari celah */
+.cahaya { left: 25%; width: 50%; top: 8%; bottom: 4%; opacity: .45; }
+/* ranting bunga depan (paling dekat kamera, bergerak paling cepat) */
+.depan { position: absolute; z-index: 3; bottom: -3%; width: min(56vw, 300px); height: min(34vh, 320px); background: no-repeat bottom / contain; pointer-events: none; will-change: transform; }
+.dk-l { left: -9%; background-position: left bottom; transform-origin: 0 100%; }
+.dk-r { right: -9%; background-position: right bottom; transform-origin: 100% 100%; }
+/* debu cahaya / lampu kecil berkelip */
+.kerlip, .kerlip::after { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,236,180,.95) 0 2px, transparent 4px), radial-gradient(circle at 81% 18%, rgba(255,236,180,.9) 0 2px, transparent 4px),
+    radial-gradient(circle at 30% 46%, rgba(255,244,214,.9) 0 1.5px, transparent 3.5px), radial-gradient(circle at 70% 40%, rgba(255,244,214,.9) 0 1.5px, transparent 3.5px),
+    radial-gradient(circle at 12% 64%, rgba(255,236,180,.85) 0 2px, transparent 4px), radial-gradient(circle at 88% 62%, rgba(255,236,180,.85) 0 2px, transparent 4px),
+    radial-gradient(circle at 44% 14%, rgba(255,244,214,.9) 0 1.5px, transparent 3.5px), radial-gradient(circle at 58% 70%, rgba(255,244,214,.7) 0 1.5px, transparent 3.5px);
+  animation: kerlip 2.8s ease-in-out infinite; }
+.kerlip::after { content: ''; transform: translate(4%, 6%) scale(.92); animation-delay: 1.4s; animation-duration: 3.4s; }
+@keyframes kerlip { 0%, 100% { opacity: .1; } 50% { opacity: .9; } }
+.gerbang.buka .kerlip { animation: none; opacity: 0; transition: opacity 500ms ease; }
+.gerbang.buka .kerlip::after { animation: none; }
+/* idle: ayun halus dari pangkal, ranting depan lebih lincah */
+.gerbang:not(.buka) .gb.kiri { animation: ayunDiamK 6.5s ease-in-out infinite; }
+.gerbang:not(.buka) .gb.kanan { animation: ayunDiamN 6.5s ease-in-out infinite; }
+.gerbang:not(.buka) .dk-l { animation: rantingK 4.2s ease-in-out infinite; }
+.gerbang:not(.buka) .dk-r { animation: rantingN 4.6s ease-in-out .4s infinite; }
+@keyframes ayunDiamK { 0%, 100% { transform: none; } 50% { transform: rotate(-.45deg) translateY(-.3%); } }
+@keyframes ayunDiamN { 0%, 100% { transform: none; } 50% { transform: rotate(.45deg) translateY(-.3%); } }
+@keyframes rantingK { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(2.2deg) translateX(1%); } }
+@keyframes rantingN { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2.2deg) translateX(-1%); } }
+.g-pintu .gerbang:not(.buka) .gb, .g-kaca .gerbang:not(.buka) .gb, .g-besi .gerbang:not(.buka) .gb, .g-bali .gerbang:not(.buka) .gb { animation-name: napasPintu; }
+@keyframes napasPintu { 0%, 100% { transform: none; } 50% { transform: scale(1.006); } }
+.g-tirai .gerbang:not(.buka) .gb.kiri { animation: lipatK 5s ease-in-out infinite; } .g-tirai .gerbang:not(.buka) .gb.kanan { animation: lipatN 5s ease-in-out infinite; }
+@keyframes lipatK { 50% { transform: scaleX(.985) skewY(.3deg); } } @keyframes lipatN { 50% { transform: scaleX(.985) skewY(-.3deg); } }
+
+/* BUKA: mundur sedikit (ancang-ancang) lalu maju menembus gerbang */
+.gerbang.buka { animation: dorongV3 var(--dur) var(--buka) forwards; }
+@keyframes dorongV3 { 0% { transform: none; } 14% { transform: scale(.965); } 100% { transform: scale(1.07); } }
+.gerbang.buka .dk-l { animation: depanK var(--dur) var(--buka) forwards; }
+.gerbang.buka .dk-r { animation: depanN var(--dur) var(--buka) forwards; }
+@keyframes depanK { 0% { transform: none; } 14% { transform: translateX(4%) rotate(1deg); } 100% { transform: translateX(-175%) rotate(-8deg) scale(1.3); } }
+@keyframes depanN { 0% { transform: none; } 14% { transform: translateX(-4%) rotate(-1deg); } 100% { transform: translateX(175%) rotate(8deg) scale(1.3); } }
+/* GESER (default): dua sisi melebar keluar layar, parallax lebih lambat dari ranting depan */
+.gerbang.buka .gb.kiri { animation: lebarK var(--dur) var(--buka) forwards; }
+.gerbang.buka .gb.kanan { animation: lebarN var(--dur) var(--buka) forwards; }
+@keyframes lebarK { 0% { transform: none; } 14% { transform: translateX(1.6%); } 100% { transform: translateX(-112%) rotate(-3deg) scale(1.06); } }
+@keyframes lebarN { 0% { transform: none; } 14% { transform: translateX(-1.6%); } 100% { transform: translateX(112%) rotate(3deg) scale(1.06); } }
+/* AYUN 3D: pintu kayu, kaca patri, besi tempa berayun dari engselnya sendiri */
+.g-pintu { --tp: .02; } .g-kaca { --tp: .075; } .g-besi { --tp: .03; }
+.g-pintu .gb.kiri, .g-kaca .gb.kiri, .g-besi .gb.kiri { transform-origin: calc(50% - (.5 - var(--tp)) * 56.25vh) 50%; }
+.g-pintu .gb.kanan, .g-kaca .gb.kanan, .g-besi .gb.kanan { transform-origin: calc(50% + (.5 - var(--tp)) * 56.25vh) 50%; }
+.g-pintu .buka .gb.kiri, .g-kaca .buka .gb.kiri, .g-besi .buka .gb.kiri { animation: ayunK3 var(--dur) cubic-bezier(.45,.05,.25,1) forwards; }
+.g-pintu .buka .gb.kanan, .g-kaca .buka .gb.kanan, .g-besi .buka .gb.kanan { animation: ayunN3 var(--dur) cubic-bezier(.45,.05,.25,1) forwards; }
+@keyframes ayunK3 { 0% { transform: none; } 12% { transform: rotateY(5deg); } 82% { transform: rotateY(-104deg); opacity: 1; } 100% { transform: rotateY(-102deg); opacity: 0; } }
+@keyframes ayunN3 { 0% { transform: none; } 12% { transform: rotateY(-5deg); } 82% { transform: rotateY(104deg); opacity: 1; } 100% { transform: rotateY(102deg); opacity: 0; } }
+/* TIRAI: kain terkumpul ke tepi lalu menghilang */
+.g-tirai .buka .gb.kiri { animation: tiraiK var(--dur) cubic-bezier(.55,0,.25,1) forwards; }
+.g-tirai .buka .gb.kanan { animation: tiraiN var(--dur) cubic-bezier(.55,0,.25,1) forwards; }
+@keyframes tiraiK { 0% { transform: none; } 14% { transform: scaleX(1.02); } 80% { opacity: 1; } 100% { transform: translateX(-6%) scaleX(.2); opacity: 0; } }
+@keyframes tiraiN { 0% { transform: none; } 14% { transform: scaleX(1.02); } 80% { opacity: 1; } 100% { transform: translateX(6%) scaleX(.2); opacity: 0; } }
+.g-tirai .gb.kiri { transform-origin: 0 0; } .g-tirai .gb.kanan { transform-origin: 100% 0; }
+/* POHON & WISTERIA: dahan bergetar sebentar sebelum tersibak */
+.g-pohon .buka .gb.kiri, .g-wisteria .buka .gb.kiri { animation-name: sibakK3; } .g-pohon .buka .gb.kanan, .g-wisteria .buka .gb.kanan { animation-name: sibakN3; }
+@keyframes sibakK3 { 0% { transform: none; } 6% { transform: rotate(.8deg); } 11% { transform: rotate(-.6deg); } 15% { transform: translateX(1%); } 100% { transform: translateX(-112%) rotate(-6deg) scale(1.08); } }
+@keyframes sibakN3 { 0% { transform: none; } 6% { transform: rotate(-.8deg); } 11% { transform: rotate(.6deg); } 15% { transform: translateX(-1%); } 100% { transform: translateX(112%) rotate(6deg) scale(1.08); } }
+/* GAPURA BUNGA (11-16): setelah terbuka, sisa bingkai bunga tipis tertinggal di tepi sampul */
+.grup-bunga .cahaya { opacity: .3; }
+.grup-bunga .buka .gb.kiri { animation-name: bingkaiK; } .grup-bunga .buka .gb.kanan { animation-name: bingkaiN; }
+@keyframes bingkaiK { 0% { transform: none; } 14% { transform: translateX(1.6%); } 62% { transform: translateX(-62%) rotate(-2deg) scale(1.04); } 100% { transform: translateX(-41%) scale(1.02); } }
+@keyframes bingkaiN { 0% { transform: none; } 14% { transform: translateX(-1.6%); } 62% { transform: translateX(62%) rotate(2deg) scale(1.04); } 100% { transform: translateX(41%) scale(1.02); } }
+.grup-bunga .gerbang.hilang { display: block; z-index: 1; pointer-events: none; animation: none; transform: scale(1.1); }
+.grup-bunga .gerbang.hilang .gb.kiri { animation: none; transform: translateX(-41%) scale(1.02); }
+.grup-bunga .gerbang.hilang .gb.kanan { animation: none; transform: translateX(41%) scale(1.02); }
+.grup-bunga .gerbang.hilang .gb-pil, .grup-bunga .gerbang.hilang .cahaya, .grup-bunga .gerbang.hilang .depan, .grup-bunga .gerbang.hilang .kerlip { display: none; }
+.grup-bunga .gerbang.hilang .lapis { animation: bingkaiNapas 7s ease-in-out infinite; }
+@keyframes bingkaiNapas { 50% { transform: rotate(.5deg) translateY(-.4%); } }
+.sampul.buka-isi .gerbang { opacity: 0; transition: opacity 300ms ease; }
+@media (prefers-reduced-motion: reduce) { .grup-bunga .gerbang.hilang { display: none; } .kerlip { display: none; } }
+
+/* ===== GERBANG v3.1: adegan PENUH tepi ke tepi, tanpa sampul buram di belakang saat tertutup ===== */
+/* dua panel opak selebar layar, belahan mengikuti garis objek; diperbesar sedikit supaya ayun/ancang-ancang tidak membuka tepi */
+.gerbang { background: var(--bg); }
+.gerbang.buka { background: transparent; }
+.lapis, .kiri .lapis, .kanan .lapis { inset: -4%; background-size: cover; background-position: center center; transform-origin: center center; }
+.gerbang::before { display: none; }
+.sampul:not(.mulai) .sampul-foto { opacity: 0; filter: none; }
+.sampul.mulai .sampul-foto { opacity: 1; transition: opacity 500ms ease; }
+.cahaya { left: 30%; width: 40%; top: 0; bottom: 0; opacity: .35; }
+/* gapura bunga: tidak ada sisa bingkai setelah terbuka, sampul terlihat penuh */
+.grup-bunga .gerbang.hilang { display: none; }
+.grup-bunga .buka .gb.kiri { animation-name: lebarK; } .grup-bunga .buka .gb.kanan { animation-name: lebarN; }
+/* ayun 3D: engsel di tepi layar (gambar menutup penuh) */
+.g-pintu .gb.kiri, .g-kaca .gb.kiri, .g-besi .gb.kiri { transform-origin: 0 50%; }
+.g-pintu .gb.kanan, .g-kaca .gb.kanan, .g-besi .gb.kanan { transform-origin: 100% 50%; }
+@keyframes ayunK3 { 0% { transform: none; } 12% { transform: rotateY(4deg); } 80% { transform: rotateY(-95deg); opacity: 1; } 100% { transform: rotateY(-100deg); opacity: 0; } }
+@keyframes ayunN3 { 0% { transform: none; } 12% { transform: rotateY(-4deg); } 80% { transform: rotateY(95deg); opacity: 1; } 100% { transform: rotateY(100deg); opacity: 0; } }
+/* belahan kiri di atas kanan (tumpang), idle tanpa rotasi berlawanan supaya belahan tetap rapat */
+.gb.kiri { z-index: 2; } .gb.kanan { z-index: 1; }
+.gerbang:not(.buka) .gb.kiri, .gerbang:not(.buka) .gb.kanan { animation: napasRapat 6.5s ease-in-out infinite; }
+@keyframes napasRapat { 0%, 100% { transform: none; } 50% { transform: scale(1.012); } }
+.g-tirai .gerbang:not(.buka) .gb.kiri, .g-tirai .gerbang:not(.buka) .gb.kanan { animation: napasRapat 5s ease-in-out infinite; }
+.gb.kiri, .gb.kanan { transform-origin: 50% 50%; }
+.cahaya { z-index: 3; opacity: 0; animation: none; }
+.gerbang.buka .cahaya { animation: sinar var(--dur) cubic-bezier(.3,.6,.3,1) forwards; }
+/* ranting depan sedikit lebih kecil supaya tidak menutupi gerbang */
+.depan { width: min(46vw, 260px); height: min(28vh, 270px); }
+
