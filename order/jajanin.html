@@ -260,6 +260,20 @@ img{filter:none}
 .copybtn:active{transform:scale(.97)}
 .pd-note{margin-top:12px;font-size:12.5px!important}
 .pd-total{margin-top:10px;font-weight:800;color:var(--ink)}
+
+/* stok habis: foto abu-abu premium, badge jelas, tidak bisa dipesan */
+.card.habis{background:#211d1a;box-shadow:0 18px 38px rgba(36,26,19,.12)}
+.card.habis .ph img{filter:grayscale(1) contrast(.92) brightness(.72);transform:none!important}
+.card.habis .ph:after{background:linear-gradient(180deg,rgba(20,18,16,.18) 0%,rgba(20,18,16,.52) 58%,rgba(16,14,12,.94) 100%)}
+.card.habis:hover{transform:none;box-shadow:0 18px 38px rgba(36,26,19,.12)}
+.card.habis .shine{display:none}
+.card.habis h3{color:#d8d2ca}
+.card.habis p{color:#b9b1a7}
+.card.habis .price{background:rgba(232,228,222,.82);color:#5f5952}
+.best.habis-badge{z-index:4;background:rgba(247,243,238,.94);color:#332d28;border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(0,0,0,.28);letter-spacing:.2em}
+.best.habis-badge:after{display:none}
+.add.habis{background:rgba(238,234,229,.88);color:#6d665e;box-shadow:none;cursor:not-allowed}
+.add.habis:hover{transform:none}
 </style></head><body><div id="progress"></div>
 <nav><div class="wrap navin">
 <div class="logo">JAJANIN<i>.</i></div>
@@ -383,19 +397,19 @@ function render(){
  const q=document.getElementById('q').value.toLowerCase();
  const list=MENU.filter(m=>(filter==='semua'||m.c===filter)&&m.n.toLowerCase().includes(q));
  document.getElementById('grid').innerHTML=list.length?list.map((m,i)=>`
- <article class="card" style="animation-delay:${i*45}ms">
- <div class="ph"><img src="${m.img}" alt="${m.n}" loading="lazy">${m.habis?'<span class="best">HABIS</span>':(m.best?'<span class="best">TERLARIS</span>':'')}</div>
+ <article class="card${m.habis?' habis':''}" style="animation-delay:${i*45}ms">
+ <div class="ph"><img src="${m.img}" alt="${m.n}" loading="lazy">${m.habis?'<span class="best habis-badge">HABIS</span>':(m.best?'<span class="best">TERLARIS</span>':'')}</div>
  <div class="bd"><div class="no">${String(MENU.indexOf(m)+1).padStart(2,'0')} — ${m.c.toUpperCase()}</div>
  <h3>${m.n}</h3><p>${m.d}</p>
  <div class="row"><span class="price">${rp(m.p)}</span>
- <button class="add" aria-label="Tambah ${m.n}" ${m.habis?'disabled style="opacity:.35"':''} onclick="openPop('${m.id}')">${m.habis?'×':'+'}</button></div></div></article>`).join('')
+ <button class="add${m.habis?' habis':''}" aria-label="${m.habis?m.n+' habis':'Tambah '+m.n}" aria-disabled="${m.habis?'true':'false'}" onclick="openPop('${m.id}')">${m.habis?'×':'+'}</button></div></div></article>`).join('')
  :'<div class="empty">Menu tidak ditemukan. Coba kata lain ya.</div>';
 }
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.getElementById('q').addEventListener('input',render);
 function opts(el,arr,cb){el.innerHTML=arr.map((o,i)=>`<button class="opt${i===0?' on':''}" data-v="${o[0]}" data-p="${o[1]||0}">${o[0]}${o[1]?' +'+rp(o[1]):''}</button>`).join('');
  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{el.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v,+b.dataset.p);updPop()});cb(arr[0][0],arr[0][1]||0)}
-function openPop(id){cur=MENU.find(m=>m.id===id);if(!TOKO_BUKA){toastMsg('Toko sedang tutup');return}if(cur&&cur.habis){toastMsg(cur.n+' sedang habis');return}qty=1;document.getElementById('popQ').textContent=1;
+function openPop(id){cur=MENU.find(m=>m.id===id);if(cur&&cur.habis){toastMsg(cur.n+' sedang habis');return}if(!TOKO_BUKA){toastMsg('Toko sedang tutup');return}qty=1;document.getElementById('popQ').textContent=1;
  popImg.src=cur.img;popName.textContent=cur.n;popDesc.textContent=cur.d+' · '+rp(cur.p);
  if(cur.c==='makanan'){optLabel1.textContent='LEVEL PEDAS';optLabel2.textContent='TOPPING';
   opts(opts1,[['Tidak pedas'],['Sedang'],['Pedas'],['Pedas banget']],v=>sel1=v);
@@ -408,6 +422,7 @@ function popQty(d){qty=Math.max(1,qty+d);document.getElementById('popQ').textCon
 function updPop(){popAdd.textContent='Tambah ke Keranjang · '+rp((cur.p+sel2price)*qty)}
 function toastMsg(t){toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200)}
 function addToCart(){
+ if(!cur||cur.habis){toastMsg((cur?cur.n:'Menu')+' sedang habis');closeAll();return}
  const key=cur.id+'|'+sel1+'|'+sel2,ex=cart.find(c=>c.key===key);
  if(ex)ex.qty+=qty;else cart.push({key,id:cur.id,n:cur.n,img:cur.img,price:cur.p+sel2price,qty,note:sel1+', '+sel2});
  fly();closeAll();updCart();toastMsg(cur.n+' masuk keranjang');if(navigator.vibrate)navigator.vibrate(25)}
@@ -527,7 +542,7 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/inner
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function watchReveals(){document.querySelectorAll('.card,.tcard,.sec-head,.tools').forEach((el,i)=>{if(el.classList.contains('card'))el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)})}
 const _render=render;render=function(){_render();document.querySelectorAll('.card').forEach(c=>{if(!c.querySelector('.shine')){const sh=document.createElement('i');sh.className='shine';c.querySelector('.ph').appendChild(sh)}tilt(c)});watchReveals()};
-function tilt(c){if(RM||matchMedia('(hover:none)').matches)return;
+function tilt(c){if(RM||c.classList.contains('habis')||matchMedia('(hover:none)').matches)return;
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   c.classList.add('tilting');c.style.transform=`perspective(800px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-7px)`});
  c.addEventListener('pointerleave',()=>{c.classList.remove('tilting');c.style.transform=''})}
