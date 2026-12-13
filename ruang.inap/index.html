@@ -532,9 +532,9 @@ footer{background:#20231E}
 .fstage img{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity .85s ease,transform 1.5s cubic-bezier(.22,1,.36,1)}
 .fstage img.on{opacity:1;transform:scale(1)}
 .fstage::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(24,27,22,.80) 0%,rgba(24,27,22,.16) 44%,transparent 66%)}
-.fstage .fbig-no{position:absolute;z-index:2;top:64px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:2.3rem;color:rgba(248,247,243,.95);text-shadow:0 2px 20px rgba(24,27,22,.5)}
+.fstage .fbig-no{position:absolute;z-index:2;top:110px;left:48px;font-family:var(--serif);font-style:italic;font-size:2.3rem;color:rgba(248,247,243,.95);text-shadow:0 2px 20px rgba(24,27,22,.5)}
 .fstage .fcap{position:absolute;z-index:2;left:38px;right:38px;bottom:32px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
-.fstage .fcap small{font-size:.64rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#DCE4CB}
+.fstage .fcap small{font-size:.64rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#DCE4CB;white-space:nowrap}
 .fstage .fcap h3{font-size:clamp(2rem,3.4vw,3rem);margin-top:7px;line-height:1.05;text-shadow:0 3px 26px rgba(0,0,0,.4)}
 .fstage .fcap .fhrs{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#F3E9CF;white-space:nowrap;padding-bottom:6px}
 .fchips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -555,9 +555,9 @@ footer{background:#20231E}
 @media(max-width:900px){
  .fstage-wrap{grid-template-columns:1fr;gap:18px;margin-top:44px}
  .fstage{height:330px;border-radius:190px 190px 8px 8px}
- .fstage .fbig-no{top:42px;font-size:1.9rem}
+ .fstage .fbig-no{top:84px;left:38px;font-size:1.9rem}
  .fstage .fcap{left:24px;right:24px;bottom:22px}
- .fstage .fcap h3{font-size:1.95rem}.fstage .fcap .fhrs{font-size:1rem}
+ .fstage .fcap small{font-size:.56rem;letter-spacing:.22em}.fstage .fcap h3{font-size:1.95rem}.fstage .fcap .fhrs{font-size:1rem}
  .fchips{grid-template-columns:repeat(3,1fr);gap:9px}
  .fchip{flex-direction:column;align-items:flex-start;gap:9px;padding:14px 13px 12px}
  .fchip svg{width:22px;height:22px}.fchip b{font-size:.8rem}.fchip small{display:none}
