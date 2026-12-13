@@ -710,8 +710,19 @@ function sampulSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
    if(tm.iterations===Infinity)continue;
    if(a.currentTime!=null&&tm.endTime!=null&&a.currentTime<tm.endTime-30)return false}}
  return true}
-async function tungguSampul(g){ /* jangan ketuk sebelum sampul settled lengkap */
- while(!g.scrs.every(sampulSiap))await w(g,100)}
+async function tungguSampul(g){ /* jangan ketuk sebelum sampul settled lengkap;
+   kedua HP harus sama-sama di sampul (satu clock/fase untuk pasangan kartu) */
+ var t=0,reset=false;
+ while(!g.scrs.every(sampulSiap)){
+  /* phone yang pulih dari unload bisa kembali terbuka/ter-scroll sementara
+     pasangannya sampul segar: samakan lagi ke sampul, jangan tunggu selamanya */
+  if(!reset&&t>=800&&g.scrs.some(function(scr){var d=doc(scr),wn=win(scr);
+    if(!d||!d.body||d.readyState==='loading')return false;
+    var isi=d.getElementById('isi');
+    return !!((isi&&isi.classList.contains('tampil'))||(wn&&wn.scrollY>4))})){
+   reset=true;resetAll(g)}
+  await w(g,100);t+=100}
+ g.scrs.forEach(function(scr){var wn=win(scr);if(wn&&wn.scrollY)wn.scrollTo(0,0)})}
 function heroSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
  if(d.body.classList.contains('terkunci'))return false;
  var isi=d.getElementById('isi'),s=d.getElementById('sampul');
@@ -727,7 +738,13 @@ function heroSiap(scr){var d=doc(scr);if(!d||!d.body)return false;
  return true}
 async function tungguHero(g,scr,tapT){var t=0;
  while(true){if(heroSiap(scr)&&Date.now()-tapT>=1600)return;
-  if(t>=7000)return; /* fallback: jangan sampai nyangkut selamanya */
+  if(t>=7000){ /* paksa phone tertinggal menyelesaikan opening supaya
+     pasangan tetap sefase, jangan lanjut scroll dalam keadaan desync */
+   var d=doc(scr),s=d&&d.getElementById('sampul'),m=d&&d.getElementById('isi');
+   if(m){m.classList.add('tampil');m.removeAttribute('aria-hidden')}
+   if(d&&d.body){d.body.classList.remove('terkunci');d.body.classList.add('ada-nav')}
+   if(s){s.classList.add('pudar','selesai')}
+   var wn=win(scr);if(wn)wn.scrollTo(0,0);return}
   await w(g,100);t+=100}}
 function unload(g){ /* lepas iframe total: bebas memori/CPU saat di luar layar */
  g.gen++;g.loadP=null;
@@ -797,7 +814,13 @@ async function tapAll(g){ /* sama persis tap() kartu order */
  await w(g,120);
  var opening=Promise.all(g.scrs.map(function(s){return openOne(g,s)}));
  opening.catch(function(){}); /* unload di tengah buka: bukan error halaman */
- capSet(g,'Sampul terbuka dengan animasi');
+ (async function(){try{var t=0;
+   while(t<1500&&!g.scrs.every(function(scr){var d=doc(scr);
+     var sm=d&&d.getElementById('sampul');
+     return !!(sm&&sm.classList.contains('buka'))})){await w(g,60);t+=60}
+   capSet(g,'Sampul terbuka dengan animasi');
+   while(!g.scrs.every(heroSiap))await w(g,80);
+   capSet(g,'Foto pengantin menyambut tamu')}catch(e){}})();
  fs.forEach(function(f){if(f)f.classList.remove('on')});
  await opening;
  await Promise.all(g.scrs.map(function(s){return tungguHero(g,s,tapT)}))}
@@ -834,12 +857,29 @@ async function scrollAll(g){
   measure();
   var targets=items.map(function(it){return targetOf(it,stops[k][0])});
   items.forEach(function(it){it.from=it.y});
-  capSet(g,stops[k][1]);
-  var el=0,dur=1500; /* sama .ordb .long transition 1.5s */
+  var el=0,dur=1500,capDone=false; /* sama .ordb .long transition 1.5s;
+   satu clock bersama: kedua HP dihitung dari e yang sama tiap frame */
+  function tujuanTerlihat(){return items.every(function(it,i){
+   if(!it.wn||!it.d)return true;
+   if(!stops[k][0])return it.wn.scrollY>=targets[i]-it.wn.innerHeight*.25;
+   var el2=it.d.querySelector(stops[k][0]);if(!el2)return true;
+   var r=el2.getBoundingClientRect();
+   return r.top<it.wn.innerHeight*.45&&r.bottom>0})}
   while(el<dur){await w(g,16);el+=16;var e=bez(Math.min(1,el/dur));
    items.forEach(function(it,i){if(!it.wn)return;
     var y=Math.round(it.from+(targets[i]-it.from)*e);
-    y=Math.max(it.y,y);it.y=y;it.wn.scrollTo(0,y)})}
+    y=Math.max(it.y,y);it.y=y;it.wn.scrollTo(0,y)});
+   /* caption diganti saat section tujuan masuk layar di KEDUA HP
+      (fade 250ms selesai pas tiba), bukan di awal transisi */
+   if(!capDone&&e>=.55&&(tujuanTerlihat()||e>=.88)){
+    capDone=true;capSet(g,stops[k][1])}}
+  /* snap persis + verifikasi kedua HP benar-benar tiba sebelum lanjut */
+  for(var v=0;v<6;v++){var tiba=true;
+   items.forEach(function(it,i){if(!it.wn)return;it.y=targets[i];
+    it.wn.scrollTo(0,targets[i]);
+    if(Math.abs(it.wn.scrollY-targets[i])>3)tiba=false});
+   if(tiba)break;await w(g,60)}
+  if(!capDone)capSet(g,stops[k][1]);
   if(stops[k][2])await w(g,stops[k][2]); /* jeda baca seperti order */
  }
 }
